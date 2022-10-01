@@ -1,0 +1,33 @@
+<div class="mat-elevation-z8">
+  <table mat-table class="full-width-table" matSort aria-label="Elements">
+    <ng-container *ngFor="let column of columns; let i = index"
+                  [matColumnDef]=column.dataIndex
+                  (click)="onHeaderClick($event)">
+      <th mat-header-cell *matHeaderCellDef>
+        <span mat-sort-header class="header-text">{{ column.name }}</span>
+        <span class="resize-handle" (mousedown)="onResizeColumn($event, i)"></span>
+      </th>
+      <td mat-cell *matCellDef="let row">{{column.dateFormat?(row[column.dataIndex]| date:column.dateFormat ): row[column.dataIndex]}}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns" class="header"></tr>
+    <tr mat-row
+        *matRowDef="let row;columns: displayedColumns;"
+        [ngClass]="{
+          selected:selectedRow===dataSource.data.indexOf(row),
+          zebra:dataSource.data.indexOf(row)%2==1&&selectedRow!==dataSource.data.indexOf(row)
+        }"
+        (click)="onRowClick(dataSource.data.indexOf(row),$event)"
+    ></tr>
+  </table>
+
+  <mat-paginator #paginator
+                 [pageIndex]="dataSource.currentPage"
+                 [pageSize]="dataSource.pageSize"
+                 [pageSizeOptions]="dataSource.paginatorOptions"
+                 aria-label="Select page">
+  </mat-paginator>
+</div>
+<div class="spinner-div" *ngIf="dataSource.loading">
+  <mat-progress-spinner class="spinner" mode="indeterminate"></mat-progress-spinner>
+</div>

@@ -1,0 +1,56 @@
+.full-width-table {
+  width: 100%;
+}
+
+table th {
+  position: relative;
+}
+
+table th:hover .resize-handle {
+  opacity: 1;
+  transition: .3s ease-in-out;
+}
+.header{
+  background-color: lightgrey;
+}
+.selected{
+  background-color: darkgray;
+}
+.header-text{
+  color: black;
+  text-align: center;
+  font-size: 12pt;
+}
+.zebra{
+  background-color: rgba(211, 211, 211, 0.16);
+}
+.mat-row:hover .mat-cell {
+  background-color: rgba(169, 169, 169, 0.61);
+  cursor: pointer;
+}
+
+.resize-handle {
+  margin-right: 10px;
+  display: inline-block;
+  border-right: 2px solid darkgray;
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  cursor: col-resize;
+  opacity: 0;
+}
+
+.resize-handle:hover {
+  width: 20px;
+}
+.spinner-div{
+  display: inline-block;
+  position: fixed;
+  top: 0; left: 0; z-index: 9999;
+  width: 100vw; height: 100vh;
+  background-color: rgba(240, 240, 240, 0.3);
+}
+.spinner{
+  margin:20% auto;
+}

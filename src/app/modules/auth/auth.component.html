@@ -1,0 +1,45 @@
+<mat-card>
+  <img class="logo" src="assets/images/png/logo.png" >
+  <mat-card-content>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" autocomplete="on">
+      <p>
+        <mat-form-field>
+          <input
+            type="text"
+            matInput
+            placeholder="Username"
+            formControlName="username"
+            id="username"
+            name="username"
+          >
+        </mat-form-field>
+      </p>
+
+      <p>
+        <mat-form-field>
+          <input
+            type="password"
+            matInput
+            placeholder="Password"
+            formControlName="password"
+            id="password"
+            name="password"
+            [type]="hide ? 'password' : 'text'"
+          >
+          <button type="button" mat-icon-button matSuffix (click)="hide = !hide"  [attr.aria-pressed]="hide">
+            <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+          </button>
+        </mat-form-field>
+      </p>
+
+      <mat-label *ngIf="error" >
+        {{ error }}
+      </mat-label>
+
+      <div class="button" >
+        <button mat-raised-button [disabled]="!form.valid" type="submit" mat-button>Login</button>
+      </div>
+
+    </form>
+  </mat-card-content>
+</mat-card>

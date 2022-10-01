@@ -1,0 +1,349 @@
+[
+  {
+    "text": "ADAMPOL SA",
+    "id": "id_3",
+    "expanded": true,
+    "children": [
+      {
+        "text": "DB Cargo Polska S.A.",
+        "id": "id_3_3",
+        "expanded": true,
+        "routeid": 3,
+        "iconCls": "folderNew",
+        "children": [
+          {
+            "text": "aviso2",
+            "id": "id_3_3_aviso2_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "smgs2",
+            "id": "id_3_3_smgs2_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "avisocim",
+            "id": "id_3_3_avisocim_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "cim",
+            "id": "id_3_3_cim_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "avisocimsmgs",
+            "id": "id_3_3_avisocimsmgs_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "cimsmgs",
+            "id": "id_3_3_cimsmgs_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "invoicelist",
+            "id": "id_3_3_invoicelist_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "smgs2platel",
+            "id": "id_3_3_smgs2platel_PLATEL",
+            "leaf": true
+          },
+          {
+            "text": "satos",
+            "id": "id_3_3_satos_ProjectRoute",
+            "leaf": true
+          }
+        ]
+      }
+    ],
+    "iconCls": "folderNew"
+  },
+  {
+    "text": "AGROSTOP ",
+    "id": "id_5",
+    "children": [
+      {
+        "text": "DB Cargo Polska S.A.",
+        "id": "id_5_39",
+        "routeid": 39,
+        "iconCls": "",
+        "children": [
+          {
+            "text": "aviso2",
+            "id": "id_5_39_aviso2_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "smgs2",
+            "id": "id_5_39_smgs2_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "invoicelist",
+            "id": "id_5_39_invoicelist_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "files",
+            "id": "id_5_39_files_ProjectRoute",
+            "leaf": true
+          }
+        ]
+      }
+    ],
+    "iconCls": ""
+  },
+  {
+    "text": "ATG Kasa Towarowa",
+    "id": "id_18",
+    "children": [
+      {
+        "text": "DB Cargo Polska S.A.",
+        "id": "id_18_27",
+        "routeid": 27,
+        "iconCls": "",
+        "children": [
+          {
+            "text": "aviso2",
+            "id": "id_18_27_aviso2_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "smgs2",
+            "id": "id_18_27_smgs2_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "avisocimsmgs",
+            "id": "id_18_27_avisocimsmgs_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "cimsmgs",
+            "id": "id_18_27_cimsmgs_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "invoicealllist",
+            "id": "id_18_27_invoicealllist_ALL",
+            "leaf": true
+          },
+          {
+            "text": "files",
+            "id": "id_18_27_files_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "ved",
+            "id": "id_18_27_ved_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "vagperved",
+            "id": "id_18_27_vagperved_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "dbce",
+            "id": "id_18_27_dbce_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "satos",
+            "id": "id_18_27_satos_ProjectRoute",
+            "leaf": true
+          }
+        ]
+      }
+    ],
+    "iconCls": ""
+  },
+  {
+    "text": "ATG Spedycja",
+    "id": "id_23",
+    "children": [
+      {
+        "text": "DB Cargo Polska S.A.",
+        "id": "id_23_35",
+        "routeid": 35,
+        "iconCls": "",
+        "children": [
+          {
+            "text": "aviso2",
+            "id": "id_23_35_aviso2_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "smgs2",
+            "id": "id_23_35_smgs2_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "invoicelist",
+            "id": "id_23_35_invoicelist_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "files",
+            "id": "id_23_35_files_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "avisocim",
+            "id": "id_23_35_avisocim_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "cim",
+            "id": "id_23_35_cim_ProjectRoute",
+            "leaf": true
+          }
+        ]
+      }
+    ],
+    "iconCls": ""
+  },
+  {
+    "text": "AUTO",
+    "id": "id_20",
+    "children": [
+      {
+        "text": "Volkswagen-Skoda",
+        "id": "id_20_29",
+        "routeid": 29,
+        "iconCls": "",
+        "children": [
+          {
+            "text": "avisocimsmgs",
+            "id": "id_20_29_avisocimsmgs_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "cimsmgs",
+            "id": "id_20_29_cimsmgs_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "invoicelist",
+            "id": "id_20_29_invoicelist_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "files",
+            "id": "id_20_29_files_ProjectRoute",
+            "leaf": true
+          }
+        ]
+      }
+    ],
+    "iconCls": ""
+  },
+  {
+    "text": "DB Cargo Eurasia GmbH",
+    "id": "id_11",
+    "children": [
+      {
+        "text": "DB Cargo Polska S.A.",
+        "id": "id_11_24",
+        "routeid": 24,
+        "iconCls": "jollyRoger",
+        "children": [
+          {
+            "text": "aviso2",
+            "id": "id_11_24_aviso2_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "smgs2",
+            "id": "id_11_24_smgs2_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "invoicelist",
+            "id": "id_11_24_invoicelist_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "files",
+            "id": "id_11_24_files_ProjectRoute",
+            "leaf": true
+          }
+        ]
+      }
+    ],
+    "iconCls": "jollyRoger"
+  },
+  {
+    "text": "PCC Intermodal S.A",
+    "id": "id_17",
+    "children": [
+      {
+        "text": "DB Cargo Polska S.A.",
+        "id": "id_17_34",
+        "routeid": 34,
+        "iconCls": "",
+        "children": [
+          {
+            "text": "aviso2",
+            "id": "id_17_34_aviso2_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "smgs2",
+            "id": "id_17_34_smgs2_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "invoicelist",
+            "id": "id_17_34_invoicelist_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "files",
+            "id": "id_17_34_files_ProjectRoute",
+            "leaf": true
+          }
+        ]
+      }
+    ],
+    "iconCls": ""
+  },
+  {
+    "text": "TSL Silesia Malaszewicze",
+    "id": "id_28",
+    "children": [
+      {
+        "text": "DB Cargo Polska S.A.",
+        "id": "id_28_56",
+        "routeid": 56,
+        "iconCls": "",
+        "children": [
+          {
+            "text": "aviso2",
+            "id": "id_28_56_aviso2_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "smgs2",
+            "id": "id_28_56_smgs2_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "invoicelist",
+            "id": "id_28_56_invoicelist_ProjectRoute",
+            "leaf": true
+          },
+          {
+            "text": "files",
+            "id": "id_28_56_files_ProjectRoute",
+            "leaf": true
+          }
+        ]
+      }
+    ],
+    "iconCls": ""
+  }
+]
