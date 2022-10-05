@@ -2,12 +2,12 @@ import {FlatTreeControl} from '@angular/cdk/tree';
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {MatTreeFlatDataSource, MatTreeFlattener} from "@angular/material/tree";
 import {MatIconRegistry} from "@angular/material/icon";
-import {DomSanitizer} from "@angular/platform-browser";
 import {MenuTreeService} from "./menu-tree.service";
 import {MenuNode} from "../../../model/menu/menu-node";
 import {FlatNode} from "../../../model/menu/flat-node";
 import {Subscription} from "rxjs";
 import {AuthService} from "../../../service/auth/auth.service";
+import {SpinnerService} from "../../../service/spinner.service";
 
 @Component({
   selector: 'app-menu-tree',
@@ -40,12 +40,13 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
     node => node.children,
   );
 
+  getIcon(node:MenuNode):string{
+    return node.iconCls?node.iconCls:'document';
+  }
+
   dataSource = new MatTreeFlatDataSource(this.treeControl, this.treeFlattener);
 
-  constructor(private menuTreeService: MenuTreeService, private iconRegistry: MatIconRegistry, private domSanitizer: DomSanitizer,private authService:AuthService) {
-    iconRegistry.addSvgIcon('folderNew', domSanitizer.bypassSecurityTrustResourceUrl('assets/images/svg/folderNew.svg'))
-    iconRegistry.addSvgIcon('document', domSanitizer.bypassSecurityTrustResourceUrl('assets/images/svg/document.svg'))
-    // this.dataSource.data = TREE_DATA;
+  constructor(private menuTreeService: MenuTreeService, private iconRegistry: MatIconRegistry,private authService:AuthService,private spinner:SpinnerService) {
   }
 
   ngOnInit(): void {
@@ -54,10 +55,12 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
         this.seletedDoc = value
       }
     );
+
     this.menuTreeService.getMenuTree()
       .subscribe((result: MenuNode[]) => {
-        result.push(new MenuNode('Exit',[],true,'document','exit'))
+        result.push(new MenuNode('Exit','exit','exit'))
         this.dataSource.data = result;
+        this.spinner.hideSpinner();
       });
   }
 

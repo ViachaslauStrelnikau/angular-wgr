@@ -1,7 +1,3 @@
-.full-width-table {
-  width: 100%;
-}
-
 table th {
   position: relative;
 }
@@ -9,9 +5,6 @@ table th {
 table th:hover .resize-handle {
   opacity: 1;
   transition: .3s ease-in-out;
-}
-.header{
-  background-color: lightgrey;
 }
 .selected{
   background-color: darkgray;
@@ -25,7 +18,7 @@ table th:hover .resize-handle {
   background-color: rgba(211, 211, 211, 0.16);
 }
 .mat-row:hover .mat-cell {
-  background-color: rgba(169, 169, 169, 0.61);
+  background-color: rgba(169, 169, 169, 0.34);
   cursor: pointer;
 }
 
@@ -51,6 +44,46 @@ table th:hover .resize-handle {
   width: 100vw; height: 100vh;
   background-color: rgba(240, 240, 240, 0.3);
 }
+
 .spinner{
   margin:20% auto;
+}
+
+.full-width-table {
+  width: 100%;
+}
+.mat-divider {
+  border-top-color: darkgray;
+}
+.user-table-component-container{
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.user-table-container {
+  /*height: calc(100% - 3em);*/
+  overflow: auto;
+}
+
+.mat-paginator  {
+  background-color: lightgrey;
+  bottom: 0;
+  position: sticky;
+  z-index: 10;
+  width: 100%;
+}
+.header{
+  background-color: lightgrey;
+}
+.top-bar {
+  height: 3em;
+  background-color: lightgrey;
+  /*color: white;*/
+  display: flex;
+  align-items: center;
+  padding-left: 5em;
+}
+.page-title{
+  margin: auto;
 }

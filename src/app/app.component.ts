@@ -2,7 +2,8 @@ import {Component, OnDestroy, OnInit} from '@angular/core';
 import {AuthService} from "./service/auth/auth.service";
 import {Subscription} from "rxjs";
 import {SpinnerService} from "./service/spinner.service";
-import {Meta, Title} from "@angular/platform-browser";
+import {DomSanitizer, Meta, Title} from "@angular/platform-browser";
+import {MatIconRegistry} from "@angular/material/icon";
 
 @Component({
   selector: 'app-root',
@@ -16,7 +17,14 @@ export class AppComponent implements OnInit, OnDestroy {
   isAuthintificated = false;
   showSpinner = false;
 
-  constructor(private authService: AuthService, private spinnerService: SpinnerService, title:Title, meta:Meta) {
+  constructor(
+    private authService: AuthService,
+    private spinnerService: SpinnerService,
+    title:Title,
+    meta:Meta,
+    private iconRegistry: MatIconRegistry,
+    private domSanitizer: DomSanitizer
+    ) {
     title.setTitle('GreenRail');
     meta.addTag({name:'author',content:'GreenRail service'});
   }
@@ -30,6 +38,7 @@ export class AppComponent implements OnInit, OnDestroy {
       value => this.showSpinner = value
     )
     this.authService.checkSavedAuth();
+    this.initIcons();
   }
 
   ngOnDestroy(): void {
@@ -38,5 +47,11 @@ export class AppComponent implements OnInit, OnDestroy {
 
     if(this.spinnerSubscription)
       this.spinnerSubscription.unsubscribe();
+  }
+  initIcons(){
+    this.iconRegistry
+      .addSvgIcon('folderNew', this.domSanitizer.bypassSecurityTrustResourceUrl('assets/images/svg/folderNew.svg'))
+      .addSvgIcon('document', this.domSanitizer.bypassSecurityTrustResourceUrl('assets/images/svg/document.svg'))
+      .addSvgIcon('exit', this.domSanitizer.bypassSecurityTrustResourceUrl('assets/images/svg/exit.svg'))
   }
 }

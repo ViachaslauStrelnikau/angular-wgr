@@ -3,7 +3,7 @@
                [attr.role]="(isHandset$ | async) ? 'dialog' : 'navigation'"
                [mode]="(isHandset$ | async) ? 'over' : 'side'"
                [opened]="(isHandset$ | async) === false">
-    <mat-toolbar>Menu</mat-toolbar>
+    <mat-toolbar class="toolbar-sticky" color="primary">Menu</mat-toolbar>
     <app-menu-tree></app-menu-tree>
   </mat-sidenav>
   <mat-sidenav-content>
@@ -18,13 +18,18 @@
       <span>WGR</span>
     </mat-toolbar>
     <!-- Add Content Here -->
-    <div *ngIf="seletedDoc&&seletedDoc.name==='smgs2'">
 
-      <app-table
-        url="/wgr2/Smgs_list.do"
-        [columns]="columns"
-      ></app-table>
+    <div class="main-panel" role="banner" *ngIf="auth.isAuth()&&seletedDoc&&seletedDoc.name==='smgs2'">
+      <app-toolbar
+        [buttons]="buttons"
+      ></app-toolbar>
     </div>
+    <app-table class="content"
+               *ngIf="auth.isAuth()&&seletedDoc&&seletedDoc.name==='smgs2'"
+               url="/Smgs_list.do"
+               [columns]="columns"
+               [params]="params"
+    ></app-table>
     <!--    {{seletedDoc?seletedDoc.name:''}}-->
     <!-- Add Content Here -->
   </mat-sidenav-content>

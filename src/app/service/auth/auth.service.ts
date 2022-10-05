@@ -58,11 +58,10 @@ export class AuthService {
                 value => {
                   console.log('SUCCESS!', value)
                   this.user.next(value);
-                  this.spinnerService.hideSpinner();
                   this.isAuthenticated = true;
                   this.isAuthSubject.next(true);
                   localStorage.setItem('isAuth', String(this.isAuthenticated));
-                  this.router.navigate(['/']);
+                  this.router.navigate(['/main']);
                 },
                 error => {
                   console.log('Error!!!!', error);

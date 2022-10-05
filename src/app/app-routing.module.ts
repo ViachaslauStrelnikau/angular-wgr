@@ -1,13 +1,11 @@
 import {NgModule} from '@angular/core';
 import {RouterModule, Routes} from '@angular/router';
 import {AuthComponent} from "./modules/auth/auth.component";
-import {MainPanelComponent} from "./modules/main-panel/main-panel/main-panel.component";
-import {AuthGuard} from "./service/auth/auth-guard";
 
 const routes: Routes = [
-  {path: '', component: MainPanelComponent, canActivate:[AuthGuard]},
+  {path: 'main', loadChildren:() => import('./modules/main-panel/main-panel.module').then(value => value.MainPanelModule)},
   {path: 'auth', component: AuthComponent},
-  {path: '**', component: MainPanelComponent, canActivate:[AuthGuard]}
+  {path: '**', redirectTo:'auth'}
 ];
 
 @NgModule({

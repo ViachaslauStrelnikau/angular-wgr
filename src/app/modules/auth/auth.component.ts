@@ -16,6 +16,8 @@ export class AuthComponent implements OnInit, OnDestroy {
   error: string | undefined;
   form!: FormGroup;
   hide = true;
+  login='damned_dementor'
+  pass='admin_unlock'
 
   constructor(private authService: AuthService, private spinnerService: SpinnerService,private _snackBar: MatSnackBar) {
   }
@@ -27,8 +29,8 @@ export class AuthComponent implements OnInit, OnDestroy {
       }
     )
     this.form = new FormGroup({
-      username: new FormControl(null, [Validators.required]),
-      password: new FormControl(null, [Validators.required])
+      username: new FormControl(this.login, [Validators.required]),
+      password: new FormControl(this.pass, [Validators.required])
     });
   }
 

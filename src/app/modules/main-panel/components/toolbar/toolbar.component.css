@@ -1,0 +1,15 @@
+.toolbar{
+  width: 100%;
+  background-color: lightgrey;
+  position: sticky;
+  top: 0; /* Sets the sticky toolbar to be on top */
+  z-index: 1000;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.toolbar-button{
+  margin: 8px 8px 8px 0;
+}
+.drop-down-button{
+  width: 35px;
+}

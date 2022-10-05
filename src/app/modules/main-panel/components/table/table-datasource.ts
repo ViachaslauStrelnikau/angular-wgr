@@ -3,15 +3,20 @@ import {MatPaginator} from '@angular/material/paginator';
 import {MatSort} from '@angular/material/sort';
 import {map, tap} from 'rxjs/operators';
 import {Observable, BehaviorSubject} from 'rxjs';
-import {HttpClient, HttpResponse} from "@angular/common/http";
+import {HttpResponse} from "@angular/common/http";
+import {TableComponent} from "./table.component";
+import {environment} from "../../../../../environments/environment";
 
-// TODO: Replace this with your own data model type
+
 export interface TableItem {
   name: string;
   id: number;
   date: any;
 }
 
+/**
+ * Table column
+ */
 export interface Column {
   name: string,
   dataIndex: string,
@@ -25,39 +30,18 @@ export interface Column {
  * encapsulate all logic for fetching and manipulating the displayed data
  * (including sorting, pagination, and filtering).
  */
-// @Injectable({providedIn: 'root'})
 export class TableDataSource extends DataSource<any> {
   data: any[] = [];
   paginator: MatPaginator | undefined;
   sort: MatSort | undefined;
   private dataSubject = new BehaviorSubject<any[]>([]);
   // show loading spinner by default we load data
-  loading=true;
-//--------options----------
-  url = 'http://localhost:3000/rows';
-  currentPage = 0;
-  paginatorOptions = [10, 20, 200, 500];
-  pageSize = 20;
-  http: HttpClient;
-  totalProperty='total'
-  dataProperty='rows'
-  fetchMethod='';
+  loading = true;
+  ownerTable: TableComponent
 
-  columns: Column[] = [
-    // {name: 'Date',dataIndex: 'date', width: 30, dateFormat:'dd.MM.yyyy'}
-  ];
-//--------options----------
-
-  constructor(http: HttpClient, columns: Column[], url: string, totalProperty:string|undefined,dataProperty:string|undefined,fetchMethod:string) {
+  constructor(table: TableComponent) {
     super();
-    this.http = http;
-    this.columns = columns;
-    this.url = url;
-    if(totalProperty)
-      this.totalProperty=totalProperty;
-    if(dataProperty)
-      this.dataProperty=dataProperty;
-    this.fetchMethod=fetchMethod;
+    this.ownerTable = table;
   }
 
   /**
@@ -75,20 +59,7 @@ export class TableDataSource extends DataSource<any> {
       this.paginator.page.subscribe(
         () => this.load()
       )
-
       return this.dataSubject.asObservable();
-      // Combine everything that affects the rendered data into one update
-      // stream for the data-table to consume.
-      // return this.load()
-      //   .pipe(
-      //     tap((respose)=>{
-      //       console.log('header',respose);
-      //     })
-      //   );
-      // return merge(observableOf(this.data), this.paginator.page, this.sort.sortChange)
-      //   .pipe(map(() => {
-      //     return this.getPagedData(this.getSortedData([...this.data]));
-      //   }));
     } else {
       throw Error('Please set the paginator and sort on the data source before connecting.');
     }
@@ -101,20 +72,6 @@ export class TableDataSource extends DataSource<any> {
   disconnect(): void {
     this.dataSubject.complete();
   }
-  //
-  // /**
-  //  * Paginate the data (client-side). If you're using server-side pagination,
-  //  * this would be replaced by requesting the appropriate data from the server.
-  //  */
-  // private getPagedData(data: any[]): any[] {
-  //
-  //   if (this.paginator) {
-  //     const startIndex = this.paginator.pageIndex * this.paginator.pageSize;
-  //     return data.splice(startIndex, this.paginator.pageSize);
-  //   } else {
-  //     return data;
-  //   }
-  // }
 
   /**
    * Sort the data (client-side). If you're using server-side sorting,
@@ -129,10 +86,9 @@ export class TableDataSource extends DataSource<any> {
           return 0;
         }
 
-        // @ts-ignore
         let colummnType: string = typeof this.data[0][this.sort.active];
 
-        for (let column of this.columns) {
+        for (let column of this.ownerTable.columns) {
           if (column.dataIndex === sortDataIndex) {
             if (column.dateFormat) {
               colummnType = 'date'
@@ -156,48 +112,68 @@ export class TableDataSource extends DataSource<any> {
         }
       });
       // console.log(sortedData.map(data => data[sortDataIndex]));
-
       this.dataSubject.next(sortedData);
     }
-
   }
 
+  /**
+   * Load data from backed server
+   */
   load() {
-    let request:Observable<any>;
+    let request: Observable<any>;
     if (this.paginator) {
-      this.loading=true;
-      const start=this.paginator.pageIndex*this.paginator.pageSize;
-      const paramsObject={'page': this.paginator.pageIndex + 1, 'limit': this.paginator.pageSize,start};
+      this.loading = true;
+      const start = this.paginator.pageIndex * this.paginator.pageSize;
+      const paramsObject = {
+        ...this.ownerTable.params,
+        'page': this.paginator.pageIndex + 1,
+        'limit': this.paginator.pageSize,
+        start
+      };
       // console.log('load paginator', this.paginator.pageIndex.toString(), this.paginator.pageSize.toString());
-      if(this.fetchMethod==='get') {
-        request=this.http.get<any[]>(this.url, {
+      if (this.ownerTable.fetchMethod === 'get') {
+        request = this.ownerTable.http.get<any[]>(environment.baseUrl+this.ownerTable.url, {
           observe: 'response',
+          withCredentials: true,
           params: paramsObject
         })
-      }else{
-        request=this.http.post<any[]>(this.url, {},{
+      } else {
+        request = this.ownerTable.http.post<any[]>(environment.baseUrl+this.ownerTable.url, {}, {
           observe: 'response',
+          withCredentials: true,
           params: paramsObject
         })
       }
       request.pipe(
         tap((response: HttpResponse<any>) => {
-          if (this.paginator) {
-            this.paginator.length = response.headers.get('X-Total-Count');
-            // console.log('paginator', this.paginator.length);
-          }
+          console.log(response.headers);
+          console.log(response.headers.get('Location'));
         }),
         map((response: HttpResponse<any>) => response.body)
       ).subscribe(
-        value => {
-          this.loading=false;
-          this.data = value;
-          this.dataSubject.next(value);
+        {
+          next: value => {
+            console.log(value)
+            this.loading = false;
+            if (this.paginator && this.data) {
+              this.paginator.length = value[this.ownerTable.totalProperty];
+              // console.log('SUCCESS',value,this.paginator.length);
+            }
+            this.data = value[this.ownerTable.dataProperty];
+            this.dataSubject.next(this.data);
+          },
+          error: errorResponse => {
+            console.log('errorResponse', errorResponse)
+            if (errorResponse.url.indexOf('Locale.do') !== -1)
+              console.log('Unauthorized');
+            if (errorResponse.error.indexOf('NoSuchMethodException') !== -1)
+              console.log('Wrong URL');
+          }
         }
       )
     } else {
       // console.log('load without pagination');
-      this.http.get<any[]>(this.url).subscribe(
+      this.ownerTable.http.get<any[]>(this.ownerTable.url).subscribe(
         value => {
           this.data = value;
           this.dataSubject.next(value);

@@ -9,18 +9,18 @@ import {
   Renderer2,
   ViewChild
 } from '@angular/core';
+import {MatPaginator} from '@angular/material/paginator';
 import {MatSort} from '@angular/material/sort';
-import {MatTable} from '@angular/material/table';
+import {MatRowDef, MatTable} from '@angular/material/table';
 import {Column, TableDataSource, TableItem} from './table-datasource';
 import {HttpClient} from "@angular/common/http";
-import {MatPaginator} from "@angular/material/paginator";
 
 @Component({
   selector: 'app-table',
   templateUrl: './table.component.html',
   styleUrls: ['./table.component.css']
 })
-export class TableComponent implements AfterViewInit, OnInit,AfterViewChecked {
+export class TableComponent implements AfterViewInit, OnInit, AfterViewChecked {
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
   @ViewChild(MatTable) table!: MatTable<TableItem>;
@@ -29,32 +29,29 @@ export class TableComponent implements AfterViewInit, OnInit,AfterViewChecked {
   /** Columns displayed in the table. Columns IDs can be added, removed, or reordered. */
 
   @Input()
-  columns: Column[] = [
-    // {name: 'hid', dataIndex: 'hid', width: 30},
-    // {name: 'un', dataIndex: 'un', width: 30},
-    // {name: 'vags', dataIndex: 'vags', width: 20},
-    // {name: 'konts', dataIndex: 'konts', width: 20},
-    // {name: 'dattr', dataIndex: 'dattr', width: 30},
-  ];
+  columns: Column[] = [];
   @Input()
   url = 'http://localhost:3000/rows';
   @Input()
-  currentPage=1;
+  currentPage = 1;
   @Input()
-  paginatorOptions=[10, 20, 200,500];
+  paginatorOptions = [10, 20, 50, 200, 500];
   @Input()
-  pageSize=20;
+  pageSize = 50;
   @Input()
-  totalProperty:string|undefined
+  totalProperty = 'total'
   @Input()
-  dataProperty:string|undefined
+  dataProperty = 'rows'
   @Input()
-  fetchMethod='get'
+  fetchMethod = 'post'
+  @Input()
+  params = {}
+  @Input()
+  title = ''
+  @Input()
+  selectedRows: MatRowDef<any>[] = [];
 
-
-  // @ts-ignore
-  dataSource:TableDataSource;
-
+  dataSource: TableDataSource;
   displayedColumns: string[] = [];
   pressed = false;
   currentResizeIndex: number | undefined;
@@ -63,55 +60,54 @@ export class TableComponent implements AfterViewInit, OnInit,AfterViewChecked {
   isResizingRight: boolean = false;
   resizableMousemove!: (() => void);
   resizableMouseup!: (() => void);
-  selectedRow=-1;
-  private columnWidthInited=false;
+  private columnWidthInited = false;
 
-  constructor(private renderer: Renderer2,private http:HttpClient) {
+  constructor(private renderer: Renderer2, public http: HttpClient) {
+    this.dataSource = new TableDataSource(this);
   }
 
-  onRowClick(idx:number,event:MouseEvent){
-    // console.log('onRowClick',event)
-    this.selectedRow=idx;
+  /**
+   * выделяем строку при клике по ней. Если был нажат shift выдкляем облаксть записей
+   * @param row
+   * @param event
+   */
+  onRowClick(row: MatRowDef<any>, event: MouseEvent) {
+    if (event.shiftKey && this.selectedRows && this.selectedRows.length > 0) {
+      const idx1 = this.dataSource.data.indexOf(this.selectedRows[0]);
+      this.selectedRows = [];
+      const idx2 = this.dataSource.data.indexOf(row);
+      const start = Math.min(idx1, idx2);
+      const end = Math.max(idx1, idx2);
+      if (idx2 > idx1) {
+        for (let i = start; i <= end; i++) {
+          this.selectedRows.push(this.dataSource.data[i]);
+        }
+      } else {
+        for (let i = end; i >= start; i--) {
+          this.selectedRows.push(this.dataSource.data[i]);
+        }
+      }
+    } else
+      this.selectedRows = [row];
   }
 
   ngAfterViewInit(): void {
-    console.log('ngAfterViewInit')
     this.dataSource.sort = this.sort;
     this.dataSource.paginator = this.paginator;
     this.table.dataSource = this.dataSource;
 
     this.setTableResize(this.matTableRef.nativeElement.clientWidth);
-    // console.log(value);
-    // this.dataSource.data=value;
+
     this.initDisplayedColumns();
     this.table.renderRows();
     this.dataSource.load();
-    // this.dataSource.load();
-    // this.dataSource.load().subscribe(
-    //   value => {this.dataSource.data=value;}
-    // )
-    // this.dataSource.load().subscribe(
-    //   value => {
-    //
-    //     this.table.dataSource = this.dataSource;
-    //
-    //     this.setTableResize(this.matTableRef.nativeElement.clientWidth);
-    //     console.log(value);
-    //     this.dataSource.data=value;
-    //     this.initDisplayedColumns();
-    //     this.table.renderRows();
-    //   }
-    // )
-    // this.setColumnsWidth();
   }
 
-  onHeaderClick(event:MouseEvent) {
-    // console.log('onHeaderClick',event);
+  onHeaderClick(event: MouseEvent) {
+    console.log('onHeaderClick',event);
   }
 
   ngOnInit(): void {
-    this.dataSource=new TableDataSource(this.http,this.columns,this.url,this.totalProperty,this.dataProperty,this.fetchMethod);
-    this.columns=this.dataSource.columns;
   }
 
   initDisplayedColumns() {
@@ -119,12 +115,13 @@ export class TableComponent implements AfterViewInit, OnInit,AfterViewChecked {
       this.displayedColumns.push(column['dataIndex']);
     });
   }
-  setColumnsWidth():boolean{
-    let result=true;
+
+  setColumnsWidth(): boolean {
+    let result = true;
     for (const column of this.columns) {
-      let subRes =this.setColumnWidth(column);
-      if(!subRes)
-        result =false;
+      let subRes = this.setColumnWidth(column);
+      if (!subRes)
+        result = false;
     }
     return result;
   }
@@ -202,11 +199,11 @@ export class TableComponent implements AfterViewInit, OnInit,AfterViewChecked {
     }
   }
 
-  setColumnWidth(column: Column):boolean {
-    const className='mat-column-' + column.dataIndex;
+  setColumnWidth(column: Column): boolean {
+    const className = 'mat-column-' + column.dataIndex;
     const columnEls = Array.from(document.getElementsByClassName(className));
     // console.log('setColumnWidth',columnEls.length,'mat-column-' + column.dataIndex)
-    if(columnEls.length===0)
+    if (columnEls.length === 0)
       return false;
 
     columnEls.forEach((el: Element) => {
@@ -222,9 +219,10 @@ export class TableComponent implements AfterViewInit, OnInit,AfterViewChecked {
   onResize(event: MouseEvent) {
     this.setTableResize(this.matTableRef.nativeElement.clientWidth);
   }
-  ngAfterViewChecked(){
+
+  ngAfterViewChecked() {
     // console.log('ngAfterViewChecked');
-      if(!this.columnWidthInited&&this.setColumnsWidth())
-        this.columnWidthInited=true;
+    if (!this.columnWidthInited && this.setColumnsWidth())
+      this.columnWidthInited = true;
   }
 }

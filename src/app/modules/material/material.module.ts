@@ -13,6 +13,8 @@ import { MatSnackBarModule} from "@angular/material/snack-bar";
 import {MatTableModule} from "@angular/material/table";
 import {MatPaginatorModule} from "@angular/material/paginator";
 import {MatSortModule} from "@angular/material/sort";
+import {MatButtonToggleModule} from "@angular/material/button-toggle";
+import {MatMenuModule} from "@angular/material/menu";
 
 
 
@@ -32,7 +34,9 @@ import {MatSortModule} from "@angular/material/sort";
     MatSnackBarModule,
     MatTableModule,
     MatPaginatorModule,
-    MatSortModule
+    MatSortModule,
+    MatButtonToggleModule,
+    MatMenuModule
   ],
   exports:[
     MatTreeModule,
@@ -48,7 +52,9 @@ import {MatSortModule} from "@angular/material/sort";
     MatSnackBarModule,
     MatTableModule,
     MatPaginatorModule,
-    MatSortModule
+    MatSortModule,
+    MatButtonToggleModule,
+    MatMenuModule
   ]
 })
 export class MaterialModule { }

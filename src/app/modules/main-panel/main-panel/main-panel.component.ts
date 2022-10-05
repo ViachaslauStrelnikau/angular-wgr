@@ -5,6 +5,8 @@ import { map, shareReplay } from 'rxjs/operators';
 import {MenuTreeService} from "../menu-tree/menu-tree.service";
 import {FlatNode} from "../../../model/menu/flat-node";
 import {Column} from "../components/table/table-datasource";
+import {AuthService} from "../../../service/auth/auth.service";
+import {Button} from "../../../model/Button.model";
 
 @Component({
   selector: 'app-main-panel',
@@ -15,6 +17,21 @@ export class MainPanelComponent implements OnInit, OnDestroy{
   seletedDoc: FlatNode|undefined;
   selectDocSubscription: Subscription|undefined;
   columns:Column[]=[];
+  params={"search.routeId": 3,"search.type": 12,"task": "list","tableName": "CIM_SMGS","search.docViewType": "ProjectRoute"};
+  buttons:Button[]=[
+    {text:'Button1',id:'asd'},
+    {text:'Button2',id:'asd2',width:300},
+    {text:'Button3',id:'asd3'},
+    {text:'Button4',menu:[
+        {text:'Button2',id:'asd2',width:300},
+        {text:'Button3',id:'asd3'}
+      ]
+    },
+    {text:'Button4'},
+    {text:'Button4'},
+    {text:'Button4'},
+    {text:'Button4'}
+  ];
 
   isHandset$: Observable<boolean> = this.breakpointObserver.observe(Breakpoints.Handset)
     .pipe(
@@ -22,7 +39,7 @@ export class MainPanelComponent implements OnInit, OnDestroy{
       shareReplay()
     );
 
-  constructor(private breakpointObserver: BreakpointObserver, private menuTreeService:MenuTreeService) {}
+  constructor(private breakpointObserver: BreakpointObserver, private menuTreeService:MenuTreeService, public auth:AuthService) {}
 
   ngOnInit(): void {
     this.selectDocSubscription = this.menuTreeService.selectedNodeSubscription.subscribe(
