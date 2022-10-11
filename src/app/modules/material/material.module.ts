@@ -15,6 +15,7 @@ import {MatPaginatorModule} from "@angular/material/paginator";
 import {MatSortModule} from "@angular/material/sort";
 import {MatButtonToggleModule} from "@angular/material/button-toggle";
 import {MatMenuModule} from "@angular/material/menu";
+import {MatSelectModule} from "@angular/material/select";
 
 
 
@@ -36,7 +37,8 @@ import {MatMenuModule} from "@angular/material/menu";
     MatPaginatorModule,
     MatSortModule,
     MatButtonToggleModule,
-    MatMenuModule
+    MatMenuModule,
+    MatSelectModule
   ],
   exports:[
     MatTreeModule,
@@ -54,7 +56,8 @@ import {MatMenuModule} from "@angular/material/menu";
     MatPaginatorModule,
     MatSortModule,
     MatButtonToggleModule,
-    MatMenuModule
+    MatMenuModule,
+    MatSelectModule
   ]
 })
 export class MaterialModule { }

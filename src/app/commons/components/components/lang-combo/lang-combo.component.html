@@ -1,0 +1,8 @@
+<div class="lang-combo-container">
+  <mat-select [value]="currentLang" (selectionChange)="onSelect($event)">
+    <mat-select-trigger>
+      <mat-icon [svgIcon]="currentLang"></mat-icon><mat-label>{{ currentLang|translate }}</mat-label>
+    </mat-select-trigger>
+    <mat-option *ngFor="let lang of langs" [value]="lang"><mat-icon [svgIcon]="lang"></mat-icon>{{lang|translate}}</mat-option>
+  </mat-select>
+</div>

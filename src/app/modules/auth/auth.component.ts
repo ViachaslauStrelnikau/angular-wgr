@@ -4,6 +4,7 @@ import {AuthService} from "../../service/auth/auth.service";
 import {SpinnerService} from "../../service/spinner.service";
 import {Subscription} from "rxjs";
 import {MatSnackBar} from "@angular/material/snack-bar";
+import {Icons} from "../../commons/icons"
 
 @Component({
   selector: 'app-auth',
@@ -18,8 +19,10 @@ export class AuthComponent implements OnInit, OnDestroy {
   hide = true;
   login='damned_dementor'
   pass='admin_unlock'
+  iconsList:Icons
 
   constructor(private authService: AuthService, private spinnerService: SpinnerService,private _snackBar: MatSnackBar) {
+    this.iconsList=new Icons();
   }
 
   ngOnInit(): void {

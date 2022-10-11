@@ -1,0 +1,11 @@
+{
+  "ru": "Русский",
+  "en": "English",
+  "de": "Deutch",
+  "pl": "Polski",
+  "Auth": {
+    "username": "Имя пользователя",
+    "password": "Пароль",
+    "login": "Войти"
+  }
+}

@@ -8,6 +8,7 @@ import {FlatNode} from "../../../model/menu/flat-node";
 import {Subscription} from "rxjs";
 import {AuthService} from "../../../service/auth/auth.service";
 import {SpinnerService} from "../../../service/spinner.service";
+import {Icons} from "../../../commons/icons";
 
 @Component({
   selector: 'app-menu-tree',
@@ -17,6 +18,7 @@ import {SpinnerService} from "../../../service/spinner.service";
 export class MenuTreeComponent implements OnInit, OnDestroy {
   seletedDoc: FlatNode|undefined;
   selectDocSubscription: Subscription|undefined;
+  icons:Icons= new Icons();
 
   private _transformer = (node: MenuNode, level: number) => {
     return {
@@ -41,7 +43,7 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
   );
 
   getIcon(node:MenuNode):string{
-    return node.iconCls?node.iconCls:'document';
+    return node.iconCls?node.iconCls.toUpperCase():this.icons.DOCUMENT;
   }
 
   dataSource = new MatTreeFlatDataSource(this.treeControl, this.treeFlattener);
@@ -58,7 +60,7 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
 
     this.menuTreeService.getMenuTree()
       .subscribe((result: MenuNode[]) => {
-        result.push(new MenuNode('Exit','exit','exit'))
+        result.push(new MenuNode('Exit',this.icons.EXIT,'exit'))
         this.dataSource.data = result;
         this.spinner.hideSpinner();
       });

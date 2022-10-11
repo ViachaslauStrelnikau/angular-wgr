@@ -1,0 +1,11 @@
+.lang-combo-container{
+  padding: 3px;
+  border: 1px solid rgba(128, 128, 128, 0.6);
+  height: 30px;
+}
+.lang-combo-container mat-select-trigger mat-icon{
+  margin-bottom: 0px;
+  margin-top: 10px;
+  margin-right: 10px;
+  vertical-align: bottom;
+}

@@ -21,7 +21,7 @@
             (click)="onTreeClick(node)">
       <mat-icon
         class="mat-icon-rtl-mirror">{{treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'}}</mat-icon>
-      <mat-icon class="mat-icon-rtl-mirror" svgIcon="folderNew"></mat-icon>
+      <mat-icon class="mat-icon-rtl-mirror" [svgIcon]="treeControl.isExpanded(node)?icons.FOLDER_OPENED:icons.FOLDER"></mat-icon>
       {{node.name}}
     </button>
   </mat-tree-node>

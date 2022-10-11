@@ -8,7 +8,7 @@
             autofocus
             type="text"
             matInput
-            placeholder="Username"
+            placeholder="{{'Auth.username'|translate}}"
             formControlName="username"
             id="username"
             name="username"
@@ -21,7 +21,7 @@
           <input
             type="password"
             matInput
-            placeholder="Password"
+            placeholder="{{'Auth.password'|translate}}"
             formControlName="password"
             id="password"
             name="password"
@@ -36,11 +36,12 @@
       <mat-label *ngIf="error" >
         {{ error }}
       </mat-label>
-
+      <app-lang-combo></app-lang-combo>
       <div class="button" >
-        <button mat-raised-button [disabled]="!form.valid" type="submit" mat-button>Login</button>
+        <button mat-raised-button [disabled]="!form.valid" type="submit" mat-button>{{'Auth.login'|translate}}</button>
       </div>
 
     </form>
   </mat-card-content>
+  <mat-icon class="mat-icon-button" *ngFor="let icon of iconsList | keyvalue" [svgIcon]="icon.value"></mat-icon>
 </mat-card>
