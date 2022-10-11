@@ -60,7 +60,7 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
 
     this.menuTreeService.getMenuTree()
       .subscribe((result: MenuNode[]) => {
-        result.push(new MenuNode('Exit',this.icons.EXIT,'exit'))
+        result.push(new MenuNode('treeExit',this.icons.EXIT,'exit'))
         this.dataSource.data = result;
         this.spinner.hideSpinner();
       });

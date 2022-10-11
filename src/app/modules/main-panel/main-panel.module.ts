@@ -7,6 +7,8 @@ import {TableComponent} from "./components/table/table.component";
 import {ToolbarComponent} from "./components/toolbar/toolbar.component";
 import {RouterModule} from "@angular/router";
 import {MainPanelRoutingModule} from "./main-panel-routing.module";
+import {ComponentsModule} from "../../commons/components/components.module";
+import {TranslateModule} from "@ngx-translate/core";
 
 
 @NgModule({
@@ -20,7 +22,9 @@ import {MainPanelRoutingModule} from "./main-panel-routing.module";
     CommonModule,
     MaterialModule,
     RouterModule,
-    MainPanelRoutingModule
+    MainPanelRoutingModule,
+    ComponentsModule,
+    TranslateModule
   ]
 })
 export class MainPanelModule {

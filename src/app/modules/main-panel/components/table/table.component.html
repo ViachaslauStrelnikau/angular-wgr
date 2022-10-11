@@ -9,7 +9,7 @@
                     [matColumnDef]=column.dataIndex
                     (click)="onHeaderClick($event)">
         <th mat-header-cell *matHeaderCellDef>
-          <span mat-sort-header class="header-text">{{ column.name }}</span>
+          <span mat-sort-header class="header-text">{{(prefix?(prefix+'.'+ column.name):'') |translate}}</span>
           <span class="resize-handle" (mousedown)="onResizeColumn($event, i)"></span>
         </th>
         <!--   есди дата форматируем ее     -->

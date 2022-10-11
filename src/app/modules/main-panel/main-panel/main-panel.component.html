@@ -16,6 +16,10 @@
         <mat-icon aria-label="Side nav toggle icon">menu</mat-icon>
       </button>
       <span>WGR</span>
+      <span
+        style="margin-left: auto;">
+        <app-lang-combo ></app-lang-combo>
+      </span>
     </mat-toolbar>
     <!-- Add Content Here -->
 
@@ -29,6 +33,7 @@
                url="/Smgs_list.do"
                [columns]="columns"
                [params]="params"
+               prefix="smgs2"
     ></app-table>
     <!--    {{seletedDoc?seletedDoc.name:''}}-->
     <!-- Add Content Here -->

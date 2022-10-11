@@ -27,27 +27,39 @@ export class TableComponent implements AfterViewInit, OnInit, AfterViewChecked {
   @ViewChild(MatTable, {read: ElementRef}) private matTableRef!: ElementRef;
 
   /** Columns displayed in the table. Columns IDs can be added, removed, or reordered. */
-
   @Input()
   columns: Column[] = [];
+  /**table prefix for translate*/
+  @Input()
+  prefix = '';
+  /** URL data fetch*/
   @Input()
   url = 'http://localhost:3000/rows';
-  @Input()
-  currentPage = 1;
-  @Input()
-  paginatorOptions = [10, 20, 50, 200, 500];
-  @Input()
-  pageSize = 50;
-  @Input()
-  totalProperty = 'total'
-  @Input()
-  dataProperty = 'rows'
+  /**Data fetching method*/
   @Input()
   fetchMethod = 'post'
+  /**Data fetching params*/
   @Input()
   params = {}
+  /** Current page*/
+  @Input()
+  currentPage = 0;
+  /** Paginator options*/
+  @Input()
+  paginatorOptions = [10, 20, 50, 200, 500];
+  /** Initial page size*/
+  @Input()
+  pageSize = 50;
+  /**Property name of total record count*/
+  @Input()
+  totalProperty = 'total'
+  /**Property name of records data*/
+  @Input()
+  dataProperty = 'rows'
+  /** Table title*/
   @Input()
   title = ''
+  /**Selected rows*/
   @Input()
   selectedRows: MatRowDef<any>[] = [];
 
