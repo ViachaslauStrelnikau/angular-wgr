@@ -4,7 +4,7 @@
                [mode]="(isHandset$ | async) ? 'over' : 'side'"
                [opened]="(isHandset$ | async) === false">
     <mat-toolbar class="toolbar-sticky" color="primary">Menu</mat-toolbar>
-    <app-menu-tree></app-menu-tree>
+    <app-menu-tree class="tree-nav"></app-menu-tree>
   </mat-sidenav>
   <mat-sidenav-content>
     <mat-toolbar color="primary">
