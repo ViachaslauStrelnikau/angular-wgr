@@ -67,7 +67,6 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
   }
 
   onTreeClick(node: FlatNode) {
-    console.log(node)
     if(node.id==='exit')
       this.authService.logout();
     else
