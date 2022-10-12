@@ -17,7 +17,7 @@ export class AuthComponent implements OnInit, OnDestroy {
   error: string | undefined;
   form!: FormGroup;
   hide = true;
-  login='damned_dementor'
+  userName='damned_dementor'
   pass='admin_unlock'
   iconsList:Icons
 
@@ -32,12 +32,12 @@ export class AuthComponent implements OnInit, OnDestroy {
       }
     )
     this.form = new FormGroup({
-      username: new FormControl(this.login, [Validators.required]),
+      username: new FormControl(this.userName, [Validators.required]),
       password: new FormControl(this.pass, [Validators.required])
     });
   }
 
-  onSubmit() {
+  login() {
     this.spinnerService.showSpinner();
     this.authService.login(this.form.value.username, this.form.value.password);
   }
