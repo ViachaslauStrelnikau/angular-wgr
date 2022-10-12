@@ -22,7 +22,7 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
 
   private _transformer = (node: MenuNode, level: number) => {
     return {
-      expandable: !!node.children && node.children.length > 0,
+      expandable: !!node.children,
       name: node.text,
       level: level,
       id: node.id,

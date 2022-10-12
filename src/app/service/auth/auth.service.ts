@@ -4,6 +4,7 @@ import {environment} from "../../../environments/environment";
 import {BehaviorSubject, Subject} from "rxjs";
 import {SpinnerService} from "../spinner.service";
 import {Router} from "@angular/router";
+import {UserProfile} from "../../model/UserProfile.model";
 
 @Injectable({
   providedIn: 'root'
@@ -12,7 +13,7 @@ export class AuthService {
 
   private isAuthenticated = false;
   isAuthSubject: Subject<boolean> = new Subject<boolean>();
-  user = new BehaviorSubject<any>(null);
+  user = new BehaviorSubject<UserProfile|null>(null);
   authErrorSubject: Subject<any> = new Subject();
   loginUrl = '/j_spring_security_check'
 
@@ -53,7 +54,7 @@ export class AuthService {
             this.authErrorSubject.next('Wrong user name or password');
             this.spinnerService.hideSpinner();
           } else {
-            this.http.get(environment.baseUrl + '/User_userProvfile.do', {withCredentials: true})
+            this.http.get<UserProfile>(environment.baseUrl + '/User_userProvfile.do', {withCredentials: true})
               .subscribe(
                 value => {
                   console.log('SUCCESS!', value)
