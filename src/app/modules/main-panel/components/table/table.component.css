@@ -7,7 +7,7 @@ table th:hover .resize-handle {
   transition: .3s ease-in-out;
 }
 .selected{
-  background-color: darkgray;
+  background-color: lightgrey;
 }
 .header-text{
   color: black;

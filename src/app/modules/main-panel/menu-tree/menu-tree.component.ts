@@ -16,8 +16,6 @@ import {Icons} from "../../../commons/icons";
   styleUrls: ['./menu-tree.component.css']
 })
 export class MenuTreeComponent implements OnInit, OnDestroy {
-  seletedDoc: FlatNode|undefined;
-  selectDocSubscription: Subscription|undefined;
   icons:Icons= new Icons();
 
   private _transformer = (node: MenuNode, level: number) => {
@@ -48,15 +46,10 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
 
   dataSource = new MatTreeFlatDataSource(this.treeControl, this.treeFlattener);
 
-  constructor(private menuTreeService: MenuTreeService, private iconRegistry: MatIconRegistry,private authService:AuthService,private spinner:SpinnerService) {
+  constructor(public menuTreeService: MenuTreeService, private iconRegistry: MatIconRegistry, private authService:AuthService, private spinner:SpinnerService) {
   }
 
   ngOnInit(): void {
-    this.selectDocSubscription = this.menuTreeService.selectedNodeSubscription.subscribe(
-      value => {
-        this.seletedDoc = value
-      }
-    );
 
     this.menuTreeService.getMenuTree()
       .subscribe((result: MenuNode[]) => {
@@ -76,8 +69,6 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
   hasChild = (_: number, node: FlatNode) => node.expandable;
 
   ngOnDestroy(): void {
-    if(this.selectDocSubscription)
-      this.selectDocSubscription.unsubscribe();
   }
 }
 

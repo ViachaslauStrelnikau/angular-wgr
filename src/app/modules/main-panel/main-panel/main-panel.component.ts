@@ -14,7 +14,7 @@ import {Button} from "../../../model/Button.model";
   styleUrls: ['./main-panel.component.css']
 })
 export class MainPanelComponent implements OnInit, OnDestroy{
-  seletedDoc: FlatNode|undefined;
+  seletedDoc: FlatNode|null|undefined;
   selectDocSubscription: Subscription|undefined;
   columns:Column[]=[];
   params={"search.routeId": 3,"search.type": 12,"task": "list","tableName": "CIM_SMGS","search.docViewType": "ProjectRoute"};

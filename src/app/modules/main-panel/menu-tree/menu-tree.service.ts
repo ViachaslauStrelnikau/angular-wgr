@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import {HttpClient} from "@angular/common/http";
 import {MenuNode} from "../../../model/menu/menu-node";
 import {FlatNode} from "../../../model/menu/flat-node";
-import {Subject} from "rxjs";
+import {BehaviorSubject} from "rxjs";
 import {environment} from "../../../../environments/environment";
 
 @Injectable({
@@ -12,7 +12,7 @@ export class MenuTreeService {
 
   constructor(private http: HttpClient) { }
   seletedNod: FlatNode|undefined;
-  selectedNodeSubscription=new Subject<FlatNode>();
+  selectedNodeSubscription=new BehaviorSubject<FlatNode|null>(null);
 
   getMenuTree(){
     return this.http.get<MenuNode[]>(environment.baseUrl+'/Project_list.do',{withCredentials:true});
