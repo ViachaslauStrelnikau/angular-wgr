@@ -9,6 +9,9 @@ import {Button} from "../../../../model/Button.model";
 export class ToolbarComponent implements OnInit {
   @Input()
   buttons:Button[]=[]
+  @Input()
+  prefix=''
+
   constructor() { }
 
   ngOnInit(): void {

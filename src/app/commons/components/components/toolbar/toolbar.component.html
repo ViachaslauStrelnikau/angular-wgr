@@ -4,8 +4,8 @@
       <mat-button-toggle
         [style.width]="button.width?button.width+'px':null"
         (click)="button?.handler()">
-        <mat-icon>3d_rotation</mat-icon>
-        {{button.text}}
+        <mat-icon *ngIf="button.iconCls" [svgIcon]="button.iconCls.toUpperCase()"></mat-icon>
+        {{(prefix?(prefix+'.'):'')+button.text|translate}}
       </mat-button-toggle>
       <mat-button-toggle
         *ngIf="button.menu&&button.menu.length>0"
@@ -16,8 +16,8 @@
     </mat-button-toggle-group>
     <mat-menu #dropdownMenuTwo="matMenu">
       <button mat-menu-item *ngFor="let menuItem of button.menu" (click)="button?.handler()">
-        <mat-icon>3d_rotation</mat-icon>
-        {{menuItem.text}}</button>
+        <mat-icon [svgIcon]="button.iconCls?button.iconCls.toUpperCase():''"></mat-icon>
+        {{(prefix?(prefix+'.'):'')+menuItem.text|translate}}</button>
     </mat-menu>
   </div>
 </mat-toolbar>

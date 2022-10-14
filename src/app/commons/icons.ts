@@ -8,7 +8,7 @@ export class Icons {
   public readonly IMPORT = 'IMPORT'
   public readonly PREVIEW = 'PREVIEW'
   public readonly IMAGE_FILE = 'IMAGE_FILE'
-  public readonly ADD = 'ADD'
+  public readonly PLUS = 'PLUS'
   public readonly SEARCH = 'SEARCH'
   public readonly SETTINGS = 'SETTINGS'
   public readonly TEMPLATE = 'ADD'

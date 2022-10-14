@@ -85,7 +85,7 @@ export class AppComponent implements OnInit, OnDestroy {
       .addSvgIcon(icons.IMPORT, this.domSanitizer.bypassSecurityTrustResourceUrl('assets/images/svg/import.svg'))
       .addSvgIcon(icons.IMAGE_FILE, this.domSanitizer.bypassSecurityTrustResourceUrl('assets/images/svg/image_file.svg'))
       .addSvgIcon(icons.PREVIEW, this.domSanitizer.bypassSecurityTrustResourceUrl('assets/images/svg/print_preview.svg'))
-      .addSvgIcon(icons.ADD, this.domSanitizer.bypassSecurityTrustResourceUrl('assets/images/svg/plus.svg'))
+      .addSvgIcon(icons.PLUS, this.domSanitizer.bypassSecurityTrustResourceUrl('assets/images/svg/plus.svg'))
       .addSvgIcon(icons.SEARCH, this.domSanitizer.bypassSecurityTrustResourceUrl('assets/images/svg/search.svg'))
       .addSvgIcon(icons.SETTINGS, this.domSanitizer.bypassSecurityTrustResourceUrl('assets/images/svg/settings.svg'))
       .addSvgIcon(icons.TEMPLATE, this.domSanitizer.bypassSecurityTrustResourceUrl('assets/images/svg/template.svg'))

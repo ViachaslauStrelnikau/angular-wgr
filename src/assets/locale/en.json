@@ -85,5 +85,13 @@
     "konts": "Containers",
     "dattr": "Created"
   },
+  "docsList": {
+    "search": "Search",
+    "preview": "Preview",
+    "pdf": "Print PDF",
+    "create": "Create",
+    "create_vagon": "Wagon",
+    "create_cont": "Container"
+  },
   "menu": "Menu"
 }

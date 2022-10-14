@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import {ActivatedRoute, Params} from "@angular/router";
 import {Column} from "../../../../../commons/components/components/table/table-datasource";
 import {Button} from "../../../../../model/Button.model";
+import {Icons} from "../../../../../commons/icons";
 
 @Component({
   selector: 'app-smgs2',
@@ -17,19 +18,16 @@ export class Smgs2Component implements OnInit {
     {name: 'konts', dataIndex: 'konts', width: 20},
     {name: 'dattr', dataIndex: 'dattr', width: 30}
   ];
+  icons= new Icons();
   buttons:Button[]=[
-    {text:'Button1',id:'asd'},
-    {text:'Button2',id:'asd2',width:300},
-    {text:'Button3',id:'asd3'},
-    {text:'Button4',menu:[
-        {text:'Button2',id:'asd2',width:300},
-        {text:'Button3',id:'asd3'}
+    {text:'search',iconCls:this.icons.SEARCH},
+    {text:'preview',iconCls:this.icons.PREVIEW},
+    {text:'pdf',iconCls:this.icons.PDF},
+    {text:'create',iconCls:this.icons.PLUS,menu:[
+        {text:'create_vagon',iconCls:this.icons.DOCUMENT},
+        {text:'create_cont',iconCls:this.icons.DOCUMENT}
       ]
-    },
-    {text:'Button4'},
-    {text:'Button4'},
-    {text:'Button4'},
-    {text:'Button4'}
+    }
   ];
 
   constructor(private activatedRoute:ActivatedRoute) {

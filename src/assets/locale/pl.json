@@ -83,5 +83,13 @@
     "konts": "Kontenery",
     "dattr": "Utworzono"
   },
+  "docsList": {
+    "search": "Поиск",
+    "preview": "Предпросмотр",
+    "pdf": "Печать PDF",
+    "create": "Создать",
+    "create_vagon": "Повагонная",
+    "create_cont": "Контейнерная"
+  },
   "menu": "Menu"
 }
