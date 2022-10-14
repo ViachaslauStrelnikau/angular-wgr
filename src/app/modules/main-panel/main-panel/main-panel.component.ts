@@ -17,22 +17,6 @@ import {ActivatedRoute, Router} from "@angular/router";
 export class MainPanelComponent implements OnInit, OnDestroy{
   seletedDoc: FlatNode|null|undefined;
   selectDocSubscription: Subscription|undefined;
-  columns:Column[]=[];
-  params={"search.routeId": 3,"search.type": 12,"task": "list","tableName": "CIM_SMGS","search.docViewType": "ProjectRoute"};
-  buttons:Button[]=[
-    {text:'Button1',id:'asd'},
-    {text:'Button2',id:'asd2',width:300},
-    {text:'Button3',id:'asd3'},
-    {text:'Button4',menu:[
-        {text:'Button2',id:'asd2',width:300},
-        {text:'Button3',id:'asd3'}
-      ]
-    },
-    {text:'Button4'},
-    {text:'Button4'},
-    {text:'Button4'},
-    {text:'Button4'}
-  ];
 
   isHandset$: Observable<boolean> = this.breakpointObserver.observe(Breakpoints.Handset)
     .pipe(
@@ -56,7 +40,6 @@ export class MainPanelComponent implements OnInit, OnDestroy{
           this.router.navigate(['/main',value.nodeData.projectId,value.nodeData.routeId,value.nodeData.docName])
           console.log(value.nodeData);
         }
-        // this.onDocSelect();
       }
     );
   }
@@ -64,16 +47,6 @@ export class MainPanelComponent implements OnInit, OnDestroy{
   ngOnDestroy(): void {
     if(this.selectDocSubscription)
       this.selectDocSubscription.unsubscribe();
-  }
-
-  onDocSelect(){
-    this.columns=[
-      {name: 'hid', dataIndex: 'hid', width: 10,dataType:'number'},
-      {name: 'un', dataIndex: 'un', width: 30},
-      {name: 'vags', dataIndex: 'vags', width: 20},
-      {name: 'konts', dataIndex: 'konts', width: 20},
-      {name: 'dattr', dataIndex: 'dattr', width: 30}
-    ];
   }
 
 }

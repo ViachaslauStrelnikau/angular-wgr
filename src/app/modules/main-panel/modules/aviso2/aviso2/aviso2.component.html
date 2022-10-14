@@ -1,0 +1,11 @@
+<div class="main-panel" role="banner">
+  <app-toolbar
+    [buttons]="buttons"
+  ></app-toolbar>
+</div>
+<app-table class="content"
+           url="/Smgs_list.do"
+           [columns]="columns"
+           [params]="params"
+           prefix="smgs2"
+></app-table>

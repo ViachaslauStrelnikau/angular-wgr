@@ -1,0 +1,7 @@
+.content {
+  display: flex;
+  height: calc(100% - 9.3em);
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
