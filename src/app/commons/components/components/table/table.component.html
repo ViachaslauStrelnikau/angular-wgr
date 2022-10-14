@@ -28,14 +28,13 @@
           (click)="onRowClick(row,$event)"
       ></tr>
     </table>
-
-    <mat-paginator #paginator
-                   [pageIndex]="currentPage"
-                   [pageSize]="pageSize"
-                   [pageSizeOptions]="paginatorOptions"
-                   aria-label="Select page">
-    </mat-paginator>
   </div>
+  <mat-paginator #paginator
+                 [pageIndex]="currentPage"
+                 [pageSize]="pageSize"
+                 [pageSizeOptions]="paginatorOptions"
+                 aria-label="Select page">
+  </mat-paginator>
 </div>
 <div class="spinner-div" *ngIf="dataSource.loading">
   <mat-progress-spinner class="spinner" mode="indeterminate"></mat-progress-spinner>

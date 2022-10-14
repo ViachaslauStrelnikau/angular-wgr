@@ -11,8 +11,12 @@ table th:hover .resize-handle {
 }
 .header-text{
   color: black;
-  text-align: center;
+  display: flex;
+  justify-content: center;
   font-size: 12pt;
+}
+.mat-header-cell {
+  border-right: 1px solid darkgray;
 }
 .zebra{
   background-color: rgba(211, 211, 211, 0.16);
@@ -20,6 +24,10 @@ table th:hover .resize-handle {
 .mat-row:hover .mat-cell {
   background-color: rgba(169, 169, 169, 0.34);
   cursor: pointer;
+}
+.mat-cell {
+  text-align: center;
+  border-right: 1px solid lightgrey;
 }
 
 .resize-handle {
@@ -62,7 +70,7 @@ table th:hover .resize-handle {
   flex-direction: column;
 }
 .user-table-container {
-  /*height: calc(100% - 3em);*/
+  height: calc(100% - 3em);
   overflow: auto;
 }
 
