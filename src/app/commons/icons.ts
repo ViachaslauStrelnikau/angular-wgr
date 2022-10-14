@@ -14,4 +14,5 @@ export class Icons {
   public readonly TEMPLATE = 'ADD'
   public readonly UPLOAD = 'UPLOAD'
   public readonly DOCUMENT = 'DOCUMENT'
+  public readonly PDF = 'PDF'
 }
