@@ -22,19 +22,21 @@
       </span>
     </mat-toolbar>
     <!-- Add Content Here -->
+    <router-outlet>
 
-    <div class="main-panel" role="banner" *ngIf="auth.isAuth()&&seletedDoc&&seletedDoc.name==='smgs2'">
-      <app-toolbar
-        [buttons]="buttons"
-      ></app-toolbar>
-    </div>
-    <app-table class="content"
-               *ngIf="auth.isAuth()&&seletedDoc&&seletedDoc.name==='smgs2'"
-               url="/Smgs_list.do"
-               [columns]="columns"
-               [params]="params"
-               prefix="smgs2"
-    ></app-table>
+    </router-outlet>
+<!--    <div class="main-panel" role="banner" *ngIf="auth.isAuth()&&seletedDoc&&seletedDoc.name==='smgs2'">-->
+<!--      <app-toolbar-->
+<!--        [buttons]="buttons"-->
+<!--      ></app-toolbar>-->
+<!--    </div>-->
+<!--    <app-table class="content"-->
+<!--               *ngIf="auth.isAuth()&&seletedDoc&&seletedDoc.name==='smgs2'"-->
+<!--               url="/Smgs_list.do"-->
+<!--               [columns]="columns"-->
+<!--               [params]="params"-->
+<!--               prefix="smgs2"-->
+<!--    ></app-table>-->
     <!--    {{seletedDoc?seletedDoc.name:''}}-->
     <!-- Add Content Here -->
   </mat-sidenav-content>

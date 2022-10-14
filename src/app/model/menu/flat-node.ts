@@ -1,3 +1,5 @@
+import {NodeData} from "./node-data";
+
 /** Flat node with expandable and level information */
 export class FlatNode{
   expandable: boolean;
@@ -5,6 +7,7 @@ export class FlatNode{
   level: number;
   iconCls: string;
   id: string;
+  nodeData?:NodeData;
 
   constructor(expandable: boolean, name: string, level: number, iconCls: string, id: string) {
     this.expandable = expandable;
@@ -12,5 +15,8 @@ export class FlatNode{
     this.level = level;
     this.iconCls = iconCls;
     this.id = id;
+    let values=id.split('_')
+    if(values.length>4)
+      this.nodeData=new NodeData(values[0],+values[1],+values[2],values[3],values[4]);
   }
 }

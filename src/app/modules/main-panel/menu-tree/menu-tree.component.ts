@@ -16,16 +16,15 @@ import {Icons} from "../../../commons/icons";
   styleUrls: ['./menu-tree.component.css']
 })
 export class MenuTreeComponent implements OnInit, OnDestroy {
-  icons:Icons= new Icons();
+  icons: Icons = new Icons();
 
   private _transformer = (node: MenuNode, level: number) => {
-    return {
-      expandable: !!node.children,
-      name: node.text,
-      level: level,
-      id: node.id,
-      iconCls: node.iconCls
-    };
+    return new FlatNode(!!node.children,
+      node.text,
+      level,
+      node.iconCls,
+      node.id
+    )
   };
 
   treeControl = new FlatTreeControl<FlatNode>(
@@ -40,27 +39,27 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
     node => node.children,
   );
 
-  getIcon(node:MenuNode):string{
-    return node.iconCls?node.iconCls.toUpperCase():this.icons.DOCUMENT;
+  getIcon(node: MenuNode): string {
+    return node.iconCls ? node.iconCls.toUpperCase() : this.icons.DOCUMENT;
   }
 
   dataSource = new MatTreeFlatDataSource(this.treeControl, this.treeFlattener);
 
-  constructor(public menuTreeService: MenuTreeService, private iconRegistry: MatIconRegistry, private authService:AuthService, private spinner:SpinnerService) {
+  constructor(public menuTreeService: MenuTreeService, private iconRegistry: MatIconRegistry, private authService: AuthService, private spinner: SpinnerService) {
   }
 
   ngOnInit(): void {
 
     this.menuTreeService.getMenuTree()
       .subscribe((result: MenuNode[]) => {
-        result.push(new MenuNode('treeExit',this.icons.EXIT,'exit'))
+        result.push(new MenuNode('treeExit', this.icons.EXIT, 'exit'))
         this.dataSource.data = result;
         this.spinner.hideSpinner();
       });
   }
 
   onTreeClick(node: FlatNode) {
-    if(node.id==='exit')
+    if (node.id === 'exit')
       this.authService.logout();
     else
       this.menuTreeService.selectNode(node);

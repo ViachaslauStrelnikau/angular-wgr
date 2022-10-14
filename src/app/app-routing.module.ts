@@ -5,7 +5,8 @@ import {AuthComponent} from "./modules/auth/auth.component";
 const routes: Routes = [
   {path: 'main', loadChildren:() => import('./modules/main-panel/main-panel.module').then(value => value.MainPanelModule)},
   {path: 'auth', component: AuthComponent},
-  {path: '**', redirectTo:'auth'}
+  {path: '', component: AuthComponent}
+  // {path: '**', redirectTo:'auth'}
 ];
 
 @NgModule({

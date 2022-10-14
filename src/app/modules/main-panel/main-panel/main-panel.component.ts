@@ -4,9 +4,10 @@ import {Observable, Subscription} from 'rxjs';
 import { map, shareReplay } from 'rxjs/operators';
 import {MenuTreeService} from "../menu-tree/menu-tree.service";
 import {FlatNode} from "../../../model/menu/flat-node";
-import {Column} from "../components/table/table-datasource";
+import {Column} from "../../../commons/components/components/table/table-datasource";
 import {AuthService} from "../../../service/auth/auth.service";
 import {Button} from "../../../model/Button.model";
+import {ActivatedRoute, Router} from "@angular/router";
 
 @Component({
   selector: 'app-main-panel',
@@ -39,13 +40,23 @@ export class MainPanelComponent implements OnInit, OnDestroy{
       shareReplay()
     );
 
-  constructor(private breakpointObserver: BreakpointObserver, private menuTreeService:MenuTreeService, public auth:AuthService) {}
+  constructor(
+    private breakpointObserver: BreakpointObserver,
+    private menuTreeService:MenuTreeService,
+    public auth:AuthService,
+    private route: ActivatedRoute,
+    private router:Router
+  ) {}
 
   ngOnInit(): void {
     this.selectDocSubscription = this.menuTreeService.selectedNodeSubscription.subscribe(
       value => {
         this.seletedDoc = value;
-        this.onDocSelect();
+        if(value!=null&&value.nodeData!=null){
+          this.router.navigate(['/main',value.nodeData.projectId,value.nodeData.routeId,value.nodeData.docName])
+          console.log(value.nodeData);
+        }
+        // this.onDocSelect();
       }
     );
   }
