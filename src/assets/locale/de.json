@@ -94,5 +94,6 @@
     "create_vagon": "Wagon",
     "create_cont": "Container"
   },
-  "menu": "Menu"
+  "menu": "Menu",
+  "search": "Search"
 }

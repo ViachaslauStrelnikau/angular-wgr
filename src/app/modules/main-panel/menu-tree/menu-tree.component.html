@@ -1,29 +1,34 @@
-<mat-tree [dataSource]="dataSource" [treeControl]="treeControl">
-  <!-- This is the tree node template for leaf nodes -->
-  <mat-tree-node *matTreeNodeDef="let node"
-                 matTreeNodePadding
-                 [ngClass]="{'nodSelected': menuTreeService.selectedNodeSubscription.getValue()===node}">
-    <!-- use a disabled button to provide padding for tree leaf -->
-    <button mat-icon-button disabled style="width: 1em"></button>
-    <button mat-icon-button (click)="onTreeClick(node)">
-      <mat-icon class="mat-icon-button" [svgIcon]=getIcon(node)></mat-icon>
-      {{'MenuTree.'+node.name|translate}}
-    </button>
+<div class="tree-cintainer">
+  <mat-form-field class="sticky-search">
+    <input matInput minlength="2" (keyup)="applyFilter($event)" placeholder="{{'search'|translate}}" #input>
+  </mat-form-field>
+  <mat-tree [dataSource]="dataSource" [treeControl]="treeControl" class="tree-body">
+    <!-- This is the tree node template for leaf nodes -->
+    <mat-tree-node *matTreeNodeDef="let node"
+                   matTreeNodePadding
+                   [ngClass]="{'nodSelected': menuTreeService.selectedNodeSubscription.getValue()===node}">
+      <!-- use a disabled button to provide padding for tree leaf -->
+      <button mat-icon-button disabled style="width: 1em"></button>
+      <button mat-icon-button (click)="onTreeClick(node)">
+        <mat-icon class="mat-icon-button" [svgIcon]=getIcon(node)></mat-icon>
+        {{'MenuTree.'+node.name|translate}}
+      </button>
 
-  </mat-tree-node>
-  <!-- This is the tree node template for expandable nodes -->
-  <mat-tree-node *matTreeNodeDef="let node;when: hasChild"
-                 matTreeNodePadding
-                 [ngClass]="{'mat-menu-item-highlighted': menuTreeService.selectedNodeSubscription.getValue()===node}"
-  >
-    <button mat-icon-button
-            matTreeNodeToggle
-            [attr.aria-label]="'Toggle ' + node.name"
-            (click)="onTreeClick(node)">
-      <mat-icon
-        class="mat-icon-rtl-mirror">{{treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'}}</mat-icon>
-      <mat-icon class="mat-icon-rtl-mirror" [svgIcon]="treeControl.isExpanded(node)?icons.FOLDER_OPENED:icons.FOLDER"></mat-icon>
-      {{node.name}}
-    </button>
-  </mat-tree-node>
-</mat-tree>
+    </mat-tree-node>
+    <!-- This is the tree node template for expandable nodes -->
+    <mat-tree-node *matTreeNodeDef="let node;when: hasChild"
+                   matTreeNodePadding
+                   [ngClass]="{'mat-menu-item-highlighted': menuTreeService.selectedNodeSubscription.getValue()===node}"
+    >
+      <button mat-icon-button
+              matTreeNodeToggle
+              [attr.aria-label]="'Toggle ' + node.name"
+              (click)="onTreeClick(node)">
+        <mat-icon
+          class="mat-icon-rtl-mirror">{{treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'}}</mat-icon>
+        <mat-icon class="mat-icon-rtl-mirror" [svgIcon]="treeControl.isExpanded(node)?icons.FOLDER_OPENED:icons.FOLDER"></mat-icon>
+        {{node.name}}
+      </button>
+    </mat-tree-node>
+  </mat-tree>
+</div>

@@ -84,12 +84,13 @@
     "dattr": "Utworzono"
   },
   "docsList": {
-    "search": "Поиск",
-    "preview": "Предпросмотр",
-    "pdf": "Печать PDF",
-    "create": "Создать",
-    "create_vagon": "Повагонная",
-    "create_cont": "Контейнерная"
+    "search": "Szukaj",
+    "preview": "Podgląd",
+    "pdf": "Drukuj PDF",
+    "create": "Utwórz",
+    "create_vagon": "Wagonowa",
+    "create_cont": "Kontenerowa"
   },
-  "menu": "Menu"
+  "menu": "Menu",
+  "search": "Szukaj"
 }

@@ -5,7 +5,6 @@ import {MatIconRegistry} from "@angular/material/icon";
 import {MenuTreeService} from "./menu-tree.service";
 import {MenuNode} from "../../../model/menu/menu-node";
 import {FlatNode} from "../../../model/menu/flat-node";
-import {Subscription} from "rxjs";
 import {AuthService} from "../../../service/auth/auth.service";
 import {SpinnerService} from "../../../service/spinner.service";
 import {Icons} from "../../../commons/icons";
@@ -17,6 +16,7 @@ import {Icons} from "../../../commons/icons";
 })
 export class MenuTreeComponent implements OnInit, OnDestroy {
   icons: Icons = new Icons();
+  treeData:MenuNode[]=[];
 
   private _transformer = (node: MenuNode, level: number) => {
     return new FlatNode(!!node.children,
@@ -54,6 +54,7 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
       .subscribe((result: MenuNode[]) => {
         result.push(new MenuNode('treeExit', this.icons.EXIT, 'exit'))
         this.dataSource.data = result;
+        this.treeData=result;
         this.spinner.hideSpinner();
       });
   }
@@ -69,7 +70,55 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
   }
+
+  // filter recursively on a text string using property object value
+  filterRecursive(filterText: string, array: any[], property: string) {
+    let filteredData;
+
+    //make a copy of the data so we don't mutate the original
+    function copy(o: any) {
+      return Object.assign({}, o);
+    }
+
+    // has string
+    if (filterText) {
+      // need the string to match the property value
+      filterText = filterText.toLowerCase();
+      // copy obj so we don't mutate it and filter
+      filteredData = array.map(copy).filter(function x(y) {
+        if (y[property].toLowerCase().includes(filterText)) {
+          return true;
+        }
+        // if children match
+        if (y.children) {
+          return (y.children = y.children.map(copy).filter(x)).length;
+        }
+      });
+      // no string, return whole array
+    } else {
+      filteredData = array;
+    }
+
+    return filteredData;
+  }
+
+  // pass mat input string to recursive function and return data
+  filterTree(filterText: string) {
+    // use filter input text, return filtered TREE_DATA, use the 'name' object value
+    this.dataSource.data = this.filterRecursive(filterText, this.treeData, 'text');
+  }
+  applyFilter(event:any) {
+    let filterText=event.target.value
+    this.filterTree(filterText);
+    // show / hide based on state of filter string
+    if (filterText) {
+      this.treeControl.expandAll();
+    } else {
+      this.treeControl.collapseAll();
+    }
+  }
 }
+
 
 class MenuTreeComponentImpl extends MenuTreeComponent {
 }

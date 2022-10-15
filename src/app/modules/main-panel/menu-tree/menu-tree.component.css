@@ -1,4 +1,23 @@
 .nodSelected{
   background-color: lightgrey;
-  width: 150%;
+  width: 100%;
+}
+.sticky-search{
+  position: sticky;
+  top: 0; /* Sets the sticky toolbar to be on top */
+  z-index: 1000;
+  background-color: #FFFFFF;
+  margin-left: 5px;
+}
+.tree-cintainer{
+  width: 100%;
+  height: 100%;
+}
+.tree-body{
+  display: flex;
+  height: calc(100% - 4.1em);
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  overflow: auto;
 }
