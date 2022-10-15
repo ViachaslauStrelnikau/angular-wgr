@@ -8,6 +8,7 @@ import {AuthService} from "../../../service/auth/auth.service";
 import {SpinnerService} from "../../../service/spinner.service";
 import {Icons} from "../../../commons/icons";
 import {TranslatePipe} from "@ngx-translate/core";
+import {debounce, debounceTime, Subject, Subscription} from "rxjs";
 
 @Component({
   selector: 'app-menu-tree',
@@ -20,7 +21,8 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
   icons: Icons = new Icons();
   treeData:MenuNode[]=[];
   searchValue='';
-
+  searchFieldSubject:Subject<string> = new Subject<string>();
+  searchFieldSubscription:Subscription|undefined;
   private _transformer = (node: MenuNode, level: number) => {
     let txt=node.text;
     // to work search with translate properly we need to translate node ones
@@ -73,6 +75,11 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
         this.treeData=result;
         this.spinner.hideSpinner();
       });
+
+    // react on search field change after 400 ms
+    this.searchFieldSubscription=this.searchFieldSubject.pipe(debounceTime(400)).subscribe(
+      value => this.applyFilter(value)
+    )
   }
 
   onTreeClick(node: FlatNode) {
@@ -85,6 +92,8 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
   hasChild = (_: number, node: FlatNode) => node.expandable;
 
   ngOnDestroy(): void {
+    if(this.searchFieldSubscription)
+      this.searchFieldSubscription.unsubscribe();
   }
 
   // filter recursively on a text string using property object value
@@ -124,9 +133,22 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
     // use filter input text, return filtered TREE_DATA, use the 'name' object value
     this.dataSource.data = this.filterRecursive(filterText, this.treeData, 'text');
   }
-  applyFilter(event:any) {
-    let filterText=event.target.value
-    this.filterTree(event.target.value);
+
+  /**
+   * search field change value
+   * @param event
+   */
+  searchValueChanged(event:any){
+    let filterText=event.target.value;
+    this.searchFieldSubject.next(filterText);
+  }
+
+  /**
+   * applying filter to tree
+   * @param filterText
+   */
+  applyFilter(filterText:string) {
+    this.filterTree(filterText);
     // show / hide based on state of filter string
     if (filterText) {
       this.treeControl.expandAll();

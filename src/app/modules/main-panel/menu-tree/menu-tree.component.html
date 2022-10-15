@@ -1,6 +1,6 @@
 <div class="tree-cintainer">
   <mat-form-field class="sticky-search">
-    <input matInput minlength="2" (keyup)="applyFilter($event)" placeholder="{{'search'|translate}}" #input>
+    <input matInput minlength="2" (keyup)="searchValueChanged($event)" placeholder="{{'search'|translate}}" #input>
   </mat-form-field>
   <mat-tree [dataSource]="dataSource" [treeControl]="treeControl" class="tree-body">
     <!-- This is the tree node template for leaf nodes -->
