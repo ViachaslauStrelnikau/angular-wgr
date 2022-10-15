@@ -10,6 +10,7 @@ import {MainPanelRoutingModule} from "./main-panel-routing.module";
 import {ComponentsModule} from "../../commons/components/components.module";
 import {TranslateModule} from "@ngx-translate/core";
 import { HomeComponent } from './components/home/home.component';
+import {PipesModule} from "../../pipes/pipes.module";
 
 
 @NgModule({
@@ -24,7 +25,8 @@ import { HomeComponent } from './components/home/home.component';
     RouterModule,
     MainPanelRoutingModule,
     ComponentsModule,
-    TranslateModule
+    TranslateModule,
+    PipesModule
   ]
 })
 export class MainPanelModule {

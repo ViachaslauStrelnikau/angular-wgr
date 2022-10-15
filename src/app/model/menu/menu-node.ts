@@ -4,6 +4,7 @@ export class MenuNode{
   expanded?: boolean;
   iconCls: string;
   id: string;
+  translated=false;
 
 
   constructor(text: string, iconCls: string, id: string, children?: MenuNode[], expanded?: boolean) {

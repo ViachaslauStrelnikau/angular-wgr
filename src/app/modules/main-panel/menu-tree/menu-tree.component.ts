@@ -1,26 +1,37 @@
 import {FlatTreeControl} from '@angular/cdk/tree';
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit, ViewEncapsulation} from '@angular/core';
 import {MatTreeFlatDataSource, MatTreeFlattener} from "@angular/material/tree";
-import {MatIconRegistry} from "@angular/material/icon";
 import {MenuTreeService} from "./menu-tree.service";
 import {MenuNode} from "../../../model/menu/menu-node";
 import {FlatNode} from "../../../model/menu/flat-node";
 import {AuthService} from "../../../service/auth/auth.service";
 import {SpinnerService} from "../../../service/spinner.service";
 import {Icons} from "../../../commons/icons";
+import {TranslatePipe} from "@ngx-translate/core";
 
 @Component({
   selector: 'app-menu-tree',
   templateUrl: './menu-tree.component.html',
-  styleUrls: ['./menu-tree.component.css']
+  styleUrls: ['./menu-tree.component.css'],
+  encapsulation: ViewEncapsulation.None,
+  providers:[TranslatePipe]
 })
 export class MenuTreeComponent implements OnInit, OnDestroy {
   icons: Icons = new Icons();
   treeData:MenuNode[]=[];
+  searchValue='';
 
   private _transformer = (node: MenuNode, level: number) => {
-    return new FlatNode(!!node.children,
-      node.text,
+    let txt=node.text;
+    // to work search with translate properly we need to translate node ones
+    if(!node.children&&!node.translated) {
+      txt = this.translatePipe.transform('MenuTree.' + node.text);
+      node.text=txt;
+      node.translated=true;
+    }
+    return new FlatNode(
+      !!node.children,
+      txt,
       level,
       node.iconCls,
       node.id
@@ -45,14 +56,19 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
 
   dataSource = new MatTreeFlatDataSource(this.treeControl, this.treeFlattener);
 
-  constructor(public menuTreeService: MenuTreeService, private iconRegistry: MatIconRegistry, private authService: AuthService, private spinner: SpinnerService) {
+  constructor(public menuTreeService: MenuTreeService,
+              private authService: AuthService,
+              private spinner: SpinnerService,
+              private translatePipe:TranslatePipe
+              ) {
   }
 
   ngOnInit(): void {
 
     this.menuTreeService.getMenuTree()
       .subscribe((result: MenuNode[]) => {
-        result.push(new MenuNode('treeExit', this.icons.EXIT, 'exit'))
+        result.push(new MenuNode('treeExit', this.icons.EXIT, 'exit'));
+        // this.translateTree(result);
         this.dataSource.data = result;
         this.treeData=result;
         this.spinner.hideSpinner();
@@ -86,6 +102,7 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
       filterText = filterText.toLowerCase();
       // copy obj so we don't mutate it and filter
       filteredData = array.map(copy).filter(function x(y) {
+        // console.log(y[property].toLowerCase());
         if (y[property].toLowerCase().includes(filterText)) {
           return true;
         }
@@ -109,13 +126,14 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
   }
   applyFilter(event:any) {
     let filterText=event.target.value
-    this.filterTree(filterText);
+    this.filterTree(event.target.value);
     // show / hide based on state of filter string
     if (filterText) {
       this.treeControl.expandAll();
     } else {
       this.treeControl.collapseAll();
     }
+    this.searchValue=filterText;
   }
 }
 
