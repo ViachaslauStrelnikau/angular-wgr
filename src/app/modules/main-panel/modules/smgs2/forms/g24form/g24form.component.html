@@ -1,0 +1,51 @@
+<div class="container">
+  <h3 mat-dialog-title>!Документы приложенные отправителем</h3>
+  <mat-sidenav-container class="sidenav-container">
+    <mat-sidenav class="sidenav"
+                 mode='side'
+                 opened>
+      <!--    <mat-toolbar>!Документы приложенные отправителем</mat-toolbar>-->
+      <mat-nav-list class="tree">
+        <app-g24-tree></app-g24-tree>
+      </mat-nav-list>
+
+    </mat-sidenav>
+    <mat-sidenav-content>
+      <mat-toolbar color="primary">
+        <button mat-raised-button
+                (click)="importDocsFromXls()"
+        >
+          <mat-icon [svgIcon]="'excel'"></mat-icon>
+          !Импорт из Excel</button>
+      </mat-toolbar>
+      <div class="content">
+        <app-g24-details *ngIf="g24Service.getSelection().length>0&&g24Service.getSelection()[0].type==='CimSmgsDocs'">
+        </app-g24-details>
+      </div>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+
+  <!--      Панель управления элементами-->
+  <div style="float: left;">
+    <button mat-raised-button
+            *ngIf="g24Service.getSelection().length>0"
+            (click)="addDoc()">
+      +!Документ
+    </button>
+
+    <button mat-raised-button
+            *ngIf="g24Service.getSelection().length>0&&g24Service.getSelection()[0].type==='CimSmgsDocs'"
+            (click)="deleteDoc()">
+      !Удалить
+    </button>
+  </div>
+  <!--  Кнопки управления диалогом-->
+  <div mat-dialog-actions style="float: right;">
+    <button mat-raised-button (click)="save()">
+      <mat-icon [svgIcon]="'save'"></mat-icon>
+      Ok</button>
+    <button mat-raised-button [mat-dialog-close]>
+      <mat-icon [svgIcon]="'exit'"></mat-icon>
+      Отмена</button>
+  </div>
+</div>

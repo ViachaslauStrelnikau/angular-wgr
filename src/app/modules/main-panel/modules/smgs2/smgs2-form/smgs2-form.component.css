@@ -1,0 +1,70 @@
+.smgs2 {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  overflow: auto;
+}
+
+.blank {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+mat-form-field textarea {
+  resize: none;
+}
+
+/*textarea{*/
+/*  resize: none;*/
+/*  font-family: Roboto, "Helvetica Neue", sans-serif;*/
+/*}*/
+/*input{*/
+/*  font-family: Roboto, "Helvetica Neue", sans-serif;*/
+/*}*/
+
+:host >>> .small-button-withwrap .mat-button-wrapper {
+  display: flex !important;
+  position: relative;
+  line-height: normal;
+  justify-content: center !important;
+}
+:host >>> .small-button-20px .mat-button-wrapper {
+  height: 20px;
+  display: flex !important;
+  position: relative;
+  top: -7px;
+  justify-content: center !important;
+}
+
+:host >>> .small-input-bottom-padding .mat-form-field-wrapper {
+  padding-bottom: 1em !important;
+  padding-top: 0;
+  height: 40px;
+  font-size: 15px;
+}
+
+:host >>> .small-textarea-bottom-padding .mat-form-field-wrapper {
+  padding-bottom: 1em !important;
+  padding-top: 0;
+  font-size: 15px;
+}
+
+:host >>> .small-textarea-bottom-padding.small-thin-field .mat-form-field-infix {
+  border-top: 0;
+}
+
+:host >>> .bottom-toolbar .mat-toolbar-single-row{
+  position: relative !important;
+  width: 100%;
+  height: 40px;
+  overflow: hidden;
+}
+
+.outlined-input {
+  border: 1px solid rgba(211, 211, 211, 0.9) !important;
+}
+button{
+  white-space: pre-wrap !important;
+}

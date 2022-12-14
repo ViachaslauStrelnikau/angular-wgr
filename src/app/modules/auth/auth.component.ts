@@ -35,6 +35,8 @@ export class AuthComponent implements OnInit, OnDestroy {
       username: new FormControl(this.userName, [Validators.required]),
       password: new FormControl(this.pass, [Validators.required])
     });
+    // для тестирония
+    this.login();
   }
 
   login() {

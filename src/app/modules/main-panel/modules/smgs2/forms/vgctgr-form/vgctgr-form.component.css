@@ -1,0 +1,39 @@
+.container{
+  position: relative;
+  height: calc(100% - 50px);
+}
+.sidenav-container {
+  height: calc(100% - 50px);
+  position: relative;
+}
+
+.sidenav {
+  min-width: 200px;
+  max-width: 400px;
+  width: 40%;
+}
+
+.sidenav .mat-toolbar {
+  background: inherit;
+}
+
+.mat-toolbar.mat-primary {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.content{
+  margin: 5px;
+}
+
+/*.bottom-toolbar{*/
+/*  height: 50px ;*/
+/*  position: absolute;*/
+/*  bottom: 0;*/
+/*}*/
+
+.tree{
+  width: 100%;
+  /*overflow: hidden;*/
+}

@@ -1,0 +1,23 @@
+mat-form-field{
+  width: 100%;
+}
+mat-form-field textarea{
+  resize: none;
+}
+.container{
+  position: relative;
+  height: calc(100% - 50px);
+}
+.form{
+  height: calc(100% - 50px);
+  position: relative;
+  overflow: auto;
+}
+.name-buttons{
+  display: flex;
+  flex-direction: column;
+}
+.name{
+  display: flex;
+  flex-direction: row;
+}

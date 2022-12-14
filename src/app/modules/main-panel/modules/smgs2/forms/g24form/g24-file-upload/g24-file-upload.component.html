@@ -1,0 +1,35 @@
+<app-file-upload-dialog>
+  <!--  Таможенный код-->
+  <div class="button-field">
+    <mat-form-field class="field">
+      <mat-label>!Таможенный код</mat-label>
+      <input matInput type="text"
+             [(ngModel)]="doc.ncas"
+             maxlength="128"
+      >
+    </mat-form-field>
+    <button mat-raised-button color="primary" class="nsi-button"
+            (click)="selectFieldOpt()">
+      ...
+    </button>
+  </div>
+
+  <!--  Текст(рус)-->
+  <mat-form-field class="field">
+    <mat-label>!Текст(рус)</mat-label>
+    <textarea matInput role="textbox" name="text1" rows="5" autocomplete="off"
+              [(ngModel)]="doc.text"
+              maxlength="1000"
+    ></textarea>
+  </mat-form-field>
+
+    <!--  Текст-->
+    <mat-form-field class="field">
+      <mat-label>!Текст</mat-label>
+      <textarea matInput role="textbox" name="text2" rows="5" autocomplete="off"
+                [(ngModel)]="doc.text2"
+                maxlength="1000"
+      ></textarea>
+  </mat-form-field>
+
+</app-file-upload-dialog>

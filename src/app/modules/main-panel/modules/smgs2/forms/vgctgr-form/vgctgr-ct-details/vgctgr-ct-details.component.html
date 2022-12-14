@@ -1,0 +1,43 @@
+<div class="details">
+  <!--  № Контейнера-->
+  <mat-form-field class="field">
+    <mat-label>!№ Контейнера</mat-label>
+    <input matInput type="text"
+           [(ngModel)]="value.utiN"
+           (focusout)="focusOutEvent($event)"
+           maxlength="160"
+    >
+  </mat-form-field>
+
+  <!--  Футовость-->
+  <mat-form-field class="field">
+    <mat-label>!Футовость</mat-label>
+    <input matInput type="number" min="0" max="99999"
+           [(ngModel)]="value.sizeFoot">
+  </mat-form-field>
+
+  <!--  Тара, кг-->
+  <mat-form-field class="field">
+    <mat-label>!Тара, кг, тн</mat-label>
+    <input matInput type="number" min="0" max="99999"
+           [(ngModel)]="value.taraKont"
+    >
+  </mat-form-field>
+
+  <!--  Типоразмер-->
+  <mat-form-field class="field">
+    <mat-label>!Типоразмер</mat-label>
+    <input matInput type="text"
+           [(ngModel)]="value.utiType"
+           maxlength="16"
+    >
+  </mat-form-field>
+
+  <!--  Макс. Грузоподъемность-->
+  <mat-form-field class="field">
+    <mat-label>!Макс. Грузоподъемность</mat-label>
+    <input matInput type="number" min="0" max="99999"
+           [(ngModel)]="value.grpod"
+    >
+  </mat-form-field>
+</div>

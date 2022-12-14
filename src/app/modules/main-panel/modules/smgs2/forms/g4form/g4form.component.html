@@ -1,0 +1,113 @@
+<div class="container">
+  <h1 mat-dialog-title>!Получатель</h1>
+
+  <form action="" [formGroup]="form" class="form">
+    <!--  Наименование-->
+    <div class="name">
+      <mat-form-field>
+        <mat-label>!Наименование</mat-label>
+        <textarea matInput role="textbox" name="smgs.g4r" rows="5" autocomplete="off" style="width: 100%;"
+                  formControlName="g4r"
+        ></textarea>
+      </mat-form-field>
+      <div class="name-buttons">
+        <button mat-raised-button color="primary" style="margin-bottom: 5px"
+                (click)="selectPoluch()">
+          ...
+        </button>
+        <button mat-raised-button color="primary"
+                (click)="translitG4()">
+          Translit
+        </button>
+      </div>
+    </div>
+
+    <!--  Код получателя-->
+    <mat-form-field>
+      <mat-label>!Код отправителя</mat-label>
+      <input type="text" matInput role="textbox" name="smgs.g5_" autocomplete="off" style="width: 100%;"
+             formControlName="g5_"/>
+    </mat-form-field>
+
+    <!--  Страна-->
+    <div>
+      <mat-form-field style="width: 20%">
+        <mat-label>!Код</mat-label>
+        <input type="text" matInput role="textbox" name="smgs.g45_1" autocomplete="off"
+               formControlName="g45_1"/>
+      </mat-form-field>
+      <!--    Страна-->
+      <mat-form-field style="margin-left:10px;width: 60%">
+        <mat-label>!Страна</mat-label>
+        <input type="text" matInput role="textbox" name="smgs.g46r" autocomplete="off"
+               formControlName="g46r"/>
+      </mat-form-field>
+    </div>
+
+    <!--  Город-->
+    <mat-form-field>
+      <mat-label>!Город</mat-label>
+      <input type="text" matInput role="textbox" name="smgs.g48r" autocomplete="off" style="width: 100%;"
+             formControlName="g48r"/>
+    </mat-form-field>
+
+    <!--  Адрес-->
+    <mat-form-field>
+      <mat-label>!Адрес</mat-label>
+      <textarea matInput role="textbox" name="smgs.g49r" rows="5" autocomplete="off" style="width: 100%;"
+                formControlName="g49r"
+      ></textarea>
+    </mat-form-field>
+
+    <!--  Индекс-->
+    <mat-form-field>
+      <mat-label>!Индекс</mat-label>
+      <input type="text" matInput role="textbox" name="smgs.g47_1" autocomplete="off" style="width: 100%;"
+             formControlName="g47_1"/>
+    </mat-form-field>
+
+    <!--  Доп. инфо-->
+    <mat-form-field>
+      <mat-label>!Доп. инфо</mat-label>
+      <textarea matInput role="textbox" name="smgs.g4_dop_info" rows="5" autocomplete="off" style="width: 100%;"
+                formControlName="g4_dop_info"
+      ></textarea>
+    </mat-form-field>
+
+    <!--  Код ОКПО-->
+    <div>
+      <mat-form-field style="width: 40%">
+        <mat-label>!Код ОКПО</mat-label>
+        <input type="text" matInput role="textbox" name="smgs.g5" autocomplete="off"
+               formControlName="g5"/>
+      </mat-form-field>
+      <!--    Код ИИН-->
+      <mat-form-field style="margin-left:10px;width: 40%">
+        <mat-label>!Код ИИН</mat-label>
+        <input type="text" matInput role="textbox" name="smgs.g_5inn" autocomplete="off"
+               formControlName="g_5inn"/>
+      </mat-form-field>
+    </div>
+
+  </form>
+
+  <div mat-dialog-actions style="display: flex;justify-content: space-between;">
+    <div style=" justify-content: flex-start;">
+      <button mat-raised-button
+              (click)="clearForm()">
+        <mat-icon [svgIcon]="'erase'"></mat-icon>
+        !Очистить
+      </button>
+    </div>
+    <div style=" justify-content: flex-end;">
+      <button mat-raised-button (click)="save()" [disabled]="form.invalid">
+        <mat-icon [svgIcon]="'save'"></mat-icon>
+        !Сохранить
+      </button>
+      <button mat-raised-button [mat-dialog-close]>
+        <mat-icon [svgIcon]="'exit'"></mat-icon>
+        !Закрыть
+      </button>
+    </div>
+  </div>
+</div>

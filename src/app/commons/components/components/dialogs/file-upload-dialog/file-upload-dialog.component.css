@@ -1,0 +1,13 @@
+.container{
+  height: calc(100% - 50px);
+  position: relative;
+}
+.form{
+  height: calc(100% - 50px);
+  position: relative;
+}
+.list{
+  height: calc(100% - 100px);
+  position: relative;
+  overflow: auto;
+}

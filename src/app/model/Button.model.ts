@@ -1,10 +1,12 @@
 export class Button{
   text:string
   id?:string
-  handler?(){}
+  handler? = (event: MouseEvent) => {
+  }
   width?:number
   menu?:Button[]
   iconCls?:string
+  class?: string
 
   constructor(text: string, id: string,func?:any) {
     this.text = text;

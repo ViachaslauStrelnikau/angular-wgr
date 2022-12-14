@@ -1,0 +1,57 @@
+<div class="details">
+  <!--  Таможенный код-->
+  <div class="button-field">
+    <mat-form-field class="field">
+      <mat-label>!Таможенный код</mat-label>
+      <input matInput type="text"
+             [(ngModel)]="doc.ncas"
+             (focusout)="focusOutEvent($event)"
+             maxlength="128"
+      >
+    </mat-form-field>
+    <button mat-raised-button color="primary" class="nsi-button"
+            (click)="selectFieldOpt()">
+      ...
+    </button>
+  </div>
+
+  <!--  Текст(рус)-->
+  <mat-form-field class="field">
+    <mat-label>!Текст(рус)</mat-label>
+    <textarea matInput role="textbox" name="text1" rows="5" autocomplete="off"
+              [(ngModel)]="doc.text"
+              (focusout)="focusOutEvent($event)"
+              maxlength="1000"
+    ></textarea>
+  </mat-form-field>
+
+  <!--  № документа-->
+  <mat-form-field class="field">
+    <mat-label>!№ документа</mat-label>
+    <input matInput type="text"
+           [(ngModel)]="doc.ndoc"
+           (focusout)="focusOutEvent($event)"
+           maxlength="2000"
+    >
+  </mat-form-field>
+  <mat-form-field class="field">
+    <input matInput
+           [matDatepicker]="picker"
+           (dateChange)=pickerChange()
+           [(ngModel)]="date"
+           name="dat"
+           role="textbox"
+ >
+    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+  </mat-form-field>
+
+  <!--  Количество-->
+  <mat-form-field class="field">
+    <mat-label>!Количество</mat-label>
+    <input matInput type="number" min="0" max="999"
+           [(ngModel)]="doc.ncopy"
+           (focusout)="focusOutEvent($event)"
+    >
+  </mat-form-field>
+</div>

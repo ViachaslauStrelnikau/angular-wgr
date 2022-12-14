@@ -1,0 +1,53 @@
+<div class="container">
+  <h1 mat-dialog-title>{{title}}</h1>
+  <mat-dialog-content>
+      <div style="width: 100%">
+        <ng-content></ng-content>
+        <mat-form-field style="width: 77%">
+          <input matInput type="text" readonly
+                 [value]="data.multiFile?data.selectedFiles.length.toString() + ' выбрано':
+                 (data.selectedFiles.length>0)?data.selectedFiles[0].name:''">
+        </mat-form-field>
+        <button type="button" mat-raised-button style="margin-left: 20px;" (click)="fileInput.click()">Choose File</button>
+        <input hidden #fileInput type="file"
+               [multiple]="data.multiFile"
+               [accept]="data.acceptedTypes"
+               (change)="onFileSelected($event)"
+        >
+      </div>
+      <mat-list class="list" *ngIf="data.multiFile">
+        <mat-list-item *ngFor="let file of data.selectedFiles;let idx =index">
+          <div style="display: flex;justify-content: space-between;width: 100%;">
+            <div style=" justify-content: flex-start;">
+              <mat-label style="width: 30px">{{idx + 1}}.</mat-label>
+              <mat-label>{{file.name}}</mat-label>
+            </div>
+            <button mat-raised-button (click)="deleteFile(idx)" style="justify-content: flex-end;">
+              <mat-icon svgIcon="{{icons.DELETE}}"></mat-icon>
+            </button>
+          </div>
+        </mat-list-item>
+      </mat-list>
+  </mat-dialog-content>
+  <!--  Кнопки управления диалогом-->
+  <div mat-dialog-actions style="justify-content: space-between">
+    <div style="float: left" *ngIf="templateUrl.length>0">
+      <button mat-raised-button (click)="downloadTemplate()">
+        <mat-icon [svgIcon]="'excel'"></mat-icon>
+        !Шаблон
+      </button>
+    </div>
+    <div style="float: right;">
+      <button mat-raised-button
+              [disabled]="data.selectedFiles.length===0"
+              (click)="upload()">
+        <mat-icon svgIcon="{{icons.UPLOAD}}"></mat-icon>
+        !Загрузить
+      </button>
+      <button mat-raised-button [mat-dialog-close]>
+        <mat-icon svgIcon="{{icons.EXIT}}"></mat-icon>
+        !Отмена
+      </button>
+    </div>
+  </div>
+</div>

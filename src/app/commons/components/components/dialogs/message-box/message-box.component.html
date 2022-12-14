@@ -1,0 +1,10 @@
+<h1 mat-dialog-title>{{title}}</h1>
+<mat-dialog-content>
+  <p *ngFor="let string of text" [innerHTML]=string|translate></p>
+</mat-dialog-content>
+<!--  Кнопки управления диалогом-->
+<div mat-dialog-actions style="margin: auto">
+  <button mat-raised-button [mat-dialog-close]>
+    !Ok
+  </button>
+</div>

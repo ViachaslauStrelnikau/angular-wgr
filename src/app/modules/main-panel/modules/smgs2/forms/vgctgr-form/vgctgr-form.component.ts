@@ -1,0 +1,70 @@
+import {Component, Inject, OnInit} from '@angular/core';
+import {VgctgrService} from "./vgctgr.service";
+import {Smgs2Service} from "../../smgs2-form/smgs2.service";
+import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
+import {CimSmgsCarlist} from "../../../../../../model/docs/cimsmgs-carlist.model";
+
+@Component({
+  selector: 'app-vgctgr-form',
+  templateUrl: './vgctgr-form.component.html',
+  styleUrls: ['./vgctgr-form.component.css']
+})
+export class VgctgrFormComponent implements OnInit {
+
+  // carlists: CimsmgsCarlist[] = [];
+  isCont = true;
+
+  constructor(public vgctgrService: VgctgrService,
+              private smgsService: Smgs2Service,
+              private dialogRef: MatDialogRef<VgctgrFormComponent>,
+              @Inject(MAT_DIALOG_DATA) public carlists: CimSmgsCarlist[]) {
+  }
+
+  ngOnInit(): void {
+    this.carlists = this.smgsService.transformCtVgGr(this.carlists);
+    this.isCont = this.smgsService.isContOtpr();
+    this.vgctgrService.data = this.carlists;
+    this.vgctgrService.refreshTree();
+    this.vgctgrService.isCont = this.isCont;
+
+    // this.vgctgrService.initData();
+
+    // this.smgsService.getSmgs()
+    //   .subscribe(
+    //     (smgs) => {
+    //       this.carlists = this.smgsService.transformCtVgGr(smgs.doc.cimSmgsCarLists);
+    //       this.vgctgrService.carlists = this.carlists;
+    //       this.vgctgrService.isCont = this.smgsService.currentDocIsCont();
+    //
+    //       this.vgctgrService.initData();
+    //
+    //
+    //     }
+    //   )
+  }
+
+  addVag() {
+    this.vgctgrService.addVag();
+  }
+
+  addKont() {
+    this.vgctgrService.addKont();
+  }
+
+  addGruz() {
+    this.vgctgrService.addGruz();
+  }
+
+  addDanGruz() {
+    this.vgctgrService.addDanGruz();
+  }
+
+  delete() {
+    this.vgctgrService.delete();
+  }
+
+  save() {
+    // console.log(this.vgctgrService.data);
+    this.dialogRef.close(this.vgctgrService.data);
+  }
+}

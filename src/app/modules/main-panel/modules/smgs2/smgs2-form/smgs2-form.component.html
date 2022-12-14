@@ -1,0 +1,338 @@
+<form class="smgs2" [formGroup]="form">
+  <img src="../../../assets/images/png/smgs2.png" class="blank">
+  <!--Сводная -->
+  <mat-checkbox name="smgs.kind" labelPosition="before" style="left: 10px;top: 11px;position: absolute"
+                formControlName="kind">!Сводная
+  </mat-checkbox>
+
+  <!-- Порядковый номер сверху-->
+  <mat-label style="left: 140px;top: 14px;width:200px;font-size:11pt;position: absolute">!Порядковый номер:</mat-label>
+  <mat-form-field style="left: 300px;top: -5px;width:35px;font-size:11pt;position: absolute">
+    <input matInput type="number" name="smgs.sort" min="0"
+           formControlName="sort"/>
+  </mat-form-field>
+
+  <!-- номер  поезда сверху-->
+  <mat-label style="left: 380px;top: 14px;width:100px;font-size:11pt;position: absolute">!№ поезда:</mat-label>
+  <mat-form-field style="left: 470px;top: -5px;width:190px;font-size:11pt;position: absolute;">
+    <input matInput type="text" name="smgs.npoezd" min="0"
+           formControlName="npoezd"/>
+  </mat-form-field>
+
+  <button id="checkET" mat-raised-button class="small-button-withwrap" style="left: 675px;top: 3px;width:225px; position: absolute;"
+          (click)="checkSmgsEcarriege()">!Проверить на соответствие электронной перевозке
+  </button>
+
+  <button id="copyFromTemplate" mat-raised-button class="small-button-withwrap" style="left: 675px;top: 39px;width:225px;position: absolute;"
+          (click)="templateCopy()">!Копия из шаблона или документа
+  </button>
+
+  <!-- перевозчкик левый верхний угол -->
+  <input type="text" name="smgs.perevozchik" readonly style="left: -30px;top: 220px;width: 160px;transform: rotate(270deg);border: 0;position: absolute"
+         formControlName="perevozchik"/>
+
+  <!--  1.Отправиетель-->
+  <!--Доп. лист -->
+  <mat-checkbox name="smgs.g1c" labelPosition="after" style="left: 350px;top: 79px;font-size: 11pt;position: absolute"
+                formControlName="g1c">!Доп. лист
+  </mat-checkbox>
+  <!--Кнопка Изменить отправителя-->
+  <button id="g1.change" mat-raised-button class="small-button-20px" style="left: 190px;top: 80px;position: absolute;"
+          (click)="g1change()">!Изменить
+  </button>
+  <!--    G1-->
+  <mat-form-field style="left: 73px;top: 90px;width: 543px;position: absolute" class="small-textarea-bottom-padding">
+    <textarea matInput readonly name="disp.g1" style="height: 70px" class="outlined-input"
+              formControlName="disp.g1"
+    ></textarea>
+  </mat-form-field>
+  <!--  g2_ Код отправителя-->
+  <mat-form-field style="left: 506px;top: 63px;width: 110px;position: absolute"
+                  class="small-input-bottom-padding">
+    <input matInput type="text" name="smgs.g2_" autocomplete="off" class="outlined-input"
+           formControlName="g2_">
+  </mat-form-field>
+
+  <!--g14 Подпись -->
+  <mat-form-field style="left: 146px;top: 170px;width: 472px;position: absolute" class="small-input-bottom-padding">
+    <input matInput type="text" role="textbox" size="1" name="smgs.g14" autocomplete="off" class="outlined-input"
+           formControlName="g14">
+  </mat-form-field>
+
+  <!--2.Станция отправления-->
+  <!-- g162r Станция рус-->
+  <mat-form-field style="left: 624px;top: 75px;width: 270px;position: absolute;z-index: 11" class="small-input-bottom-padding">
+    <input matInput type="text" role="textbox" size="1" name="smgs.g162r" autocomplete="off" class="outlined-input"
+           formControlName="g162r">
+  </mat-form-field>
+  <button id="g2.change" mat-raised-button class="small-button-20px" style="left: 900px;top: 92px;position: absolute;"
+          (click)="g2change()">...
+  </button>
+  <!-- g163r Жел. дор.-->
+  <mat-form-field style="left: 973px;top: 75px;width: 70px;position: absolute;z-index: 10" class="small-input-bottom-padding">
+    <input matInput type="text" role="textbox" size="1" name="smgs.g163r" autocomplete="off" class="outlined-input"
+           formControlName="g163r">
+  </mat-form-field>
+  <!--g171 код администрации-->
+  <mat-form-field style="left: 1057px;top: 65px;width: 27px; position: absolute" class="small-input-bottom-padding">
+    <input matInput type="text" role="textbox" size="1" name="smgs.g171" autocomplete="off" class="outlined-input"
+           formControlName="g171">
+  </mat-form-field>
+  <!--g17 код -->
+  <mat-form-field style="left: 1093px;top: 65px;width: 68px;position: absolute" class="small-input-bottom-padding">
+    <input matInput type="text" role="textbox" size="1" name="smgs.g17" autocomplete="off" class="outlined-input"
+           formControlName="g17">
+  </mat-form-field>
+  <!--g16_dop_info  доп информация  -->
+  <mat-form-field style="left: 624px;top: 99px;width: 537px;position: absolute;z-index: 11" class="small-input-bottom-padding">
+    <input matInput type="text" role="textbox" size="1" name="smgs.g16_dop_info" autocomplete="off" class="outlined-input"
+           formControlName="g16_dop_info">
+  </mat-form-field>
+
+  <!--  3.Заявления отправиеля-->
+  <mat-form-field style="left: 624px;top: 140px;width: 539px;position: absolute">
+  <textarea matInput role="textbox" name="smgs.zayav_otpr" style=" height: 224px" autocomplete="off" class="outlined-input"
+            formControlName="zayav_otpr"></textarea>
+  </mat-form-field>
+
+  <!--4.Получатель-->
+  <!--Доп. лист -->
+  <mat-checkbox name="smgs.g4c" labelPosition="after" style="left: 350px;top: 213px;font-size: 11pt;position: absolute"
+                formControlName="g4c">!Доп. лист
+  </mat-checkbox>
+  <!--Кнопка Изменить получателя-->
+  <button id="g4.change" mat-raised-button class="small-button-20px" style="left: 190px;top: 213px;position: absolute;"
+          (click)="g4change()">!Изменить
+  </button>
+  <!--    G4-->
+  <mat-form-field style="left: 73px;top: 230px;width: 543px;position: absolute" class="small-textarea-bottom-padding">
+    <textarea matInput readonly name="disp.g4" style="height: 87px" class="outlined-input"
+              formControlName="disp.g4"
+    ></textarea>
+  </mat-form-field>
+  <!--  g5_ Код получателя-->
+  <mat-form-field style="left: 506px;top: 195px;width: 110px;position: absolute" class="small-input-bottom-padding">
+    <input matInput type="text" role="textbox" size="1" name="smgs.g5_" autocomplete="off" class="outlined-input"
+           formControlName="g5_">
+  </mat-form-field>
+
+  <!--  5.-->
+  <!-- g12 Код администрации -->
+  <mat-form-field style="left: 508px;top: 328px;width: 25px;position: absolute" class="small-input-bottom-padding">
+    <input matInput type="text" role="textbox" size="1" name="smgs.g12" autocomplete="off" class="outlined-input"
+           formControlName="g12">
+  </mat-form-field>
+  <!-- g121 Код -->
+  <mat-form-field style="left: 545px;top: 328px;width: 70px;position: absolute" class="small-input-bottom-padding">
+    <input matInput type="text" role="textbox" size="1" name="smgs.g121" autocomplete="off" class="outlined-input"
+           formControlName="g121">
+  </mat-form-field>
+  <!--g101rСтанция рус-->
+  <mat-form-field style="left: 4px;top: 360px;width: 420px;position: absolute" class="small-input-bottom-padding">
+    <input matInput type="text" role="textbox" size="1" name="smgs.g101r" autocomplete="off" class="outlined-input"
+           formControlName="g101r">
+  </mat-form-field>
+  <button id="g5.change" mat-raised-button class="small-button-20px" style="left: 431px;top: 377px;position: absolute;"
+          (click)="g5change()">!Изменить
+  </button>
+  <!--g102r Жел дор-->
+  <mat-form-field style="left: 540px;top: 360px;width: 74px;position: absolute" class="small-input-bottom-padding">
+    <input matInput type="text" role="textbox" size="1" name="smgs.g102r" autocomplete="off" class="outlined-input"
+           formControlName="g102r">
+  </mat-form-field>
+  <!--g2017-->
+  <mat-form-field style="left: 4px;top: 390px;width: 611px;position: absolute" class="small-input-bottom-padding">
+    <input matInput type="text" role="textbox" size="1" name="smgs.g2017" autocomplete="off" class="outlined-input"
+           formControlName="g2017">
+  </mat-form-field>
+
+  <!--  6. Пограничные станции переходов-->
+  <button id="g6.change" mat-raised-button class="small-button-20px" style="left: 250px;top: 431px;position: absolute;"
+          (click)="g6change()">!Изменить
+  </button>
+  <mat-form-field style="left: 4px;top: 445px;width: 375px;position: absolute" class="small-textarea-bottom-padding">
+  <textarea matInput readonly role="textbox" name="disp.g6" style="height: 164px" class="outlined-input"
+            formControlName="disp.g6"></textarea>
+  </mat-form-field>
+
+  <!--  7. Вагон/контейнер.груз-->
+  <div style="left: 383px;top: 447px;width: 560px;position: absolute;height: 185px;background-color: white">
+    <!--    <textarea matInput readonly name="disp.g7v" style="height: 177px;background-color: white" class="outlined-input"></textarea>-->
+    <app-vagon-form-table
+      (dblclickTable)="onG7dblClick($event)"
+      [data]="dataObj.cimSmgsCarLists"
+    ></app-vagon-form-table>
+  </div>
+
+  <!--  <mat-form-field style="left: 73px;top: 216px;width: 543px;position: absolute">-->
+  <!--    <textarea matInput readonly name="disp.g4" style="height: 95px" class="outlined-input"></textarea>-->
+  <!--  </mat-form-field>-->
+
+  <!--  15 Наименование груза-->
+  <!--Доп. лист -->
+  <mat-checkbox name="smgs.g15c" labelPosition="after" style="left: 400px;top: 634px;font-size: 11pt;position: absolute"
+                formControlName="g15c">!Доп. лист
+  </mat-checkbox>
+  <button id="g15.change" mat-raised-button class="small-button-20px" style="left: 190px;top: 635px;position: absolute;"
+          (click)="g15change()">!Вагон/конетйнер/груз
+  </button>
+  <div style="left: 4px;top: 660px;width: 901px;height: 310px; position: absolute;background-color: white;border: 1px solid rgba(211, 211, 211, 0.9)"
+       class="small-textarea-bottom-padding">
+    <app-cargo-form-table
+      (dblclickTable)="onG15dblClick($event)"
+      [data]="getGruzs()"
+    >
+    </app-cargo-form-table>
+  </div>
+  <!--  <mat-form-field style="left: 4px;top: 650px;width: 900px; position: absolute" class="small-textarea-bottom-padding">-->
+  <!--    <textarea matInput role="textbox" name="disp.g7g" style="height: 300px;background-color: white" readonly class="outlined-input"></textarea>-->
+  <!--  </mat-form-field>-->
+
+  <!--Количество конетйнеров ctcount-->
+  <mat-form-field style="left: 557px;top: 956px;width: 115px;position: absolute;" class="small-textarea-bottom-padding">
+    <textarea matInput role="textbox" name="disp.ctcount" style="height: 35px;background-color: white" readOnly class="outlined-input"></textarea>
+  </mat-form-field>
+
+  <!--  Места plcount-->
+  <mat-form-field style="left: 673px;top: 956px;width: 115px;position: absolute;" class="small-textarea-bottom-padding">
+    <textarea matInput role="textbox" name="disp.plcount" style="height: 35px;background-color: white" readOnly class="outlined-input"></textarea>
+  </mat-form-field>
+
+  <!--Тара g24T-->
+  <mat-label style="left: 793px;top: 974px;width: 15px;font-weight: bold;position: absolute">T:</mat-label>
+  <mat-form-field style="left: 811px;top: 967px;width: 94px;position: absolute;height: 20px" class="small-textarea-bottom-padding small-thin-field">
+    <input matInput type="text" name="smgs.g24T" readonly class="outlined-input"
+           formControlName="g24T">
+  </mat-form-field>
+
+  <!--Брутто g24B-->
+  <mat-label style="left: 793px;top: 994px;width: 15px;font-weight: bold;position: absolute">Б:</mat-label>
+  <mat-form-field style="left: 811px;top: 987px;width: 94px;height: 20px; " class="small-textarea-bottom-padding small-thin-field">
+    <input matInput type="text" name="smgs.g24B" readonly class="outlined-input"
+           formControlName="g24B">
+  </mat-form-field>
+
+  <!--Примечание g11_prim-->
+  <mat-form-field style="z-index: 9999; left: 4px;top: 956px; width: 550px; ;position: absolute" class="small-textarea-bottom-padding">
+    <textarea matInput role="textbox" name="smgs.g11_prim" style="height: 36px" autocomplete="off" formControlName="g11_prim" class="outlined-input"></textarea>
+  </mat-form-field>
+  <!--Контейнер-->
+  <mat-form-field style="left: 4px;top: 1000px;width: 550px;position: absolute" class="small-textarea-bottom-padding">
+    <textarea matInput role="textbox" name="disp.g7k" style="height: 48px" readonly autocomplete="off" class="outlined-input"></textarea>
+  </mat-form-field>
+
+  <!--  19 g2012 Пломбы-->
+  <!--Доп. лист -->
+  <mat-checkbox name="smgs.g19c" labelPosition="after" style="left: 1075px;top: 635px;font-size: 11pt;position: absolute"
+                formControlName="g19c">!Доп. лист
+  </mat-checkbox>
+  <button id="g19.change" mat-raised-button class="small-button-20px" style="left: 998px;top: 635px;width: 75px;position: absolute;"
+          (click)="plombsChange()">Изменить
+  </button>
+
+  <div style="left: 909px;top: 693px;width: 260px;height: 204px;position: absolute;background-color: white">
+    <app-plombs-form-table
+      (dblclickTable)="onPlombDblClick($event)"
+      [data]="getPlombs()">
+    </app-plombs-form-table>
+  </div>
+  <!--  <textarea role="textbox" name="smgs.g2012" cols="2" readOnly style="left: 909px;top: 693px;width: 257px;height: 198px;position: absolute;"-->
+  <!--            formControlName="g2012"></textarea>-->
+
+  <!-- 20 g22 Погружено-->
+  <mat-radio-group name="smgs.g22" style="left: 911px;top: 912px;position: absolute;font-size: 10pt"
+                   formControlName="g22">
+    <mat-radio-button value="1" checked style="margin-right: 10px">Отправитель</mat-radio-button>
+    <mat-radio-button value="2">Перевозчик</mat-radio-button>
+  </mat-radio-group>
+
+  <!--  21. gs_48 Способ определения массы-->
+  <mat-form-field style="left: 910px;top: 938px;width: 188px;position: absolute" class="small-textarea-bottom-padding">
+  <textarea matInput role="textbox" name="smgs.gs_48" rows="4" cols="20" readonly style="height: 51px" class="outlined-input"
+            formControlName="gs_48"
+  ></textarea>
+  </mat-form-field>
+  <button id="g21.change" mat-raised-button class="small-button-20px" style="left: 1105px;top: 953px;position: absolute;"
+          (click)="g21change()">...
+  </button>
+  <!--  22. Перевозчики-->
+  <button id="g22.change" mat-raised-button class="small-button-20px" style="left: 730px;top: 1021px;position: absolute;"
+          (click)="g22change()">!Изменить
+  </button>
+  <button id="g22.auto" mat-raised-button class="small-button-20px" style="left: 980px;top: 1021px;position: absolute;"
+          (click)="g22auto()">Auto
+  </button>
+  <div  style="left: 559px;top: 1045px;width: 605px;height: 309px;position: absolute;background-color: white">
+    <app-perevoz-form-table
+    [data]="dataObj.cimSmgsPerevoz"
+    (dblclickTable)="onG22dblClick($event)"
+    ></app-perevoz-form-table>
+  </div>
+<!--  <textarea role="textbox" name="disp.g22" rows="4" cols="20" readonly autocomplete="off"-->
+<!--            style="left: 559px;top: 1045px;width: 605px;height: 309px;position: absolute"></textarea>-->
+
+  <!--  23. Уплата провозных пошлин-->
+  <!--Доп. лист -->
+  <mat-checkbox name="smgs.g7c" labelPosition="after" style="left: 370px;top: 1074px;font-size: 11pt;position: absolute"
+                formControlName="g7c">!Доп. лист
+  </mat-checkbox>
+  <button id="g23.change" mat-raised-button class="small-button-20px" style="left: 250px;top: 1075px;position: absolute;"
+          (click)="g23change()">!Изменить
+  </button>
+  <div style="left: 4px;top: 1096px;width: 552px;height: 176px;background-color:white;position: absolute">
+    <app-smgs2-payment-form-table
+      (dblclickTable)="onG23dblClick($event)"
+      [data]="dataObj.cimSmgsPlatels"
+    >
+    </app-smgs2-payment-form-table>
+  </div>
+  <!--  <textarea role="textbox" name="disp.g23" rows="4" cols="20" readonly autocomplete="off"-->
+  <!--            style="left: 4px;top: 1096px;width: 546px;height: 176px;position: absolute"></textarea>-->
+
+  <!--  24. Документы, приложенные отправителем-->
+  <!--Доп. лист -->
+  <mat-checkbox name="smgs.g9c" labelPosition="after" style="left: 440px;top: 1280px;font-size: 11pt;position: absolute"
+                formControlName="g9c">!Доп. лист
+  </mat-checkbox>
+  <button id="g24.change" mat-raised-button class="small-button-20px" style="left: 320px;top: 1282px;position: absolute;"
+          (click)="g24change()">!Изменить
+  </button>
+  <mat-form-field style="left: 4px;top: 1300px;width: 550px;position: absolute" class="small-textarea-bottom-padding small-thin-field">
+    <textarea matInput role="textbox" name="disp.g24" readonly autocomplete="off" style="height: 166px" class="outlined-input"
+              formControlName="disp.g24"></textarea>
+  </mat-form-field>
+
+  <!--  25. Информация не предназначенная для перевозчика-->
+  <mat-form-field style="left: 559px;top: 1367px;width: 609px;position: absolute" class="small-textarea-bottom-padding">
+  <textarea matInput role="textbox" name="smgs.g15r" style="height: 85px;" autocomplete="off" class="outlined-input"
+            formControlName="g15r"></textarea>
+  </mat-form-field>
+
+  <!--  26. Дата заключения договара-->
+  <mat-form-field appearance="standard" style="left: 60px;top: 1511px;width: 180px;position: absolute">
+    <input matInput [matDatepicker]="picker"
+           (dateChange)="dateG281Change()"
+           name="smgs.g281" role="textbox" formControlName="g281">
+    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+  </mat-form-field>
+
+
+  <!--28 Отметки-->
+  <mat-form-field style="left: 559px;top: 1485px;width: 609px;position: absolute" class="small-textarea-bottom-padding">
+  <textarea matInput role="textbox" name="smgs.g26" style="height: 171px;" autocomplete="off" class="outlined-input"
+            formControlName="g26"></textarea>
+  </mat-form-field>
+
+  <!--  29 Отправка-->
+  <mat-form-field style="left: 920px;top: 20px;width: 200px;position: absolute" class="small-input-bottom-padding">
+    <input matInput type="text" role="textbox" size="1" name="smgs.g694" autocomplete="off" class="outlined-input"
+           formControlName="g694">
+  </mat-form-field>
+</form>
+
+
+<app-toolbar class="bottom-toolbar"
+             [buttons]="buttons"
+             [alignRight]="true"
+></app-toolbar>

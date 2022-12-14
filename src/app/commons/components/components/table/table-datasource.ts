@@ -3,10 +3,10 @@ import {MatPaginator} from '@angular/material/paginator';
 import {MatSort} from '@angular/material/sort';
 import {map, tap} from 'rxjs/operators';
 import {Observable, BehaviorSubject} from 'rxjs';
-import {HttpResponse} from "@angular/common/http";
+import {HttpParams, HttpResponse} from "@angular/common/http";
 import {TableComponent} from "./table.component";
 import {environment} from "../../../../../environments/environment";
-
+import {MessageBoxComponent} from "../dialogs/message-box/message-box.component";
 
 export interface TableItem {
   name: string;
@@ -15,28 +15,24 @@ export interface TableItem {
 }
 
 /**
- * Table column
- */
-export interface Column {
-  name: string,
-  dataIndex: string,
-  width: number,
-  dateFormat?: string,
-  dataType?: string
-}
-
-/**
  * Data source for the Table view. This class should
  * encapsulate all logic for fetching and manipulating the displayed data
  * (including sorting, pagination, and filtering).
  */
 export class TableDataSource extends DataSource<any> {
+  //Текущие данные для отображения на экране
   data: any[] = [];
+  // объект для навигации постраницам таблицы
   paginator: MatPaginator | undefined;
+  //объект для сортировки колонок
   sort: MatSort | undefined;
+  //объект данных
   private dataSubject = new BehaviorSubject<any[]>([]);
   // show loading spinner by default we load data
   loading = true;
+  // флаг того что компонент не отправляет запросы, а оперирует только имеющимися данными
+  offline=false;
+  // таблица владелец источника данных
   ownerTable: TableComponent
 
   constructor(table: TableComponent) {
@@ -50,19 +46,23 @@ export class TableDataSource extends DataSource<any> {
    * @returns A stream of the items to be rendered.
    */
   connect(): Observable<any[]> {
-    if (this.paginator && this.sort) {
-
+    if (this.sort)
       this.sort.sortChange.subscribe(
         () => this.getSortedData([...this.data]
         ));
 
+    if (this.paginator) {
       this.paginator.page.subscribe(
         () => this.load()
       )
-      return this.dataSubject.asObservable();
     } else {
-      throw Error('Please set the paginator and sort on the data source before connecting.');
+      this.load()
     }
+
+    return this.dataSubject.asObservable();
+    // else {
+    //   throw Error('Please set the paginator and sort on the data source before connecting.');
+    // }
   }
 
   /**
@@ -88,6 +88,7 @@ export class TableDataSource extends DataSource<any> {
 
         let colummnType: string = typeof this.data[0][this.sort.active];
 
+        if(this.ownerTable.columns)
         for (let column of this.ownerTable.columns) {
           if (column.dataIndex === sortDataIndex) {
             if (column.dateFormat) {
@@ -120,28 +121,40 @@ export class TableDataSource extends DataSource<any> {
    * Load data from backed server
    */
   load() {
-    let request: Observable<any>;
-    if (this.paginator) {
+    // console.log('datasource load',this.offline)
+    if(!this.offline) {
+      let request: Observable<any>,
+        paramsObject: {};
+
       this.loading = true;
-      const start = this.paginator.pageIndex * this.paginator.pageSize;
-      const paramsObject = {
-        ...this.ownerTable.params,
-        'page': this.paginator.pageIndex + 1,
-        'limit': this.paginator.pageSize,
-        start
-      };
+      if (this.paginator) {
+        const start = this.paginator.pageIndex * this.paginator.pageSize;
+        paramsObject = {
+          ...this.ownerTable.params,
+          'page': this.paginator.pageIndex + 1,
+          'limit': this.paginator.pageSize,
+          start
+        };
+      } else
+        paramsObject = {...this.ownerTable.params};
+
       // console.log('load paginator', this.paginator.pageIndex.toString(), this.paginator.pageSize.toString());
       if (this.ownerTable.fetchMethod === 'get') {
-        request = this.ownerTable.http.get<any[]>(environment.baseUrl+this.ownerTable.url, {
+        request = this.ownerTable.http.get<any[]>(environment.baseUrl + this.ownerTable.url, {
           observe: 'response',
           withCredentials: true,
           params: paramsObject
         })
       } else {
-        request = this.ownerTable.http.post<any[]>(environment.baseUrl+this.ownerTable.url, {}, {
+        let httpParams = new HttpParams();
+        for (const paramsObjectKey in paramsObject) {
+          // @ts-ignore
+          httpParams = httpParams.append(paramsObjectKey, paramsObject[paramsObjectKey])
+        }
+
+        request = this.ownerTable.http.post<any[]>(environment.baseUrl + this.ownerTable.url, httpParams, {
           observe: 'response',
-          withCredentials: true,
-          params: paramsObject
+          withCredentials: true
         })
       }
       request.pipe(
@@ -163,22 +176,37 @@ export class TableDataSource extends DataSource<any> {
             this.dataSubject.next(this.data);
           },
           error: errorResponse => {
+            this.loading = false;
             console.log('errorResponse', errorResponse)
             if (errorResponse.url.indexOf('Locale.do') !== -1)
               console.log('Unauthorized');
-            if (errorResponse.error.indexOf('NoSuchMethodException') !== -1)
+            const error = errorResponse.message ? errorResponse.message : errorResponse.error.message;
+            if (error.indexOf('NoSuchMethodException') !== -1)
               console.log('Wrong URL');
+
+            this.ownerTable.dialog.open(MessageBoxComponent, {
+              width: "50%",
+              data: {
+                title: 'Error!',
+                text: [error]
+              }
+            });
           }
         }
       )
-    } else {
-      // console.log('load without pagination');
-      this.ownerTable.http.get<any[]>(this.ownerTable.url).subscribe(
-        value => {
-          this.data = value;
-          this.dataSubject.next(value);
-        })
+    }else {
+      this.dataSubject.next(this.data);
+      // console.log(this.data)
     }
+
+    // else {
+    //   // console.log('load without pagination');
+    //   this.ownerTable.http.get<any[]>(this.ownerTable.url).subscribe(
+    //     value => {
+    //       this.data = value;
+    //       this.dataSubject.next(value);
+    //     })
+    // }
   }
 }
 

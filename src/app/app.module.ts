@@ -11,7 +11,6 @@ import {RouterModule} from "@angular/router";
 import {MissingTranslationHandler, TranslateLoader, TranslateModule} from "@ngx-translate/core";
 import {TranslateHttpLoader} from "@ngx-translate/http-loader";
 import {MissingTranslationService} from "./service/MissingTranslation.service";
-import { HighlightPipe } from './pipes/pipes/highlight.pipe';
 
 @NgModule({
   declarations: [

@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import {Column} from "../../../../../commons/components/components/table/table-datasource";
 import {Button} from "../../../../../model/Button.model";
 import {ActivatedRoute, Params} from "@angular/router";
+import {Column} from "../../../../../commons/components/components/table/model/column.model";
 
 @Component({
   selector: 'app-aviso2',

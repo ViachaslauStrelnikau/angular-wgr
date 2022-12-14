@@ -1,0 +1,47 @@
+import {Component, Inject} from '@angular/core';
+import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
+import {NsiCargoDan} from "../model/nsi-cargo-dan.model";
+import {Column} from "../../table/model/column.model";
+
+@Component({
+  selector: 'app-nsi-cargo-dan',
+  templateUrl: './nsi-cargo-dan.component.html',
+  styleUrls: ['./nsi-cargo-dan.component.css']
+})
+export class NsiCargoDanComponent {
+  selectedRecords: NsiCargoDan[] = [];
+
+  url = '/Nsi_cargoDanV_view.do'
+  params = {"page": 1, "start": 0, "limit": 50, query: ""}
+  columns: Column[] = [
+    {name: 'headerUnNumber', dataIndex: 'numOon', width: 20},
+    {name: 'headerName', dataIndex: 'carDName', width: 20},
+    {name: 'headerNameDe', dataIndex: 'carDNameDe', width: 20},
+    {name: 'headerDanCode', dataIndex: 'codDanger', width: 20},
+    {name: 'headerDanClas', dataIndex: 'clazz', width: 20},
+    {name: 'headerDanSign', dataIndex: 'dangSign', width: 20},
+    {name: 'headerGrUpak', dataIndex: 'groupPack', width: 20},
+    {name: 'headerEmergenCard', dataIndex: 'emergenCard', width: 20},
+    {name: 'headerStamps', dataIndex: 'stamps', width: 20}
+  ];
+
+  constructor(
+    @Inject(MAT_DIALOG_DATA) public data: string,  private dialogRef: MatDialogRef<NsiCargoDanComponent>) {
+    this.params={...this.params,query:data}
+  }
+  onSearch(searchString:string){
+    this.params={...this.params,query:searchString}
+  }
+
+  select() {
+    this.dialogRef.close(this.selectedRecords[0])
+  }
+
+  dblclick(rec: NsiCargoDan) {
+    this.dialogRef.close(rec)
+  }
+
+  rowsSelected(recordes: NsiCargoDan[]) {
+    this.selectedRecords = recordes;
+  }
+}

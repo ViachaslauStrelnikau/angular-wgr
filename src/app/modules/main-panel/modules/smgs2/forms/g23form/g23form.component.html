@@ -1,0 +1,141 @@
+<div class="container">
+  <h3 mat-dialog-title>!Уплата провозных пошлин</h3>
+  <form [formGroup]="form" class="form">
+    <mat-tab-group formArrayName="platels" class="tabs"
+                   [selectedIndex]="selectedTab"
+                   (selectedTabChange)="tabChanged($event)">
+      <mat-tab class="form-tab" *ngFor="let perevoz of data; let idx = index" [label]="(idx+1).toString()" [formGroupName]="idx">
+
+        <!--  Букв. код администрации-->
+        <div>
+          <mat-form-field style="width: 20%">
+            <mat-label>!Код</mat-label>
+            <input type="text" name="codDir" role="textbox" matInput autocomplete="off"
+                   formControlName="codDir">
+          </mat-form-field>
+
+          <mat-form-field style="width: 62%;margin-left: 5%">
+            <mat-label>!Администрация</mat-label>
+            <input type="text" name="dorR" role="textbox" matInput autocomplete="off"
+                   formControlName="dorR">
+          </mat-form-field>
+          <button mat-raised-button color="primary" class="nsi-button"
+                  (click)="selectManagement()">
+            ...
+          </button>
+        </div>
+
+        <!--  Перевозчик-->
+        <div>
+          <mat-form-field style="width: 20%">
+            <mat-label>!Номер</mat-label>
+            <input type="text" name="codPer" role="textbox" matInput autocomplete="off"
+                   formControlName="codPer">
+          </mat-form-field>
+
+          <mat-form-field style="width: 62%;margin-left: 5%">
+            <mat-label>!Перевозчик</mat-label>
+            <input type="text" name="namePer" role="textbox" matInput autocomplete="off"
+                   formControlName="namePer">
+          </mat-form-field>
+          <button mat-raised-button color="primary" class="nsi-button"
+                  (click)="selectCarrier()">
+            ...
+          </button>
+        </div>
+
+        <!--  Наименование плательщика-->
+        <div style="width: 100%">
+          <mat-form-field style="width: 87%">
+            <mat-label>!Наименование плательщика</mat-label>
+            <input type="text" name="platR" role="textbox" matInput autocomplete="off"
+                   formControlName="platR">
+          </mat-form-field>
+          <button mat-raised-button color="primary" class="nsi-button"
+                  (click)="selectPayer()">
+            ...
+          </button>
+        </div>
+        <!--  Способ оплаты (через что)-->
+        <mat-form-field style="width: 100%;">
+          <mat-label>!Способ оплаты (через что)</mat-label>
+          <textarea matInput role="textbox" name="primR" rows="5" autocomplete="off" style="width: 100%;"
+                    formControlName="primR"
+          ></textarea>
+        </mat-form-field>
+
+        <!--  Код плательщика-->
+        <mat-form-field style="width: 100%">
+          <mat-label>!Код плательщика</mat-label>
+          <input type="text" name="kplat" role="textbox" matInput autocomplete="off"
+                 formControlName="kplat">
+        </mat-form-field>
+
+        <!--  Подкод плательщика-->
+        <mat-form-field style="width: 100%">
+          <mat-label>!Подкод плательщика</mat-label>
+          <input type="text" name="kplat1" role="textbox" matInput autocomplete="off"
+                 formControlName="kplat1">
+        </mat-form-field>
+
+        <!--  Подкод плательщика-->
+        <mat-form-field style="width: 100%">
+          <mat-label>!Подкод плательщика</mat-label>
+          <input type="text" name="kplat3" role="textbox" matInput autocomplete="off"
+                 formControlName="kplat3">
+        </mat-form-field>
+
+        <!--  Примечание-->
+        <mat-form-field style="width: 100%;">
+          <mat-label>!Примечание</mat-label>
+          <textarea matInput role="textbox" name="prim" rows="5" autocomplete="off" style="width: 100%;"
+                    formControlName="prim"
+          ></textarea>
+        </mat-form-field>
+
+        <!--  Номер и дата договаора-->
+        <div>
+          <mat-form-field style="width: 65%">
+            <mat-label>!Номер договара</mat-label>
+            <input type="text" name="nDog" role="textbox" matInput autocomplete="off"
+                   formControlName="nDog">
+          </mat-form-field>
+
+          <mat-form-field style="width: 30%;margin-left: 5%">
+            <input matInput
+                   [matDatepicker]="picker"
+                   (dateChange)="pickerChange()"
+                   name="datDog"
+                   role="textbox"
+                   formControlName="datDog">
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+          </mat-form-field>
+
+        </div>
+
+      </mat-tab>
+    </mat-tab-group>
+    <div class="tab-controls">
+      <button mat-raised-button (click)="add()">
+        <mat-icon [svgIcon]="'add'"></mat-icon>
+        !Добавить
+      </button>
+      <button mat-raised-button (click)="delete()">
+        <mat-icon [svgIcon]="'delete'"></mat-icon>
+        !Удалить
+      </button>
+    </div>
+  </form>
+  <!--  Кнопки управления диалогом-->
+  <div mat-dialog-actions style="float: right;">
+    <button mat-raised-button (click)="save()" [disabled]="form.invalid">
+      <mat-icon [svgIcon]="'save'"></mat-icon>
+      Ok
+    </button>
+    <button mat-raised-button [mat-dialog-close]>
+      <mat-icon [svgIcon]="'exit'"></mat-icon>
+      !Отмена
+    </button>
+  </div>
+</div>

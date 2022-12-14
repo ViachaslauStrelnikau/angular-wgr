@@ -1,23 +1,27 @@
 <mat-toolbar class="toolbar">
+  <span *ngIf="alignRight" class="fill-space"></span>
   <div *ngFor="let button of buttons; let idx =index" class="toolbar-button">
-    <mat-button-toggle-group>
+    <mat-button-toggle-group >
       <mat-button-toggle
+        [class]="button.class"
         [style.width]="button.width?button.width+'px':null"
-        (click)="button?.handler()">
-        <mat-icon *ngIf="button.iconCls" [svgIcon]="button.iconCls.toUpperCase()"></mat-icon>
-        {{(prefix?(prefix+'.'):'')+button.text|translate}}
+        (click)="button?.handler($event)">
+        <mat-icon svgIcon="en"></mat-icon>
+        {{button.text|translate}}
       </mat-button-toggle>
       <mat-button-toggle
+        [class]="button.class"
         *ngIf="button.menu&&button.menu.length>0"
         class="drop-down-button"
         [matMenuTriggerFor]="dropdownMenuTwo">
         <mat-icon>arrow_drop_down</mat-icon>
       </mat-button-toggle>
     </mat-button-toggle-group>
+
     <mat-menu #dropdownMenuTwo="matMenu">
-      <button mat-menu-item *ngFor="let menuItem of button.menu" (click)="button?.handler()">
-        <mat-icon [svgIcon]="button.iconCls?button.iconCls.toUpperCase():''"></mat-icon>
-        {{(prefix?(prefix+'.'):'')+menuItem.text|translate}}</button>
+      <button mat-menu-item *ngFor="let menuItem of button.menu" (click)="button?.handler($event)">
+        <mat-icon>3d_rotation</mat-icon>
+        {{menuItem.text}}</button>
     </mat-menu>
   </div>
 </mat-toolbar>

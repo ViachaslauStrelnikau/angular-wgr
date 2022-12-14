@@ -1,38 +1,53 @@
 <div class="user-table-component-container">
-  <aside class="top-bar"  *ngIf="title">
+  <!--  Заголовок таблицы-->
+  <aside class="top-bar" *ngIf="title">
     <mat-label id="pageTitle" class="page-title">{{title}}</mat-label>
   </aside>
   <mat-divider></mat-divider>
-  <div class="user-table-container">
+  <!--  если нет управления страницами, то не таблица занимает все место выделнное под нее-->
+  <div [ngClass]="{'user-table-container':showPaginator,'user-table-container-wout-paggination':!showPaginator}">
     <table mat-table class="full-width-table" matSort aria-label="Elements">
       <ng-container *ngFor="let column of columns; let i = index"
                     [matColumnDef]=column.dataIndex
                     (click)="onHeaderClick($event)">
         <th mat-header-cell *matHeaderCellDef>
-          <span mat-sort-header class="header-text">{{(prefix?(prefix+'.'+ column.name):'') |translate}}</span>
+          <span mat-sort-header class="header-text">{{ column.name }}</span>
           <span class="resize-handle" (mousedown)="onResizeColumn($event, i)"></span>
         </th>
-        <!--   если дата форматируем ее     -->
-        <td mat-cell *matCellDef="let row">
-          <div [innerHTML]="column.dateFormat ? (row[column.dataIndex]| date:column.dateFormat) : row[column.dataIndex]"></div>
+
+        <!--   Выводим ячейку   -->
+        <td mat-cell *matCellDef="let row" [style]="column.columnCls?column.columnCls:cellCls" [style.width]="column.width+'px'">
+          <!--          Если нет формата даты, то применяем pipe, если есть и выводим-->
+          <div *ngIf="!column.pipe" [innerHTML]="(column.dateFormat ? (row[column.dataIndex]| date:column.dateFormat) : row[column.dataIndex])"></div>
+          <!--          Если формат даты, то выводим дату в введенном пользователем формате-->
+          <div *ngIf="column.pipe" [innerHTML]="column.pipe.transform(row[column.dataIndex],row)"></div>
         </td>
       </ng-container>
 
-      <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true" class="header"></tr>
-      <tr mat-row
+      <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true" class="header" [hidden]="!showHeader"></tr>
+      <tr mat-row [style]="rowCls"
           *matRowDef="let row;columns: displayedColumns;"
           [ngClass]="{
           selected:selectedRows.indexOf(row)!==-1,
-          zebra:dataSource.data.indexOf(row)%2==1&&selectedRows.indexOf(row)===-1
-        }"
+          zebra:dataSource.data.indexOf(row)%2==1&&selectedRows.indexOf(row)===-1}"
           (click)="onRowClick(row,$event)"
+          (dblclick)="onRowDblClick(row)"
       ></tr>
+
+      <!--      Если нет данных отображаем сообщение-->
+      <tr class="mat-row" *matNoDataRow>
+        <td *ngIf="showNoDataMsg" class="mat-cell" [attr.colspan]="displayedColumns.length">
+          {{noDataMsg}}
+        </td>
+      </tr>
     </table>
   </div>
-  <mat-paginator #paginator
+  <!--  Управление страницами-->
+  <mat-paginator #paginator *ngIf="showPaginator"
                  [pageIndex]="currentPage"
                  [pageSize]="pageSize"
                  [pageSizeOptions]="paginatorOptions"
+                 showFirstLastButtons="true"
                  aria-label="Select page">
   </mat-paginator>
 </div>

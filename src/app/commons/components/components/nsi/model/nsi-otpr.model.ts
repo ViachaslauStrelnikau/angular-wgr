@@ -1,0 +1,25 @@
+export class NsiOtpr{
+  g1:string|undefined
+  g11:string|undefined
+  g12:string|undefined
+  g13:string|undefined
+  g14:string|undefined
+  g15_1:string|undefined
+  g16_1:string|undefined
+  g_1_5k:string|undefined
+  g16r:string|undefined
+  g17_1:string|undefined
+  g18_1:string|undefined
+  g18r:string|undefined
+  g19_1:string|undefined
+  g19r:string|undefined
+  g2:string|undefined
+  g3:string|undefined
+  g1r:string|undefined
+  g110:string|undefined
+  g111:string|undefined
+  g18r_1:string|undefined
+  g_2inn:string|undefined
+  dop_info:string|undefined
+  hid:number|undefined
+}

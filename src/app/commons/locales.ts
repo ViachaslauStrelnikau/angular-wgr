@@ -1,6 +1,6 @@
 export class Locales{
-  public readonly RU = 'ru'
-  public readonly EN = 'en'
-  public readonly DE = 'de'
-  public readonly PL = 'pl'
+  public static readonly RU = 'ru'
+  public static readonly EN = 'en'
+  public static readonly DE = 'de'
+  public static readonly PL = 'pl'
 }

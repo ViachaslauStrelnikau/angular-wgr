@@ -1,0 +1,16 @@
+<div class="details">
+  <mat-form-field style="width: 50%">
+    <mat-label>!Пломба</mat-label>
+    <input matInput type="text" [(ngModel)]="plomb.znak"
+           (focusout)="focusOutEvent($event)"
+           maxlength="128"
+    >
+  </mat-form-field>
+
+  <mat-form-field style="width: 30%">
+    <mat-label>!Количество</mat-label>
+    <input matInput type="number" min="0" max="999" [(ngModel)]="plomb.kpl"
+           (focusout)="focusOutEvent($event)"
+    >
+  </mat-form-field>
+</div>

@@ -2,25 +2,28 @@ import {
   AfterViewChecked,
   AfterViewInit,
   Component,
-  ElementRef,
+  ElementRef, EventEmitter,
   HostListener,
-  Input,
-  OnInit,
+  Input, OnChanges,
+  OnInit, Output,
   Renderer2,
+  SimpleChanges,
   ViewChild
 } from '@angular/core';
 import {MatPaginator} from '@angular/material/paginator';
 import {MatSort} from '@angular/material/sort';
 import {MatRowDef, MatTable} from '@angular/material/table';
-import {Column, TableDataSource, TableItem} from './table-datasource';
+import {TableDataSource, TableItem} from './table-datasource';
 import {HttpClient} from "@angular/common/http";
+import {Column} from "./model/column.model";
+import {MatDialog} from "@angular/material/dialog";
 
 @Component({
   selector: 'app-table',
   templateUrl: './table.component.html',
-  styleUrls: ['./table.component.css']
+  styleUrls: ['./table.component.css'],
 })
-export class TableComponent implements AfterViewInit, OnInit, AfterViewChecked {
+export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterViewChecked {
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
   @ViewChild(MatTable) table!: MatTable<TableItem>;
@@ -29,39 +32,62 @@ export class TableComponent implements AfterViewInit, OnInit, AfterViewChecked {
   /** Columns displayed in the table. Columns IDs can be added, removed, or reordered. */
   @Input()
   columns: Column[] = [];
-  /**table prefix for translate*/
-  @Input()
-  prefix = '';
-  /** URL data fetch*/
+  //адрес запроса на получение данных
   @Input()
   url = 'http://localhost:3000/rows';
-  /**Data fetching method*/
-  @Input()
-  fetchMethod = 'post'
-  /**Data fetching params*/
-  @Input()
-  params = {}
-  /** Current page*/
+  //текущая страница
   @Input()
   currentPage = 0;
-  /** Paginator options*/
+  //опции показа записей на странице
   @Input()
   paginatorOptions = [10, 20, 50, 200, 500];
-  /** Initial page size*/
+  //текущее количество записей на странице
   @Input()
   pageSize = 50;
-  /**Property name of total record count*/
+  //название параметра в ответе с сервера, в котором находится общее число записей в БД
   @Input()
   totalProperty = 'total'
-  /**Property name of records data*/
+  //название параметра в ответе где находятся данные для отображения в таблице
   @Input()
   dataProperty = 'rows'
-  /** Table title*/
+  //Метод запроса для получения данных
+  @Input()
+  fetchMethod = 'post'
+  //Параметры запроса для получения данных
+  @Input()
+  params = {}
+  //Заголовок таблицы
   @Input()
   title = ''
-  /**Selected rows*/
+  //выбранные строки
   @Input()
   selectedRows: MatRowDef<any>[] = [];
+  //Показывать заголовок колонок таблицы
+  @Input()
+  showHeader: boolean = true;
+  //Показывать управление страницей
+  @Input()
+  showPaginator: boolean = true;
+  //пользовательский стиль строки таблицы
+  @Input()
+  rowCls: string | undefined
+  //пользовательский стиль строки ячейки таблицы
+  @Input()
+  cellCls: string | undefined
+  @Input()
+  data: any[] | undefined
+  @Input()
+  showNoDataMsg:boolean|undefined
+  @Input()
+  noDataMsg=' No data';
+
+
+  //Строка выбрана
+  @Output()
+  selectedRowsEmmiter: EventEmitter<any[]> = new EventEmitter<any[]>();
+  //Двойной счелчек по строке
+  @Output()
+  dblclickTable: EventEmitter<any> = new EventEmitter<any>();
 
   dataSource: TableDataSource;
   displayedColumns: string[] = [];
@@ -74,8 +100,49 @@ export class TableComponent implements AfterViewInit, OnInit, AfterViewChecked {
   resizableMouseup!: (() => void);
   private columnWidthInited = false;
 
-  constructor(private renderer: Renderer2, public http: HttpClient) {
+  constructor(private renderer: Renderer2, public http: HttpClient, public dialog:MatDialog) {
     this.dataSource = new TableDataSource(this);
+  }
+
+  /**
+   * срабатывает когда @Input параметры были измеенны
+   * @param changes
+   */
+  ngOnChanges(changes: SimpleChanges): void {
+
+    //если поменялись параметры запроса обновляем данные
+    if (changes.hasOwnProperty('data') && changes['data'].previousValue !== undefined) {
+      // console.log('ngOnChanges data', changes);
+      if (this.data)
+        this.dataSource.data = this.data;
+      this.dataSource.load();
+      return;
+    }
+
+    //если поменялись параметры запроса обновляем данные
+    if (changes.hasOwnProperty('params') && changes['params'].previousValue !== undefined) {
+      this.dataSource.load();
+      return;
+    }
+
+    //изменяем видимые столбцы таблицы
+    if (changes.hasOwnProperty('columns') && changes['columns']) {
+      this.columns = [...(<Column[]>changes['columns'].currentValue)];
+      this.initDisplayedColumns();
+    }
+  }
+
+  /**
+   * выделяем двойное нажатие на строку таблицы
+   * @param row
+   * @param event
+   */
+  onRowDblClick(row: MatRowDef<any>) {
+    // console.log('onRowDblClick',row)
+    this.dblclickTable.next(row);
+    this.selectedRows = [row];
+
+    this.selectedRowsEmmiter.next(this.selectedRows);
   }
 
   /**
@@ -101,10 +168,14 @@ export class TableComponent implements AfterViewInit, OnInit, AfterViewChecked {
       }
     } else
       this.selectedRows = [row];
+
+    this.selectedRowsEmmiter.next(this.selectedRows);
   }
 
   ngAfterViewInit(): void {
     this.dataSource.sort = this.sort;
+    if (this.paginator)
+      this.paginator._intl.itemsPerPageLabel = '';
     this.dataSource.paginator = this.paginator;
     this.table.dataSource = this.dataSource;
 
@@ -116,13 +187,19 @@ export class TableComponent implements AfterViewInit, OnInit, AfterViewChecked {
   }
 
   onHeaderClick(event: MouseEvent) {
-    console.log('onHeaderClick',event);
+    console.log('onHeaderClick', event);
   }
 
   ngOnInit(): void {
+    if (this.data) {
+      this.dataSource.data = this.data;
+      this.dataSource.offline = true;
+      this.dataSource.loading = false;
+    }
   }
 
   initDisplayedColumns() {
+    this.displayedColumns = [];
     this.columns.forEach((column, index) => {
       this.displayedColumns.push(column['dataIndex']);
     });
@@ -212,17 +289,17 @@ export class TableComponent implements AfterViewInit, OnInit, AfterViewChecked {
   }
 
   setColumnWidth(column: Column): boolean {
-    const className = 'mat-column-' + column.dataIndex;
-    const columnEls = Array.from(document.getElementsByClassName(className));
-    // console.log('setColumnWidth',columnEls.length,'mat-column-' + column.dataIndex)
-    if (columnEls.length === 0)
-      return false;
-
-    columnEls.forEach((el: Element) => {
-      // console.log('width',column.width)
-      // @ts-ignore
-      el.style.width = column.width + 'px';
-    });
+    // const className = 'mat-column-' + column.dataIndex;
+    // const columnEls = Array.from(document.getElementsByClassName(className));
+    // // console.log('setColumnWidth',columnEls.length,'mat-column-' + column.dataIndex)
+    // if (columnEls.length === 0)
+    //   return false;
+    //
+    // columnEls.forEach((el: Element) => {
+    //   // console.log('width',column.width)
+    //   // @ts-ignore
+    //   el.style.width = column.width + 'px';
+    // });
 
     return true;
   }

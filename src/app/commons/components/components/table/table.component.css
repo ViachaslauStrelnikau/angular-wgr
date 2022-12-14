@@ -7,16 +7,13 @@ table th:hover .resize-handle {
   transition: .3s ease-in-out;
 }
 .selected{
-  background-color: lightgrey;
+  background-color: darkgray;
 }
 .header-text{
   color: black;
   display: flex;
   justify-content: center;
   font-size: 12pt;
-}
-.mat-header-cell {
-  border-right: 1px solid darkgray;
 }
 .zebra{
   background-color: rgba(211, 211, 211, 0.16);
@@ -25,13 +22,15 @@ table th:hover .resize-handle {
   background-color: rgba(169, 169, 169, 0.34);
   cursor: pointer;
 }
+.mat-header-cell {
+  border-right: 1px solid darkgray;
+}
 .mat-cell {
   text-align: center;
   border-right: 1px solid lightgrey;
 }
 
 .resize-handle {
-  margin-right: 10px;
   display: inline-block;
   border-right: 2px solid darkgray;
   position: absolute;
@@ -64,14 +63,22 @@ table th:hover .resize-handle {
   border-top-color: darkgray;
 }
 .user-table-component-container{
+
   height: 100%;
   width: 100%;
   display: flex;
   flex-direction: column;
+
 }
 .user-table-container {
   height: calc(100% - 3em);
   overflow: auto;
+  /*border: 1px green solid;*/
+}
+.user-table-container-wout-paggination {
+  height: calc(100%);
+  overflow: auto;
+  /*border: 1px green solid;*/
 }
 
 .mat-paginator  {

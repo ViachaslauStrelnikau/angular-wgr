@@ -8,8 +8,21 @@
   overflow-y: hidden;
 }
 .toolbar-button{
-  margin: 8px 8px 8px 0;
+  margin: 8px 8px 0 0;
 }
 .drop-down-button{
   width: 35px;
+}
+
+:host >>> .medium-button .mat-button-toggle-button {
+  height: 30px;
+  display: flex !important;
+  position: relative;
+  margin: 0;
+  top: -10px;
+  justify-content: center !important;
+}
+
+.fill-space {
+  flex: 1 1 auto;
 }

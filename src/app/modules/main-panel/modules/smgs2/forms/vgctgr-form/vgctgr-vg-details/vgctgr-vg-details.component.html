@@ -1,0 +1,72 @@
+<div class="details">
+  <!--  № Вагона-->
+  <mat-form-field class="field">
+    <mat-label>!№ Вагона</mat-label>
+    <input matInput type="text"
+           [(ngModel)]="value.nvag"
+           (focusout)="focusOutEvent($event)"
+           maxlength="160"
+    >
+  </mat-form-field>
+
+  <!--  Вагон предоставлен-->
+  <mat-form-field class="field" appearance="fill">
+    <mat-label>!Вагон предоставлен</mat-label>
+    <mat-select matNativeControl
+                [(ngModel)]="value.vagOtm">
+      <mat-option value="П">Перевозчиком</mat-option>
+      <mat-option value="О">Отправителем</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <!--  Грузоподъемность, тн-->
+  <mat-form-field class="field">
+    <mat-label>!Грузоподъемность, тн</mat-label>
+    <input matInput type="number" min="0" max="99999"
+           [(ngModel)]="value.grPod"
+    >
+  </mat-form-field>
+
+  <!--  Тара-->
+  <mat-form-field class="field">
+    <mat-label>!Тара, тн</mat-label>
+    <input matInput type="number" min="0" max="99"
+           [(ngModel)]="value.taraVag"
+    >
+  </mat-form-field>
+
+  <!--  Оси-->
+  <mat-form-field class="field">
+    <mat-label>!Количество осей</mat-label>
+    <input matInput type="number" min="0" max="99"
+           [(ngModel)]="value.kolOs"
+    >
+  </mat-form-field>
+
+  <!--  Владелец вагона-->
+  <mat-form-field class="field">
+    <mat-label>!Владелец вагона</mat-label>
+    <input matInput type="text"
+           [(ngModel)]="value.klientName"
+           maxlength="124"
+    >
+  </mat-form-field>
+
+  <!--  род-->
+  <mat-form-field class="field">
+    <mat-label>!Род вагона</mat-label>
+    <input matInput type="text"
+           [(ngModel)]="value.rod"
+           maxlength="20"
+    >
+  </mat-form-field>
+
+  <!--  Владелец вагона после перегрузки-->
+  <mat-form-field class="field">
+    <mat-label>!Владелец вагона после перегрузки</mat-label>
+    <input matInput type="text"
+           [(ngModel)]="value.klientName2"
+           maxlength="124"
+    >
+  </mat-form-field>
+</div>

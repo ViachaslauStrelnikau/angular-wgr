@@ -3,7 +3,7 @@
                [attr.role]="(isHandset$ | async) ? 'dialog' : 'navigation'"
                [mode]="(isHandset$ | async) ? 'over' : 'side'"
                [opened]="(isHandset$ | async) === false">
-    <mat-toolbar class="toolbar-sticky" color="primary">{{'menu'|translate}}</mat-toolbar>
+    <mat-toolbar color="primary">{{'menu'|translate}}</mat-toolbar>
     <app-menu-tree class="tree-nav"></app-menu-tree>
   </mat-sidenav>
   <mat-sidenav-content>
@@ -15,16 +15,14 @@
         (click)="drawer.toggle()">
         <mat-icon aria-label="Side nav toggle icon">menu</mat-icon>
       </button>
-      <span>{{(auth.user.getValue()?.fio?auth.user.getValue()?.fio:auth.user.getValue()?.un) +' ('+auth.user.getValue()?.group+')'}}</span>
+      <span>{{(auth.user.getValue()?.fio ? auth.user.getValue()?.fio : auth.user.getValue()?.un) + ' (' + auth.user.getValue()?.group + ')'}}</span>
       <span
         style="margin-left: auto;">
-        <app-lang-combo ></app-lang-combo>
+        <app-lang-combo></app-lang-combo>
       </span>
     </mat-toolbar>
     <!-- Add Content Here -->
-    <router-outlet>
-
-    </router-outlet>
+      <router-outlet></router-outlet>
     <!-- Add Content Here -->
   </mat-sidenav-content>
 </mat-sidenav-container>

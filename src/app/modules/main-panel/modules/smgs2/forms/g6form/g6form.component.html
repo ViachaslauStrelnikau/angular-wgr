@@ -1,0 +1,89 @@
+<div class="container">
+  <h3 mat-dialog-title style="  position: sticky;">!Станции</h3>
+
+  <form [formGroup]="form" class="form">
+    <mat-tab-group formArrayName="cimSmgsDocses13" class="tabs"
+                   [selectedIndex]="selectedTab"
+                   (selectedTabChange)="tabChanged($event)"
+    >
+      <mat-tab class="form-tab" *ngFor="let g6 of data; let idx = index" [label]="(idx+1).toString()" [formGroupName]="idx">
+        <!--  Код станции-->
+        <mat-form-field style="width: 100%">
+          <mat-label>!Код станции-</mat-label>
+          <input type="text" name="text" role="textbox" matInput autocomplete="off"
+                 formControlName="text">
+        </mat-form-field>
+
+        <!--  Наименование-->
+        <div class="name">
+          <mat-form-field style="width: 100%">
+            <mat-label>!Наименование</mat-label>
+            <textarea matInput role="textbox" name="text2" rows="5" autocomplete="off" style="width: 100%;"
+                      formControlName="text2"
+            ></textarea>
+          </mat-form-field>
+          <button mat-raised-button color="primary" class="nsi-button"
+                  (click)="selectSta()">
+            ...
+          </button>
+        </div>
+
+        <!--  Дорога-->
+        <mat-form-field style="width: 100%">
+          <mat-label>!Дорога</mat-label>
+          <input type="text" name="text3" role="textbox" matInput autocomplete="off"
+                 formControlName="text3">
+        </mat-form-field>
+
+        <!--  Код администрации-->
+        <mat-form-field style="width: 100%">
+          <mat-label>!Код администрации</mat-label>
+          <input type="text" name="text4" role="textbox" matInput autocomplete="off"
+                 formControlName="text4">
+        </mat-form-field>
+
+        <!--  Дорога-->
+        <mat-form-field style="width: 100%">
+          <input type="text" name="text3" role="textbox" matInput autocomplete="off"
+                 formControlName="text3">
+        </mat-form-field>
+
+<!--        &lt;!&ndash;  code&ndash;&gt;-->
+<!--        <mat-form-field style="width: 100%"  [hidden]="true">-->
+<!--          <input type="text" name="code" role="textbox" matInput autocomplete="off"-->
+<!--                 value="1"-->
+<!--                 formControlName="code">-->
+<!--        </mat-form-field>-->
+
+<!--        &lt;!&ndash;  fieldNum&ndash;&gt;-->
+<!--        <mat-form-field style="width: 100%"  [hidden]="'true'">-->
+<!--          <input type="text" name="fieldNum" role="textbox" matInput autocomplete="off"-->
+<!--                 value="13"-->
+<!--                 formControlName="fieldNum">-->
+<!--        </mat-form-field>-->
+
+      </mat-tab>
+    </mat-tab-group>
+    <div class="tab-controls">
+      <button mat-raised-button (click)="add()">
+        <mat-icon [svgIcon]="'add'"></mat-icon>
+        !Добавить
+      </button>
+      <button mat-raised-button (click)="delete()">
+        <mat-icon [svgIcon]="'delete'"></mat-icon>
+        !Удалить
+      </button>
+    </div>
+  </form>
+  <!--  Кнопки управления диалогом-->
+  <div mat-dialog-actions style="float: right;">
+    <button mat-raised-button (click)="save()" [disabled]="form.invalid">
+      <mat-icon [svgIcon]="'save'"></mat-icon>
+      Ok
+    </button>
+    <button mat-raised-button [mat-dialog-close]>
+      <mat-icon [svgIcon]="'exit'"></mat-icon>
+      Отмена
+    </button>
+  </div>
+</div>

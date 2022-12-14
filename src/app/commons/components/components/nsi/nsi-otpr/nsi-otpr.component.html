@@ -1,0 +1,31 @@
+<div class="container">
+  <h1 mat-dialog-title>!Справочник отправиетелей/получателей</h1>
+  <mat-toolbar>
+    <app-search-field
+      [searchString]="params.query"
+      (search)="onSearch($event)"
+    ></app-search-field>
+  </mat-toolbar>
+  <app-table
+    [columns]="columns"
+    [url]="url"
+    totalProperty="total"
+    fetchMethod="post"
+    [params]="params"
+    (selectedRowsEmmiter)="rowsSelected($event)"
+    (dblclickTable)="dblclick($event)"
+
+  ></app-table>
+  <!--  Кнопки управления диалогом-->
+  <div mat-dialog-actions style="float: right;">
+    <button mat-raised-button (click)="select()"
+            [disabled]="selectedRecords.length===0">
+      <mat-icon [svgIcon]="'select'"></mat-icon>
+      !Выбрать
+    </button>
+    <button mat-raised-button [mat-dialog-close]>
+      <mat-icon [svgIcon]="'exit'"></mat-icon>
+      !Отмена
+    </button>
+  </div>
+</div>

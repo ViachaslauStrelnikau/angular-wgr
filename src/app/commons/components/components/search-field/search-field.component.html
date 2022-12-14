@@ -1,0 +1,13 @@
+<mat-form-field class="field">
+  <input matInput type="text" autocomplete="off"
+         [(ngModel)]="searchString"
+  >
+</mat-form-field>
+<button mat-raised-button
+        *ngIf="searchString&&searchString.length>0"
+        style="margin-left: 10px"
+        (click)="onClear()"
+>
+  <mat-icon [svgIcon]="'delete'"></mat-icon>
+</button>
+<button mat-raised-button style="margin-left: 10px" (click)="onSearch()">!Ок</button>

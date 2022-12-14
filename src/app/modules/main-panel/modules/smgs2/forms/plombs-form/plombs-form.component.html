@@ -1,0 +1,44 @@
+<div class="container">
+  <h3 mat-dialog-title>!Пломбы</h3>
+  <mat-sidenav-container class="sidenav-container">
+    <mat-sidenav class="sidenav"
+                 mode='side'
+                 opened=true>
+      <!--      <mat-toolbar>!Пломбы</mat-toolbar>-->
+      <mat-nav-list class="plomb-tree">
+        <app-plombs-tree></app-plombs-tree>
+      </mat-nav-list>
+
+    </mat-sidenav>
+    <mat-sidenav-content>
+      <mat-toolbar color="primary">
+      </mat-toolbar>
+      <div class="content">
+        <app-plomb-details *ngIf="plombService.getSelection().length>0&&plombService.getSelection()[0].type==='CimSmgsPlomb'">
+        </app-plomb-details>
+      </div>
+
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+  <!--      Панель управления элементами-->
+  <div style="float: left;">
+    <button mat-raised-button (click)="addPlomb()" *ngIf="plombService.getSelection().length>0">
+      +!Пломба
+    </button>
+
+    <button mat-raised-button
+            *ngIf="plombService.getSelection().length>0&&plombService.getSelection()[0].type==='CimSmgsPlomb'"
+            (click)="deletePlomb()">
+      !Удалить
+    </button>
+  </div>
+  <!--  Кнопки управления диалогом-->
+  <div mat-dialog-actions style="float: right;">
+    <button mat-raised-button (click)="save()">
+      <mat-icon [svgIcon]="'save'"></mat-icon>
+      Ok</button>
+    <button mat-raised-button [mat-dialog-close]>
+      <mat-icon [svgIcon]="'exit'"></mat-icon>
+      Отмена</button>
+  </div>
+</div>

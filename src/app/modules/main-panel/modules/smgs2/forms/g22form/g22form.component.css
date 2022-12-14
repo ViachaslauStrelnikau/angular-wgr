@@ -1,0 +1,23 @@
+.container{
+  height: calc(100% - 50px);
+  position: relative;
+}
+.form{
+  height: calc(100% - 50px);
+  position: relative;
+}
+.tabs{
+  height: calc(100% - 50px);
+}
+.form-tab{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.tab-controls{
+  float: right;
+  margin-right:  20px;
+}
+.nsi-button{
+  margin-left: 5px;
+}

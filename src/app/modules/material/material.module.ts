@@ -16,6 +16,11 @@ import {MatSortModule} from "@angular/material/sort";
 import {MatButtonToggleModule} from "@angular/material/button-toggle";
 import {MatMenuModule} from "@angular/material/menu";
 import {MatSelectModule} from "@angular/material/select";
+import {MatRadioModule} from "@angular/material/radio";
+import {MatDialogModule} from "@angular/material/dialog";
+import {MatCheckboxModule} from "@angular/material/checkbox";
+import {MatDatepickerModule} from "@angular/material/datepicker";
+import {MatTabsModule} from "@angular/material/tabs";
 
 
 
@@ -38,7 +43,12 @@ import {MatSelectModule} from "@angular/material/select";
     MatSortModule,
     MatButtonToggleModule,
     MatMenuModule,
-    MatSelectModule
+    MatSelectModule,
+    MatRadioModule,
+    MatDialogModule,
+    MatCheckboxModule,
+    MatDatepickerModule,
+    MatTabsModule
   ],
   exports:[
     MatTreeModule,
@@ -57,7 +67,12 @@ import {MatSelectModule} from "@angular/material/select";
     MatSortModule,
     MatButtonToggleModule,
     MatMenuModule,
-    MatSelectModule
+    MatSelectModule,
+    MatRadioModule,
+    MatDialogModule,
+    MatCheckboxModule,
+    MatDatepickerModule,
+    MatTabsModule
   ]
 })
 export class MaterialModule { }

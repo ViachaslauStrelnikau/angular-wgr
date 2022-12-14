@@ -1,0 +1,11 @@
+.type-icon {
+  color: #757575;
+  margin-right: 5px;
+}
+.nodSelected{
+  background-color: lightgrey;
+  /*width: 100%;*/
+}
+.noTextAlign {
+  margin-left: -5px;
+}

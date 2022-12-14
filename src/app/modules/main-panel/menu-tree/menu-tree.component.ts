@@ -8,7 +8,7 @@ import {AuthService} from "../../../service/auth/auth.service";
 import {SpinnerService} from "../../../service/spinner.service";
 import {Icons} from "../../../commons/icons";
 import {TranslatePipe} from "@ngx-translate/core";
-import {debounce, debounceTime, Subject, Subscription} from "rxjs";
+import {debounceTime, Subject, Subscription} from "rxjs";
 
 @Component({
   selector: 'app-menu-tree',
@@ -18,7 +18,7 @@ import {debounce, debounceTime, Subject, Subscription} from "rxjs";
   providers:[TranslatePipe]
 })
 export class MenuTreeComponent implements OnInit, OnDestroy {
-  icons: Icons = new Icons();
+  icons =Icons;
   treeData:MenuNode[]=[];
   searchValue='';
   searchFieldSubject:Subject<string> = new Subject<string>();

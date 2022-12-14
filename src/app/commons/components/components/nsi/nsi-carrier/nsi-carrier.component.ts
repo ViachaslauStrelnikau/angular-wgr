@@ -1,0 +1,42 @@
+import {Component, Inject} from '@angular/core';
+import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
+import {NsiCarrier} from "../model/nsi-carrier.model";
+import {Column} from "../../table/model/column.model";
+
+@Component({
+  selector: 'app-nsi-carrier',
+  templateUrl: './nsi-carrier.component.html',
+  styleUrls: ['./nsi-carrier.component.css']
+})
+export class NsiCarrierComponent {
+  selectedRecords: NsiCarrier[] = [];
+
+  url = '/Carrier_list.do'
+  params = {"page": 1, "start": 0, "limit": 50, query: ""}
+  columns: Column[] = [
+    {name: 'headerSt', dataIndex: 'countryNo', width: 20},
+    {name: 'headerCar', dataIndex: 'carrNo', width: 20},
+    {name: 'headerCarShort', dataIndex: 'carrNameShort', width: 20},
+    {name: 'headerCarName', dataIndex: 'carrName', width: 20}
+  ];
+
+  constructor(
+    @Inject(MAT_DIALOG_DATA) public data: string,  private dialogRef: MatDialogRef<NsiCarrier>) {
+    this.params={...this.params,query:data}
+  }
+  onSearch(searchString:string){
+    this.params={...this.params,query:searchString}
+  }
+
+  select() {
+    this.dialogRef.close(this.selectedRecords[0])
+  }
+
+  dblclick(rec: NsiCarrier) {
+    this.dialogRef.close(rec)
+  }
+
+  rowsSelected(recordes: NsiCarrier[]) {
+    this.selectedRecords = recordes;
+  }
+}

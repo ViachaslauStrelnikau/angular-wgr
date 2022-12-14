@@ -1,0 +1,9 @@
+<app-table
+  [columns]="columns"
+  [data]="data"
+  rowCls="height:20px"
+  cellCls="font-weight:500"
+  [showPaginator]="false"
+  [showHeader]=false
+  (dblclickTable)=dblclickTable.emit($event)
+></app-table>

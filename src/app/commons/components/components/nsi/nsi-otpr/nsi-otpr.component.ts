@@ -1,0 +1,57 @@
+import {Component, Inject} from '@angular/core';
+import {NsiOtpr} from "../model/nsi-otpr.model";
+import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
+import {Column} from "../../table/model/column.model";
+
+@Component({
+  selector: 'app-nsi-otpr',
+  templateUrl: './nsi-otpr.component.html',
+  styleUrls: ['./nsi-otpr.component.css']
+})
+export class NsiOtprComponent {
+  selectedRecords: NsiOtpr[] = [];
+
+  url = '/NsiSmgsG1_list.do'
+  params = {"page": 1, "start": 0, "limit": 50, query: ""}
+  columns: Column[] = [
+    {name: 'headerOtprName', dataIndex: 'g1', width: 20},
+    {name: 'headerOtprName1', dataIndex: 'g1r', width: 20},
+    {name: 'headerCountryCode', dataIndex: 'g_1_5k', width: 30},
+    {name: 'headerOtprStrCode', dataIndex: 'g15_1', width: 10},
+    {name: 'headerOtprEmail', dataIndex: 'g11', width: 10},
+    {name: 'headerOtprPhone', dataIndex: 'g12', width: 10},
+    {name: 'headerOtprFax', dataIndex: 'g13', width: 10},
+    {name: 'headerOtprStr', dataIndex: 'g16_1', width: 10},
+    {name: 'headerOtprStr1', dataIndex: 'g16r', width: 10},
+    {name: 'headerOtprZip', dataIndex: 'g17_1', width: 10},
+    {name: 'headerOtprCity', dataIndex: 'g18_1', width: 10},
+    {name: 'headerOtprCity1', dataIndex: 'g18r_1', width: 10},
+    {name: 'headerOtprAdress', dataIndex: 'g19_1', width: 10},
+    {name: 'headerOtprAdress1', dataIndex: 'g19r', width: 10},
+    {name: 'headerOtprVat', dataIndex: 'g110', width: 10},
+    {name: 'headerOtprSendCode', dataIndex: 'g2', width: 10},
+    {name: 'headerOtprClCode', dataIndex: 'g3', width: 10},
+    {name: 'headerDopInfo', dataIndex: 'dop_info', width: 10},
+    {name: 'headerINN', dataIndex: 'g_2inn', width: 10}
+  ];
+
+  constructor(
+    @Inject(MAT_DIALOG_DATA) public data: string,  private dialogRef: MatDialogRef<NsiOtprComponent>) {
+    this.params={...this.params,query:data}
+  }
+  onSearch(searchString:string){
+    this.params={...this.params,query:searchString}
+  }
+
+  select() {
+    this.dialogRef.close(this.selectedRecords[0])
+  }
+
+  dblclick(otpr: NsiOtpr) {
+    this.dialogRef.close(otpr)
+  }
+
+  rowsSelected(otprs: NsiOtpr[]) {
+    this.selectedRecords = otprs;
+  }
+}

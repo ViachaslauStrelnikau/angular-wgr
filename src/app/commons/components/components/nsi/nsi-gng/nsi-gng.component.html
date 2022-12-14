@@ -1,0 +1,45 @@
+<div class="container">
+  <h1 mat-dialog-title>!Справочник кодов ГНГ</h1>
+  <mat-toolbar class="search-tb">
+    <app-search-field style="float: left"
+                      [searchString]="params.query"
+                      (search)="onSearch($event)"
+    ></app-search-field>
+    <mat-radio-group style="float: right" (change)="onModeLangChange($event)">
+      <mat-radio-button value="hide" checked="{{selectedLang==='hide'}}">!нет</mat-radio-button>
+      <mat-radio-button value="pl" checked="{{selectedLang==='pl'}}" style="margin-left: 15px">pl</mat-radio-button>
+      <mat-radio-button value="de" checked="{{selectedLang==='de'}}" style="margin-left: 15px">de</mat-radio-button>
+      <mat-radio-button value="en" checked="{{selectedLang==='en'}}" style="margin-left: 15px">en</mat-radio-button>
+      <mat-radio-button value="cz" checked="{{selectedLang==='cz'}}" style="margin-left: 15px">cz</mat-radio-button>
+    </mat-radio-group>
+  </mat-toolbar>
+  <mat-toolbar style="display: flex; justify-content:flex-end">
+    <mat-selection-list style="float: right; display: flex;" [(ngModel)]="selectedLangs">
+      <mat-list-option value="Pl" selected>pl</mat-list-option>
+      <mat-list-option value="De" style="margin-left: 5px">de</mat-list-option>
+      <mat-list-option value="En" style="margin-left: 5px">en</mat-list-option>
+      <mat-list-option value="Cz" style="margin-left: 5px">cz</mat-list-option>
+    </mat-selection-list>
+  </mat-toolbar>
+  <app-table
+    [columns]="columns"
+    [url]="url"
+    totalProperty="total"
+    fetchMethod="post"
+    [params]="params"
+    (selectedRowsEmmiter)="rowsSelected($event)"
+    (dblclickTable)="dblclick($event)"
+  ></app-table>
+  <!--  Кнопки управления диалогом-->
+  <div mat-dialog-actions style="float: right;">
+    <button mat-raised-button (click)="select()"
+            [disabled]="selectedRecords.length===0">
+      <mat-icon [svgIcon]="'select'"></mat-icon>
+      !Выбрать
+    </button>
+    <button mat-raised-button [mat-dialog-close]>
+      <mat-icon [svgIcon]="'exit'"></mat-icon>
+      !Отмена
+    </button>
+  </div>
+</div>

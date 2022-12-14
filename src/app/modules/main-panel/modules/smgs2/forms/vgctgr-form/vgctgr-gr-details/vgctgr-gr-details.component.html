@@ -1,0 +1,109 @@
+<div class="details">
+  <!--  Код ГНГ-->
+  <div class="button-field">
+    <mat-form-field class="field">
+      <mat-label>!Код ГНГ</mat-label>
+      <input matInput type="text"
+             [(ngModel)]="value.kgvn"
+             (focusout)="focusOutEvent($event)"
+             maxlength="10"
+      >
+    </mat-form-field>
+    <button mat-raised-button color="primary" class="nsi-button"
+            (click)="selectGng()">
+      ...
+    </button>
+  </div>
+
+  <!--  Название рус-->
+  <mat-form-field class="field">
+    <mat-label>!Название(рус)</mat-label>
+    <textarea matInput role="textbox" name="text1" rows="4" autocomplete="off"
+              [(ngModel)]="value.nzgr"
+              maxlength="4000"
+    ></textarea>
+  </mat-form-field>
+
+  <!--  Название-->
+  <mat-form-field class="field">
+    <mat-label>!Название</mat-label>
+    <textarea matInput role="textbox" name="text1" rows="4" autocomplete="off"
+              [(ngModel)]="value.nzgrEu"
+              maxlength="4000"
+    ></textarea>
+  </mat-form-field>
+
+  <!--  Код ЕТ СНГ-->
+  <div class="button-field">
+    <mat-form-field class="field">
+      <mat-label>!Код ЕТ СНГ</mat-label>
+      <input matInput type="text"
+             [(ngModel)]="value.ekgvn"
+             maxlength="10"
+      >
+    </mat-form-field>
+    <button mat-raised-button color="primary" class="nsi-button"
+            (click)="selectEtsng()">
+      ...
+    </button>
+  </div>
+
+  <!--  Название-->
+  <mat-form-field class="field">
+    <mat-label>!Название</mat-label>
+    <textarea matInput role="textbox" name="text1" rows="4" autocomplete="off"
+              [(ngModel)]="value.enzgr"
+              maxlength="4000"
+    ></textarea>
+  </mat-form-field>
+
+  <!--  Масса, кг-->
+  <mat-form-field class="field">
+    <mat-label>!Масса, кг</mat-label>
+    <input matInput type="number" min="0" max="9999999999"
+           [(ngModel)]="value.massa"
+    >
+  </mat-form-field>
+
+  <!--  Упаковка(рус)-->
+  <div class="button-field">
+    <mat-form-field style="width: 30%">
+      <mat-label>!Код</mat-label>
+      <input type="text" matInput role="textbox" autocomplete="off"
+             [(ngModel)]="value.kypk"
+             maxlength="6"
+      />
+    </mat-form-field>
+    <mat-form-field style="margin-left:10px;width: 60%">
+      <mat-label>!Описание</mat-label>
+      <input type="text" matInput role="textbox" autocomplete="off"
+             [(ngModel)]="value.upak"
+             maxlength="50"
+      />
+    </mat-form-field>
+    <button mat-raised-button color="primary" class="nsi-button"
+            (click)="selectUpak()">
+      ...
+    </button>
+  </div>
+
+  <!--  Места-->
+  <mat-form-field class="field">
+    <mat-label>!Места</mat-label>
+    <input matInput type="number" min="0" max="99999999"
+           [(ngModel)]="value.places"
+    >
+  </mat-form-field>
+
+  <!--  Вагон предоставлен-->
+  <mat-form-field class="field" appearance="fill">
+    <mat-select matNativeControl
+                [(ngModel)]="value.placest">
+      <option value=""></option>
+      <mat-option value="Наливом">Наливом</mat-option>
+      <mat-option value="Насыпью">Насыпью</mat-option>
+      <mat-option value="Навалом">Навалом</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+</div>

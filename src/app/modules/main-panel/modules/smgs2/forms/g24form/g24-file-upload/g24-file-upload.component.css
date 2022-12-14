@@ -1,0 +1,11 @@
+.field{
+  width: 100%;
+}
+.button-field{
+  display: flex;
+  flex-direction: row;
+}
+.nsi-button{
+  height: 40px;
+  margin-bottom: 5px
+}

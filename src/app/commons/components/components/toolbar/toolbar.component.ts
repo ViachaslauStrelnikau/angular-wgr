@@ -8,10 +8,10 @@ import {Button} from "../../../../model/Button.model";
 })
 export class ToolbarComponent implements OnInit {
   @Input()
-  buttons:Button[]=[]
-  @Input()
-  prefix=''
+  buttons:Button[]=[];
 
+  @Input()
+  alignRight:boolean=false;
   constructor() { }
 
   ngOnInit(): void {

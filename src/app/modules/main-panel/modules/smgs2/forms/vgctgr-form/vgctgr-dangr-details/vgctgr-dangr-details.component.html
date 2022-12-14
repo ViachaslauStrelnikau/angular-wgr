@@ -1,0 +1,99 @@
+<div class="details">
+  <!--  Название (рус)-->
+  <div class="button-field">
+    <mat-form-field class="field">
+      <mat-label>!Название (рус)</mat-label>
+      <input matInput type="text"
+             [(ngModel)]="value.carDName"
+             maxlength="256"
+      >
+    </mat-form-field>
+    <button mat-raised-button color="primary" class="nsi-button"
+            (click)="selectDangGr()">
+      ...
+    </button>
+  </div>
+
+  <!--  Название-->
+  <mat-form-field class="field">
+    <mat-label>!Название</mat-label>
+    <input matInput type="text"
+           [(ngModel)]="value.carDNameDe"
+           maxlength="256"
+    >
+  </mat-form-field>
+
+  <!--  Код-->
+  <mat-form-field class="field">
+    <mat-label>!Код</mat-label>
+    <input matInput type="text"
+           [(ngModel)]="value.codDanger"
+           maxlength="32"
+    >
+  </mat-form-field>
+
+  <!--  ООН-->
+  <mat-form-field class="field">
+    <mat-label>!ООН</mat-label>
+    <input matInput type="text"
+           [(ngModel)]="value.numOon"
+           maxlength="32"
+           (focusout)="focusOutEvent($event)"
+    >
+  </mat-form-field>
+
+  <!--  Класс-->
+  <mat-form-field class="field">
+    <mat-label>!Класс</mat-label>
+    <input matInput type="text"
+           [(ngModel)]="value.clazz"
+           maxlength="32"
+    >
+  </mat-form-field>
+
+  <!--  Знаки-->
+  <mat-form-field class="field">
+    <mat-label>!Знаки</mat-label>
+    <input matInput type="text"
+           [(ngModel)]="value.dangSign"
+           maxlength="32"
+    >
+  </mat-form-field>
+
+  <!--  Группа упаковки-->
+  <mat-form-field class="field">
+    <mat-label>!Группа упаковки</mat-label>
+    <input matInput type="text"
+           [(ngModel)]="value.groupPack"
+           maxlength="32"
+    >
+  </mat-form-field>
+
+  <!--  № Аварийной карты-->
+  <mat-form-field class="field">
+    <mat-label>!№ Аварийной карты</mat-label>
+    <input matInput type="text"
+           [(ngModel)]="value.emergenC"
+           maxlength="32"
+    >
+  </mat-form-field>
+
+  <!--  Штамп-->
+  <mat-form-field class="field">
+    <mat-label>!Штамп</mat-label>
+    <input matInput type="text"
+           [(ngModel)]="value.stampDName"
+           maxlength="128"
+    >
+  </mat-form-field>
+
+  <!--  Доп. инфо-->
+  <mat-form-field class="field">
+    <mat-label>!Доп. инфо</mat-label>
+    <textarea matInput role="textbox" name="text1" rows="4" autocomplete="off"
+              [(ngModel)]="value.dopInfo"
+              maxlength="512"
+    ></textarea>
+  </mat-form-field>
+
+</div>
