@@ -25,7 +25,8 @@ export class NsiStaComponent{
 
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: string,  private dialogRef: MatDialogRef<NsiStaComponent>) {
-    this.params={...this.params,query:data}
+    console.log(data);
+    this.params={...this.params,query:data?data:''}
   }
 
   onSearch(searchString:string){

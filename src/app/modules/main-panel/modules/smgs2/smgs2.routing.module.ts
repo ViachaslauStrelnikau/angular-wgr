@@ -5,13 +5,8 @@ import {AuthGuard} from "../../../../service/auth/auth-guard";
 import {Smgs2FormComponent} from "./smgs2-form/smgs2-form.component";
 
 const routes: Routes = [
-  {
-    path: '', component: Smgs2FormComponent, canActivate: [AuthGuard],
-    children:[
-      {path: '', component: Smgs2List},
-      {path: 'doc', component: Smgs2FormComponent}
-    ]
-  }
+  {path: '', component: Smgs2List, canActivate: [AuthGuard]},
+  {path: 'doc/:packHid/:smgsHid', component: Smgs2FormComponent, canActivate: [AuthGuard]}
 ];
 
 @NgModule({

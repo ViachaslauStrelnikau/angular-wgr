@@ -12,6 +12,10 @@ import {CimSmgsPerevoz} from "../../../../../model/docs/cimSmgsPerevoz";
 import {NsiCarrier} from "../../../../../commons/components/components/nsi/model/nsi-carrier.model";
 import {valuesSeparator} from "../../../../../utils/constants";
 import {CimSmgsDocs} from "../../../../../model/docs/cimsmgs-docs";
+import {CimSmgsKonlist} from "../../../../../model/docs/cimsgs-konlist.model";
+import {CimSmgsGruz} from "../../../../../model/docs/cimsmgs-gruz.model";
+import {CimSmgsDanGruz} from "../../../../../model/docs/cimsmgs-dangruz.model";
+import {CimSmgsPlomb} from "../../../../../model/docs/cimsmgs-plomb.model";
 
 
 @Injectable({
@@ -23,7 +27,7 @@ export class Smgs2Service {
   private checkSmgsEcarriegeUrl = '/Smgs_checkSmgsEcarriege.do';
   currentDoc: BehaviorSubject<CimSmgs | undefined> = new BehaviorSubject<CimSmgs | undefined>(undefined);
 
-  params = {"task": "edit", "smgs.hid": 51637, "smgs.packDoc.hid": "114640"}
+  params = {"task": "edit", "smgs.hid": 51637, "smgs.packDoc.hid": 114640}
 
   // params = {"task": "edit", "smgs.hid": 42153, "smgs.packDoc.hid": "104607"}
   constructor(private http: HttpClient, private messageService: MessageService, private spinner: SpinnerService) {

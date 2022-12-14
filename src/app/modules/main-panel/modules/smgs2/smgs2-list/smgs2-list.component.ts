@@ -43,9 +43,9 @@ export class Smgs2List implements OnInit {
       }
     )
   }
-  smgs2DblClick(rec:CimSmgs){
+  smgs2DblClick(rec:{packId:number,hid:number}){
     console.log('smgs2DblClick',rec);
-    this.router.navigate(['doc'], {relativeTo: this.route})
+    this.router.navigate(['doc',rec.packId,rec.hid], {relativeTo: this.route})
   }
 
   createVag(){

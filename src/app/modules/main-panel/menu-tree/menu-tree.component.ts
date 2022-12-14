@@ -53,7 +53,7 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
   );
 
   getIcon(node: MenuNode): string {
-    return node.iconCls ? node.iconCls.toUpperCase() : this.icons.DOCUMENT;
+    return node.iconCls ? node.iconCls : this.icons.DOCUMENT;
   }
 
   dataSource = new MatTreeFlatDataSource(this.treeControl, this.treeFlattener);
@@ -157,8 +157,4 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
     }
     this.searchValue=filterText;
   }
-}
-
-
-class MenuTreeComponentImpl extends MenuTreeComponent {
 }

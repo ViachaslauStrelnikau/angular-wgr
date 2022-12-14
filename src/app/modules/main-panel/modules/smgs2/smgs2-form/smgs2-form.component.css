@@ -1,8 +1,8 @@
 .smgs2 {
   position: relative;
-  height: 100%;
   width: 100%;
   overflow: auto;
+  height: calc(100% - 7.5em);
 }
 
 .blank {

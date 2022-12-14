@@ -29,6 +29,7 @@ import {CimSmgsPlomb} from "../../../../../model/docs/cimsmgs-plomb.model";
 import {CimSmgsPerevoz} from "../../../../../model/docs/cimSmgsPerevoz";
 import {CimSmgsPlatel} from "../../../../../model/docs/cimsmgs-platel";
 import {CimSmgsDocs} from "../../../../../model/docs/cimsmgs-docs";
+import {ActivatedRoute, Params} from "@angular/router";
 
 
 @Component({
@@ -56,15 +57,35 @@ export class Smgs2FormComponent implements OnInit {
   @Input()
   dataObj: CimSmgs = new CimSmgs()
   buttons: Button[] = [
-
     {text: '!Сохранить', class: 'medium-button', handler: this.saveSmgs.bind(this)},
     {text: '!Закрыть', class: 'medium-button'}
   ]
 
-  constructor(private smgs2Service: Smgs2Service, public dialog: MatDialog, private messageService: MessageService) {
+  constructor(private smgs2Service: Smgs2Service, public dialog: MatDialog, private route: ActivatedRoute) {
   }
 
   ngOnInit(): void {
+    this.route.params.subscribe(
+      (params: Params) => {
+        this.smgs2Service.params["smgs.hid"]=params['smgsHid'];
+        this.smgs2Service.params["smgs.packDoc.hid"]=params['packHid'];
+        this.smgs2Service.getSmgs().subscribe(
+          {
+            next:value => {
+              console.log(value['doc'])
+              this.dataObj = value.doc;
+              this.dataObj.type = 12;
+              this.dataObj.docType1 = 7;
+            },
+            error:error => {
+              //Todo error handling
+              console.log(error);
+            }
+          }
+        )
+      }
+    )
+
     // console.log('init',this.dataObj.g22)
     this.form = new FormGroup({
       g2_: new FormControl(this.dataObj.g2_, [Validators.maxLength(32)]),
