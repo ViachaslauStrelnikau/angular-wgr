@@ -6,7 +6,7 @@
         [class]="button.class"
         [style.width]="button.width?button.width+'px':null"
         (click)="button?.handler($event)">
-        <mat-icon svgIcon="en"></mat-icon>
+        <mat-icon [svgIcon]="button.iconCls?button.iconCls:''"></mat-icon>
         {{button.text|translate}}
       </mat-button-toggle>
       <mat-button-toggle
@@ -20,7 +20,7 @@
 
     <mat-menu #dropdownMenuTwo="matMenu">
       <button mat-menu-item *ngFor="let menuItem of button.menu" (click)="button?.handler($event)">
-        <mat-icon>3d_rotation</mat-icon>
+        <mat-icon [svgIcon]="menuItem.iconCls?menuItem.iconCls:''"></mat-icon>
         {{menuItem.text}}</button>
     </mat-menu>
   </div>

@@ -94,6 +94,7 @@ export class Smgs2Service {
         },
         error: err => {
           this.messageService.showImportError("Oops! Server error");
+          console.log('Error!!!',err)
         }
       }
     )
@@ -160,7 +161,6 @@ export class Smgs2Service {
     }
     return cimSmgsCarLists
   }
-
 
   /**
    * Проверяет является ли документ Контейнерной отправкой

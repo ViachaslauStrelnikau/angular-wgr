@@ -19,10 +19,9 @@ export class MenuTreeService {
   }
 
   selectNode(node:FlatNode){
+    console.log('selectNode',node);
     this.seletedNod=node;
     if(!node.expandable)
       this.selectedNodeSubscription.next(node);
   }
-
-
 }

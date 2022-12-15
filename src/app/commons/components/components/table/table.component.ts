@@ -109,10 +109,9 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
    * @param changes
    */
   ngOnChanges(changes: SimpleChanges): void {
-
+    console.log('ngOnChanges data', changes);
     //если поменялись параметры запроса обновляем данные
     if (changes.hasOwnProperty('data') && changes['data'].previousValue !== undefined) {
-      // console.log('ngOnChanges data', changes);
       if (this.data)
         this.dataSource.data = this.data;
       this.dataSource.load();
@@ -121,6 +120,7 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
 
     //если поменялись параметры запроса обновляем данные
     if (changes.hasOwnProperty('params') && changes['params'].previousValue !== undefined) {
+      console.log('ngOnChanges',changes);
       this.dataSource.load();
       return;
     }

@@ -1,3 +1,5 @@
+import {Router} from "@angular/router";
+
 export class Utils {
   /**
    * Конвертирует объект в FormData
@@ -55,9 +57,18 @@ export class Utils {
     return Utils.objectToFormData(obj, '', []);
   }
 
+  /**
+   * Проверяет является ли строка пустой
+   * @param value значение
+   */
   public static isEmptyString(value: string | undefined): boolean {
     return !value || value.trim().length === 0;
   }
+
+  // public static redirectTo(uri:any[],router: Router){
+  //   router.navigateByUrl('/', {skipLocationChange: true}).then(()=>
+  //     router.navigate(uri));
+  // }
 
   // public deepDeletePropery(obj: any, propery:string){
   //   function traverseObj(data: any) {

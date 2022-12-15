@@ -3,7 +3,6 @@ import {ActivatedRoute, Params, Router} from "@angular/router";
 import {Button} from "../../../../../model/Button.model";
 import {Icons} from "../../../../../commons/icons";
 import {Column} from "../../../../../commons/components/components/table/model/column.model";
-import {CimSmgs} from "../../../../../model/docs/cimsmgs";
 
 @Component({
   selector: 'app-smgs2',
@@ -19,14 +18,13 @@ export class Smgs2List implements OnInit {
     {name: 'konts', dataIndex: 'konts', width: 20},
     {name: 'dattr', dataIndex: 'dattr', width: 30}
   ];
-  icons= Icons;
   buttons:Button[]=[
-    {text:'search',iconCls:this.icons.SEARCH},
-    {text:'preview',iconCls:this.icons.PREVIEW},
-    {text:'pdf',iconCls:this.icons.PDF},
-    {text:'create',iconCls:this.icons.PLUS,menu:[
-        {text:'create_vagon',iconCls:this.icons.DOCUMENT,handler:this.createVag.bind(this)},
-        {text:'create_cont',iconCls:this.icons.DOCUMENT}
+    {text:'search',iconCls:Icons.SEARCH},
+    {text:'preview',iconCls:Icons.PREVIEW},
+    {text:'pdf',iconCls:Icons.PDF},
+    {text:'create',iconCls:Icons.PLUS,menu:[
+        {text:'create_vagon',iconCls:Icons.DOCUMENT,handler:this.createVag.bind(this)},
+        {text:'create_cont',iconCls:Icons.DOCUMENT}
       ]
     }
   ];
@@ -36,15 +34,16 @@ export class Smgs2List implements OnInit {
   }
 
   ngOnInit(): void {
-
     this.route.params.subscribe(
       (value:Params )=> {
-        this.params['search.routeId']=value['route'];
+        console.log('this.route.params.subscrib',value);
+        this.params={...this.params,'search.routeId':value['route']}
+        // this.params['search.routeId']=value['route'];
       }
     )
   }
   smgs2DblClick(rec:{packId:number,hid:number}){
-    console.log('smgs2DblClick',rec);
+    // console.log('smgs2DblClick',rec);
     this.router.navigate(['doc',rec.packId,rec.hid], {relativeTo: this.route})
   }
 
