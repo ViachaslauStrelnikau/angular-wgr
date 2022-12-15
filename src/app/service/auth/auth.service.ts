@@ -32,25 +32,21 @@ export class AuthService {
   login(username: string, password: string) {
     const headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded')
 
-    let body2 = new URLSearchParams();
-    body2.set('j_username', username);
-    body2.set('j_password', password);
+    let body = new URLSearchParams();
+    body.set('j_username', username);
+    body.set('j_password', password);
 
-    const body = {
-      'j_username': username,
-      'j_password': password
-    };
+    // const body = {
+    //   'j_username': username,
+    //   'j_password': password
+    // };
 
-    this.http.post(environment.baseUrl + this.loginUrl, body2.toString(), {headers, withCredentials: true})
+    this.http.post(environment.baseUrl + this.loginUrl, body.toString(), {headers, responseType: 'text'})
       .subscribe(
         {
           next: response => {
-            this.spinnerService.hideSpinner();
-            console.log(response);
-          },
-          error: (error: HttpErrorResponse) => {
-            console.log('!ERROR!', error);
-            if (error.message.toLowerCase().indexOf('login_error') !== -1) {
+            // console.log(response);
+            if (response.toLowerCase().indexOf('error') !== -1) {
               // logging error
               this.authErrorSubject.next('Wrong user name or password');
               this.spinnerService.hideSpinner();
@@ -73,6 +69,12 @@ export class AuthService {
                   }
                 )
             }
+
+          },
+          error: (error: HttpErrorResponse) => {
+            this.spinnerService.hideSpinner();
+            this.authErrorSubject.next('Wrong user name or password');
+            console.log('!ERROR!', error);
           }
         }
       )
