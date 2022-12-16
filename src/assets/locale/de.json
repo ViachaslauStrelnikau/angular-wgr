@@ -4,9 +4,10 @@
   "de": "Deutch",
   "pl": "Polski",
   "Auth": {
-    "username": "Имя пользователя",
-    "password": "Пароль",
-    "login": "Вход"
+    "username": "User name",
+    "password": "Password",
+    "login": "Enter",
+    "wrongCredentials": "Wrong credentials"
   },
   "MenuTree": {
     "news": "News",

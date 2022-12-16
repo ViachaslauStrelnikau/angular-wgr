@@ -48,7 +48,7 @@ export class AuthService {
             // console.log(response);
             if (response.toLowerCase().indexOf('error') !== -1) {
               // logging error
-              this.authErrorSubject.next('Wrong user name or password');
+              this.authErrorSubject.next('Auth.wrongCredentials');
               this.spinnerService.hideSpinner();
             } else {
               this.http.get<UserProfile>(environment.baseUrl + '/User_userProvfile.do', {withCredentials: true})
@@ -73,7 +73,7 @@ export class AuthService {
           },
           error: (error: HttpErrorResponse) => {
             this.spinnerService.hideSpinner();
-            this.authErrorSubject.next('Wrong user name or password');
+            this.authErrorSubject.next('Auth.wrongCredentials');
             console.log('!ERROR!', error);
           }
         }

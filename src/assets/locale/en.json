@@ -6,7 +6,8 @@
   "Auth": {
     "username": "User name",
     "password": "Password",
-    "login": "Enter"
+    "login": "Enter",
+    "wrongCredentials": "Wrong credentials"
   },
   "MenuTree": {
     "news": "News",

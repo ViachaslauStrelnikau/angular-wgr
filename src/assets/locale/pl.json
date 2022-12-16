@@ -6,7 +6,8 @@
   "Auth": {
     "username": "Nazwa użytkownika",
     "password": "Hasło",
-    "login": "Wejść"
+    "login": "Wejść",
+    "wrongCredentials": "Błędne dane uwierzytelniające"
   },
   "MenuTree": {
     "news": "Aktualności",

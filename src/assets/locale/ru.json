@@ -6,7 +6,8 @@
   "Auth": {
     "username": "Имя пользователя",
     "password": "Пароль",
-    "login": "Войти"
+    "login": "Войти",
+    "wrongCredentials": "Неверные имя пользователя и/или пароль"
   },
   "MenuTree": {
     "news": "Новости",
