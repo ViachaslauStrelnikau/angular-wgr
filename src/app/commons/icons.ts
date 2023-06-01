@@ -18,6 +18,7 @@ export class Icons {
   public static readonly ADD = 'add'
   public static readonly DELETE = 'delete'
   public static readonly SAVE = 'save'
+  public static readonly SAVE_PDF = 'SAVE_PDF'
   public static readonly SELECT = 'select'
   public static readonly ERASE = 'erase'
   public static readonly EXCEL = 'excel'
@@ -26,4 +27,9 @@ export class Icons {
   public static readonly CimSmgsGruz = 'CimSmgsGruz'
   public static readonly CimSmgsKonlist = 'CimSmgsKonlist'
   public static readonly CimSmgsCarlist = 'CimSmgsCarlist'
+
+  public static readonly DANCARGO = 'CimSmgsDanGruz'
+  public static readonly CARGO = 'CimSmgsGruz'
+  public static readonly CONTAINER = 'CimSmgsKonlist'
+  public static readonly WAGON = 'CimSmgsCarlist'
 }

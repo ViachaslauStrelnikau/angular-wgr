@@ -93,5 +93,6 @@
     "create_cont": "Kontenerowa"
   },
   "menu": "Menu",
-  "search": "Szukaj"
+  "search": "Szukaj",
+  "success": "Powodzenie"
 }

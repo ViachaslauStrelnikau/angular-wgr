@@ -5,7 +5,7 @@ import {SpinnerService} from "../../service/spinner.service";
 import {Subscription} from "rxjs";
 import {MatSnackBar} from "@angular/material/snack-bar";
 import {Icons} from "../../commons/icons"
-import {MessageHandlingService} from "../../commons/services/message handling/message-handling.service";
+import {MessageService} from "../../service/message/message.service";
 @Component({
   selector: 'app-auth',
   templateUrl: './auth.component.html',
@@ -21,7 +21,7 @@ export class AuthComponent implements OnInit, OnDestroy {
   pass='admin_unlock'
   iconsList:string[]=Object.values(Icons)
 
-  constructor(private authService: AuthService, private spinnerService: SpinnerService,private _snackBar: MatSnackBar,private snakMessage:MessageHandlingService) {
+  constructor(private authService: AuthService, private spinnerService: SpinnerService,private _snackBar: MatSnackBar,private snakMessage:MessageService) {
   }
 
   ngOnInit(): void {

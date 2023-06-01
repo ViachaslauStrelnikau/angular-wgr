@@ -16,21 +16,23 @@ import {CimSmgsKonlist} from "../../../../../model/docs/cimsgs-konlist.model";
 import {CimSmgsGruz} from "../../../../../model/docs/cimsmgs-gruz.model";
 import {CimSmgsDanGruz} from "../../../../../model/docs/cimsmgs-dangruz.model";
 import {CimSmgsPlomb} from "../../../../../model/docs/cimsmgs-plomb.model";
+import {Router} from "@angular/router";
+import {MenuTreeService} from "../../../menu-tree/menu-tree.service";
 
 
 @Injectable({
   providedIn: 'root'
 })
 export class Smgs2Service {
-  private getSmgsUrl = '/Smgs_view1.do';
-  private saveSmgsUrl = '/Smgs_save.do';
-  private checkSmgsEcarriegeUrl = '/Smgs_checkSmgsEcarriege.do';
+  private readonly getSmgsUrl = '/Smgs_view1.do';
+  private readonly saveSmgsUrl = '/Smgs_save.do';
+  private readonly checkSmgsEcarriegeUrl = '/Smgs_checkSmgsEcarriege.do';
   currentDoc: BehaviorSubject<CimSmgs | undefined> = new BehaviorSubject<CimSmgs | undefined>(undefined);
 
   params = {"task": "edit", "smgs.hid": 51637, "smgs.packDoc.hid": 114640}
 
   // params = {"task": "edit", "smgs.hid": 42153, "smgs.packDoc.hid": "104607"}
-  constructor(private http: HttpClient, private messageService: MessageService, private spinner: SpinnerService) {
+  constructor(private http: HttpClient, private messageService: MessageService, private spinner: SpinnerService,private router:Router,private menuService:MenuTreeService) {
   }
 
   /**
@@ -94,7 +96,7 @@ export class Smgs2Service {
         },
         error: err => {
           this.messageService.showImportError("Oops! Server error");
-          console.log('Error!!!',err)
+          console.log('Error!!!', err)
         }
       }
     )
@@ -102,12 +104,78 @@ export class Smgs2Service {
 
   /**
    * Сохраняет СМГС
-   * @param dataObj
+   * @param dataObj объект СМГС
    */
   saveSmgs(dataObj: any) {
     var formData = Utils.objectToFormData(dataObj, 'smgs', []);
     // console.log(formData);
     return this.http.post(environment.baseUrl + this.saveSmgsUrl, formData, {withCredentials: true})
+  }
+
+  /**
+   * Сохраняет СМГС и выдает сообщение о результате
+   * @param dataObj объект СМГС
+   */
+  saveAndDoNothing(dataObj: any) {
+    this.spinner.showSpinner();
+    this.saveSmgs(dataObj).subscribe(
+      {
+        next: () => {
+          this.spinner.hideSpinner();
+          this.messageService.showSnackMessage("success");
+        },
+        error: err => {
+          this.spinner.hideSpinner();
+          this.messageService.showOkMessage('!Ошибка', err.message);
+        }
+      }
+    )
+  }
+
+  saveAndPreview(dataObj: any) {
+    this.spinner.showSpinner();
+    this.saveSmgs(dataObj).subscribe(
+      {
+        next: (value: any) => {
+          this.spinner.hideSpinner();
+          this.messageService.showSnackMessage("success");
+          const docHid = value['hid']['smgs.hid'],
+            routeHid = value['hid']['smgs.route.hid'],
+            url = `/Pdf.do?status=17&smgs.hid=${docHid}&task=smgs2&search.type=12&doc.hid=7&route.hid=${routeHid}&isView=&templHid=&query=${docHid}&print.pageOpts=1&print.useBlanks=true&print.useZip=false`
+          window.open(environment.baseUrl + url,
+            '_blank', '');
+
+        },
+        error: err => {
+          this.spinner.hideSpinner();
+          this.messageService.showOkMessage('!Ошибка', err.message);
+        }
+      }
+    )
+  }
+
+  exit(){
+    let selectedNode = this.menuService.getSelectedNodeData();
+    if(selectedNode){
+      this.router.navigate(['/main', selectedNode.projectId, selectedNode.routeId, selectedNode.docName]);
+    }
+  }
+
+  saveExit(dataObj: any) {
+    this.spinner.showSpinner();
+    this.saveSmgs(dataObj).subscribe(
+      {
+        next: () => {
+          this.spinner.hideSpinner();
+          this.messageService.showSnackMessage("success");
+          this.exit();
+        },
+        error: err => {
+          this.spinner.hideSpinner();
+          this.messageService.showOkMessage('!Ошибка', err.message);
+        }
+      }
+    )
   }
 
   /**

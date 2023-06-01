@@ -4,6 +4,7 @@ import {MenuNode} from "../../../model/menu/menu-node";
 import {FlatNode} from "../../../model/menu/flat-node";
 import {BehaviorSubject} from "rxjs";
 import {environment} from "../../../../environments/environment";
+import {NodeData} from "../../../model/menu/node-data";
 
 @Injectable({
   providedIn: 'root'
@@ -23,5 +24,12 @@ export class MenuTreeService {
     this.seletedNod=node;
     if(!node.expandable)
       this.selectedNodeSubscription.next(node);
+  }
+
+  getSelectedNodeData():NodeData|undefined{
+    const selectedNode=this.selectedNodeSubscription.getValue();
+    if(selectedNode)
+      return selectedNode.nodeData
+    return undefined;
   }
 }

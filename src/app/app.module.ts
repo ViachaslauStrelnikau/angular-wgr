@@ -3,7 +3,7 @@ import {BrowserModule} from '@angular/platform-browser';
 import {AppRoutingModule} from './app-routing.module';
 import {AppComponent} from './app.component';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
-import {HttpClient, HttpClientModule} from "@angular/common/http";
+import {HTTP_INTERCEPTORS, HttpClient, HttpClientModule} from "@angular/common/http";
 import {LayoutModule} from '@angular/cdk/layout';
 import {AuthModule} from "./modules/auth/auth.module";
 import {MaterialModule} from "./modules/material/material.module";
@@ -11,6 +11,7 @@ import {RouterModule} from "@angular/router";
 import {MissingTranslationHandler, TranslateLoader, TranslateModule} from "@ngx-translate/core";
 import {TranslateHttpLoader} from "@ngx-translate/http-loader";
 import {MissingTranslationService} from "./service/MissingTranslation.service";
+import {AllRequestsInterceptorInterceptor} from "./interceptors/all-requests-interceptor.interceptor";
 
 @NgModule({
   declarations: [
@@ -35,7 +36,14 @@ import {MissingTranslationService} from "./service/MissingTranslation.service";
       useDefaultLang: false,
     })
   ],
-  providers: [],
+  providers: [
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: AllRequestsInterceptorInterceptor,
+      multi: true
+    }
+
+  ],
   exports: [
   ],
   bootstrap: [AppComponent]

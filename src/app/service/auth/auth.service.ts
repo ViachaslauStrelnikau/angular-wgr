@@ -1,7 +1,7 @@
 import {Injectable} from '@angular/core';
-import {HttpClient, HttpErrorResponse, HttpHeaders} from "@angular/common/http";
+import {HttpClient, HttpErrorResponse, HttpHeaders, HttpResponse} from "@angular/common/http";
 import {environment} from "../../../environments/environment";
-import {BehaviorSubject, Subject} from "rxjs";
+import {BehaviorSubject, catchError, of, Subject} from "rxjs";
 import {SpinnerService} from "../spinner.service";
 import {Router} from "@angular/router";
 import {UserProfile} from "../../model/UserProfile.model";
@@ -16,17 +16,41 @@ export class AuthService {
   user = new BehaviorSubject<UserProfile | null>(null);
   authErrorSubject: Subject<any> = new Subject();
   loginUrl = '/j_spring_security_check'
+  logoutUrl='/Locale.do?logout'
 
   constructor(private http: HttpClient, private spinnerService: SpinnerService, private router: Router) {
   }
 
   logout() {
-    this.spinnerService.hideSpinner();
-    this.isAuthenticated = false;
-    localStorage.removeItem('isAuth');
-    this.isAuthSubject.next(false);
-    this.user.next(null);
-    this.router.navigate(['/auth']);
+    this.http.get(environment.baseUrl+this.logoutUrl)
+      .pipe(
+        // если сервер возврашает строницу для входа, которая содержит j_username, значит выход произведен успешно
+        // заменяем ее на ответ, который не вызывает ошибку при обработке
+        catchError(error => {
+          if(error.error.text.indexOf('j_username"')!==-1)
+            return of('logout');
+          else
+            return error;
+        }),
+
+      )
+      .subscribe({
+        next:value => {
+          console.log(value);
+          this.spinnerService.hideSpinner();
+          this.isAuthenticated = false;
+          localStorage.removeItem('isAuth');
+          this.isAuthSubject.next(false);
+          this.user.next(null);
+          this.router.navigate(['/auth']);
+
+        },
+        error:error => {
+          this.spinnerService.hideSpinner();
+          this.authErrorSubject.next('Auth.logoutError');
+          console.log('!ERROR!', error);
+        }
+      })
   }
 
   login(username: string, password: string) {
@@ -41,7 +65,7 @@ export class AuthService {
     //   'j_password': password
     // };
 
-    this.http.post(environment.baseUrl + this.loginUrl, body.toString(), {headers, responseType: 'text'})
+    this.http.post(environment.baseUrl + this.loginUrl, body.toString(), {headers, responseType: 'text',withCredentials:true})
       .subscribe(
         {
           next: response => {
@@ -73,7 +97,7 @@ export class AuthService {
           },
           error: (error: HttpErrorResponse) => {
             this.spinnerService.hideSpinner();
-            this.authErrorSubject.next('Auth.wrongCredentials');
+            // this.authErrorSubject.next('Auth.wrongCredentials');
             console.log('!ERROR!', error);
           }
         }

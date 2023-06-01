@@ -16,7 +16,6 @@ import {VgctgrFormComponent} from "../forms/vgctgr-form/vgctgr-form.component";
 import * as moment from "moment";
 import {CimSmgs} from "../../../../../model/docs/cimsmgs";
 import {Button} from "../../../../../model/Button.model";
-import {MessageService} from "../../../../../service/message/message.service";
 import {Smgs2G1Model} from "../../../../../model/docs/smgs2-g1.model";
 import {Smgs2G4Model} from "../../../../../model/docs/smgs2-g4.model";
 import {NsiMassesComponent} from "../../../../../commons/components/components/nsi/nsi-masses/nsi-masses.component";
@@ -29,7 +28,8 @@ import {CimSmgsPlomb} from "../../../../../model/docs/cimsmgs-plomb.model";
 import {CimSmgsPerevoz} from "../../../../../model/docs/cimSmgsPerevoz";
 import {CimSmgsPlatel} from "../../../../../model/docs/cimsmgs-platel";
 import {CimSmgsDocs} from "../../../../../model/docs/cimsmgs-docs";
-import {ActivatedRoute, Params} from "@angular/router";
+import {ActivatedRoute, Params, Router} from "@angular/router";
+import {Icons} from "../../../../../commons/icons";
 
 
 @Component({
@@ -57,8 +57,15 @@ export class Smgs2FormComponent implements OnInit {
   @Input()
   dataObj: CimSmgs = new CimSmgs()
   buttons: Button[] = [
-    {text: '!Сохранить', class: 'medium-button', handler: this.saveSmgs.bind(this)},
-    {text: '!Закрыть', class: 'medium-button'}
+    {text: '!Ведомость',iconCls:Icons.DOCUMENT, class: 'medium-button',menu:[
+        {text: '!Вагонная',iconCls:Icons.WAGON, class: 'medium-button'},
+        {text: '!Контейнерная',iconCls:Icons.CONTAINER, class: 'medium-button'}
+      ]},
+    {text: '!Сохранить',iconCls:Icons.SAVE,  handler: this.saveSmgs.bind(this), class: 'medium-button'},
+    {text: '!Сохранить и выйти',iconCls:Icons.SAVE, handler: this.saveExit.bind(this), class: 'medium-button'},
+    {text: '!Сохранить и печать',iconCls:Icons.SAVE_PDF, handler: this.saveSmgs.bind(this), class: 'medium-button'},
+    {text: '!Сохранить и предпросморт',iconCls:Icons.SAVE_PDF,  handler: this.saveAndPreview.bind(this), class: 'medium-button'},
+    {text: '!Закрыть',iconCls:Icons.DELETE,  handler: this.exit.bind(this), class: 'medium-button'}
   ]
 
   constructor(private smgs2Service: Smgs2Service, public dialog: MatDialog, private route: ActivatedRoute) {
@@ -546,15 +553,23 @@ export class Smgs2FormComponent implements OnInit {
     Object.assign(this.dataObj, this.form.value)
   }
 
+  saveAndPreview() {
+    this.prepareDocForSave();
+    this.smgs2Service.saveAndPreview(this.dataObj);
+  }
   /**
    * СОхраняет документ
    */
   saveSmgs() {
     this.prepareDocForSave();
-    this.smgs2Service.saveSmgs(this.dataObj)
-      .subscribe(
-        value => console.log(value)
-      )
+    this.smgs2Service.saveAndDoNothing(this.dataObj);
+  }
+  saveExit(){
+    this.smgs2Service.saveExit(this.dataObj);
+  }
+
+  exit(){
+    this.smgs2Service.exit();
   }
 
   /**

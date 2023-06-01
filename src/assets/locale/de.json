@@ -96,5 +96,6 @@
     "create_cont": "Container"
   },
   "menu": "Menu",
-  "search": "Search"
+  "search": "Search",
+  "success": "Success"
 }
