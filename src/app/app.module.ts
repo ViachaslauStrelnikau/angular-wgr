@@ -12,6 +12,7 @@ import {MissingTranslationHandler, TranslateLoader, TranslateModule} from "@ngx-
 import {TranslateHttpLoader} from "@ngx-translate/http-loader";
 import {MissingTranslationService} from "./service/MissingTranslation.service";
 import {AllRequestsInterceptorInterceptor} from "./interceptors/all-requests-interceptor.interceptor";
+import {HashLocationStrategy, LocationStrategy} from "@angular/common";
 
 @NgModule({
   declarations: [
@@ -41,7 +42,8 @@ import {AllRequestsInterceptorInterceptor} from "./interceptors/all-requests-int
       provide: HTTP_INTERCEPTORS,
       useClass: AllRequestsInterceptorInterceptor,
       multi: true
-    }
+    },
+    {provide : LocationStrategy , useClass: HashLocationStrategy}
 
   ],
   exports: [

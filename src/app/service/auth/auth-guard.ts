@@ -16,10 +16,13 @@ export class AuthGuard implements CanActivate {
       take(1),
       map(user =>{
         const isAuth= !!user;
+
         if(isAuth){
           return true;
         } else{
-          return this.router.createUrlTree(['/auth']);
+          this.authService.getUserProfileAndNavigate(state.url);
+          return false;
+          // return this.router.createUrlTree(['/auth']);
         }
       }));
   }

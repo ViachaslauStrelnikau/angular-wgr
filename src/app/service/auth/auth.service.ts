@@ -53,7 +53,7 @@ export class AuthService {
       })
   }
 
-  login(username: string, password: string) {
+  login(username: string, password: string,path?:string) {
     const headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded')
 
     let body = new URLSearchParams();
@@ -75,23 +75,7 @@ export class AuthService {
               this.authErrorSubject.next('Auth.wrongCredentials');
               this.spinnerService.hideSpinner();
             } else {
-              this.http.get<UserProfile>(environment.baseUrl + '/User_userProvfile.do', {withCredentials: true})
-                .subscribe(
-                  {
-                    next: value => {
-                      console.log('SUCCESS!', value)
-                      this.user.next(value);
-                      this.isAuthenticated = true;
-                      this.isAuthSubject.next(true);
-                      localStorage.setItem('isAuth', String(this.isAuthenticated));
-                      this.router.navigate(['/main']);
-                    },
-                    error: error => {
-                      console.log('Error!!!!', error);
-                      this.logout();
-                    }
-                  }
-                )
+              this.getUserProfileAndNavigate(path);
             }
 
           },
@@ -99,6 +83,27 @@ export class AuthService {
             this.spinnerService.hideSpinner();
             // this.authErrorSubject.next('Auth.wrongCredentials');
             console.log('!ERROR!', error);
+          }
+        }
+      )
+  }
+
+  getUserProfileAndNavigate(path?:string){
+    this.http.get<UserProfile>(environment.baseUrl + '/User_userProvfile.do', {withCredentials: true})
+      .subscribe(
+        {
+          next: value => {
+            console.log('SUCCESS!', value)
+            this.user.next(value);
+            this.isAuthenticated = true;
+            this.isAuthSubject.next(true);
+            localStorage.setItem('isAuth', String(this.isAuthenticated));
+            this.router.navigate(path?[path]:['/main']);
+          },
+          error: error => {
+            console.log('Error!!!!', error,path);
+            // this.logout();
+            this.router.navigate(['/auth'],{queryParams:{path}});
           }
         }
       )
