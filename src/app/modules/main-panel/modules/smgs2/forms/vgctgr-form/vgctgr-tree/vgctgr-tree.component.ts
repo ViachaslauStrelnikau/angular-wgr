@@ -8,6 +8,7 @@ import {CimSmgsCarlist} from "../../../../../../../model/docs/cimsmgs-carlist.mo
 import {CimSmgsKonlist} from "../../../../../../../model/docs/cimsgs-konlist.model";
 import {CimSmgsGruz} from "../../../../../../../model/docs/cimsmgs-gruz.model";
 import {CimSmgsDanGruz} from "../../../../../../../model/docs/cimsmgs-dangruz.model";
+import {CimSmgsDocs} from "../../../../../../../model/docs/cimsmgs-docs";
 
 /**
  * Flattened tree node that has been created from a FileNode through the flattener. Flattened
@@ -70,11 +71,11 @@ export class VgctgrTreeComponent implements OnDestroy, OnInit {
         this.selectionModel.select(node);
         this.treeService.selectedItem.next(node);
         delete node.select;
-        let parent=this.getParent(node);
-        while (parent&&this.getParent(parent)){
-          parent=this.getParent(parent);
+        let parent = this.getParent(node);
+        while (parent && this.getParent(parent)) {
+          parent = this.getParent(parent);
         }
-        if(parent)
+        if (parent)
           this.treeControl.expandDescendants(parent);
       }
     }
@@ -116,6 +117,11 @@ export class VgctgrTreeComponent implements OnDestroy, OnInit {
       this.nestedNodeMap = new Map<VgCtGrModels, VgCtGrFlatTreeNode>();
 
     const existingNode = this.nestedNodeMap.get(node);
+    let type = ''
+    type = node instanceof CimSmgsCarlist ? 'CimSmgsCarlist' : type;
+    type = node instanceof CimSmgsKonlist ? 'CimSmgsKonlist' : type;
+    type = node instanceof CimSmgsGruz ? 'CimSmgsGruz' : type;
+    type = node instanceof CimSmgsDanGruz ? 'CimSmgsDanGruz' : type;
 
     // create node
     let
@@ -123,21 +129,21 @@ export class VgctgrTreeComponent implements OnDestroy, OnInit {
         existingNode ? existingNode :
           {
             name: nodeName,
-            type: node.constructor.name,
+            type: type,
             level,
             expandable: isExpandable,
-            dataCar: node.constructor.name === 'CimSmgsCarlist' ? (<CimSmgsCarlist>node) : undefined,
-            dataKont: node.constructor.name === 'CimSmgsKonlist' ? (<CimSmgsKonlist>node) : undefined,
-            dataGruz: node.constructor.name === 'CimSmgsGruz' ? (<CimSmgsGruz>node) : undefined,
-            dataDanGruz: node.constructor.name === 'CimSmgsDanGruz' ? (<CimSmgsDanGruz>node) : undefined
+            dataCar: node instanceof CimSmgsCarlist ? (<CimSmgsCarlist>node) : undefined,
+            dataKont: node instanceof CimSmgsKonlist ? (<CimSmgsKonlist>node) : undefined,
+            dataGruz: node instanceof CimSmgsGruz ? (<CimSmgsGruz>node) : undefined,
+            dataDanGruz: node instanceof CimSmgsDanGruz ? (<CimSmgsDanGruz>node) : undefined
           };
 
     flatNode.name = nodeName;
     flatNode.expandable = isExpandable;
 
     // если объект данных содерджит значение
-    if(node.select){
-      flatNode.select=true;
+    if (node.select) {
+      flatNode.select = true;
     }
 
     // this.flatNodeMap.set(flatNode, node);

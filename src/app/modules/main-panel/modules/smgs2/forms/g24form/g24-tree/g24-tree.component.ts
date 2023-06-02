@@ -7,6 +7,7 @@ import {Subscription} from "rxjs";
 import {CimSmgsKonlist} from "../../../../../../../model/docs/cimsgs-konlist.model";
 import {CimSmgsCarlist} from "../../../../../../../model/docs/cimsmgs-carlist.model";
 import {CimSmgsDocs} from "../../../../../../../model/docs/cimsmgs-docs";
+import {CimSmgsPlomb} from "../../../../../../../model/docs/cimsmgs-plomb.model";
 
 /**
  * Flattened tree node that has been created from a FileNode through the flattener. Flattened
@@ -17,9 +18,9 @@ export interface DocsFlatTreeNode {
   type: string;
   level: number;
   expandable: boolean;
-  dataCar: CimSmgsCarlist|undefined
-  dataKont:CimSmgsKonlist|undefined
-  dataDocs:CimSmgsDocs|undefined
+  dataCar: CimSmgsCarlist | undefined
+  dataKont: CimSmgsKonlist | undefined
+  dataDocs: CimSmgsDocs | undefined
 }
 
 @Component({
@@ -43,17 +44,17 @@ export class G24TreeComponent implements OnDestroy {
 
   selectionModel = new SelectionModel<DocsFlatTreeNode>(false /* multiple */);
 
-  docDataSubject:Subscription|undefined;
+  docDataSubject: Subscription | undefined;
 
-  constructor(public g24FormService:G24FormService) {
+  constructor(public g24FormService: G24FormService) {
     // @ts-ignore
     this.treeFlattener = new MatTreeFlattener(this.transformer, this.getLevel, this.isExpandable, this.getChildren);
     this.treeControl = new FlatTreeControl<DocsFlatTreeNode>(this.getLevel, this.isExpandable);
     this.dataSource = new MatTreeFlatDataSource(this.treeControl, this.treeFlattener);
 
-    this.g24FormService.tree=this;
+    this.g24FormService.tree = this;
 
-    this.docDataSubject=this.g24FormService.docsDataSubject.subscribe(value => {
+    this.docDataSubject = this.g24FormService.docsDataSubject.subscribe(value => {
         this.dataSource.data = value;
       }
     )
@@ -64,24 +65,29 @@ export class G24TreeComponent implements OnDestroy {
     // console.log('node', node)
 
     /** Map from nested node to flattened node. This helps us to keep the same object for selection */
-    if(!this.nestedNodeMap)
+    if (!this.nestedNodeMap)
       this.nestedNodeMap = new Map<CimSmgsCarlist | CimSmgsKonlist | CimSmgsDocs, DocsFlatTreeNode>();
 
     const existingNode = this.nestedNodeMap.get(node);
 
     let
-      nodeName = (node instanceof CimSmgsKonlist) ? node.utiN : (node instanceof CimSmgsCarlist ? node.nvag : ((node.text?(node.text+' '):'')+(node.ndoc?node.ndoc:''))),
-      expandable = (node instanceof CimSmgsKonlist || node instanceof CimSmgsCarlist) && node.cimSmgsDocses9.length>0,
-      flatNode =
-      existingNode ? existingNode:
+      nodeName = (node instanceof CimSmgsKonlist) ? node.utiN : (node instanceof CimSmgsCarlist ? node.nvag : ((node.text ? (node.text + ' ') : '') + (node.ndoc ? node.ndoc : ''))),
+      expandable = (node instanceof CimSmgsKonlist || node instanceof CimSmgsCarlist) && node.cimSmgsDocses9.length > 0,
+      type = ''
+    type = node instanceof CimSmgsCarlist ? 'CimSmgsCarlist' : type;
+    type = node instanceof CimSmgsKonlist ? 'CimSmgsKonlist' : type;
+    type = node instanceof CimSmgsDocs ? 'CimSmgsDocs' : type;
+
+    let flatNode =
+      existingNode ? existingNode :
         {
           name: nodeName,
-          type: node.constructor.name,
+          type: type,
           level,
           expandable: expandable,
-          dataCar:node.constructor.name==='CimSmgsCarlist'?(<CimSmgsCarlist>node):undefined,
-          dataKont:node.constructor.name==='CimSmgsKonlist'?(<CimSmgsKonlist>node):undefined,
-          dataDocs:node.constructor.name==='CimSmgsDocs'?(<CimSmgsDocs>node):undefined
+          dataCar: node instanceof CimSmgsCarlist ? (<CimSmgsCarlist>node) : undefined,
+          dataKont: node instanceof CimSmgsKonlist ? (<CimSmgsKonlist>node) : undefined,
+          dataDocs: node instanceof CimSmgsDocs ? (<CimSmgsDocs>node) : undefined
         };
 
     flatNode.name = nodeName;
@@ -96,6 +102,7 @@ export class G24TreeComponent implements OnDestroy {
 
   ngOnInit(): void {
   }
+
   /** Get the level of the node */
   getLevel(node: DocsFlatTreeNode): number {
     return node.level;
@@ -131,14 +138,14 @@ export class G24TreeComponent implements OnDestroy {
   }
 
   getParent(node: DocsFlatTreeNode) {
-    const { treeControl } = this;
+    const {treeControl} = this;
     const currentLevel = treeControl.getLevel(node);
 
     if (currentLevel < 1) {
       return null;
     }
 
-    const index= treeControl.dataNodes.indexOf(node) - 1;
+    const index = treeControl.dataNodes.indexOf(node) - 1;
 
     for (let i = index; i >= 0; i--) {
       const currentNode = treeControl.dataNodes[i];
@@ -152,7 +159,7 @@ export class G24TreeComponent implements OnDestroy {
   }
 
   ngOnDestroy(): void {
-    if(this.docDataSubject)
+    if (this.docDataSubject)
       this.docDataSubject.unsubscribe();
   }
 }

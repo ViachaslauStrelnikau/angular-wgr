@@ -75,24 +75,28 @@ export class PlombsTreeComponent implements OnDestroy, OnInit {
     let
       nodeName = (node instanceof CimSmgsKonlist) ? node.utiN : (node instanceof CimSmgsCarlist ? node.nvag : node.znak),
       expandable = (node instanceof CimSmgsKonlist || node instanceof CimSmgsCarlist) && node.cimSmgsPlombs.length > 0,
-      flatNode =
-        existingNode ? existingNode :
-          {
-            name: nodeName,
-            type: node.constructor.name,
-            level,
-            expandable: expandable,
-            dataCar: node.constructor.name === 'CimSmgsCarlist' ? (<CimSmgsCarlist>node) : undefined,
-            dataKont: node.constructor.name === 'CimSmgsKonlist' ? (<CimSmgsKonlist>node) : undefined,
-            dataPlomb: node.constructor.name === 'CimSmgsPlomb' ? (<CimSmgsPlomb>node) : undefined
-          };
+      type=''
+    type = node instanceof CimSmgsCarlist ? 'CimSmgsCarlist' : type;
+    type = node instanceof CimSmgsKonlist ? 'CimSmgsKonlist' : type;
+    type = node instanceof CimSmgsPlomb ? 'CimSmgsPlomb' : type;
+    let flatNode =
+      existingNode ? existingNode :
+        {
+          name: nodeName,
+          type: type,
+          level,
+          expandable: expandable,
+          dataCar: node instanceof CimSmgsCarlist ? (<CimSmgsCarlist>node) : undefined,
+          dataKont: node instanceof CimSmgsKonlist ? (<CimSmgsKonlist>node) : undefined,
+          dataPlomb: node instanceof CimSmgsPlomb ? (<CimSmgsPlomb>node) : undefined
+        };
 
     flatNode.name = nodeName;
     flatNode.expandable = expandable;
 
     // если объект данных содерджит значение
-    if(node.select){
-      flatNode.select=true;
+    if (node.select) {
+      flatNode.select = true;
     }
 
     // console.log('flatNode', flatNode)
@@ -109,11 +113,11 @@ export class PlombsTreeComponent implements OnDestroy, OnInit {
         this.selectionModel.select(node);
         this.treeService.selectedItem.next(node);
         delete node.select;
-        let parent=this.getParent(node);
-        while (parent&&this.getParent(parent)){
-          parent=this.getParent(parent);
+        let parent = this.getParent(node);
+        while (parent && this.getParent(parent)) {
+          parent = this.getParent(parent);
         }
-        if(parent)
+        if (parent)
           this.treeControl.expandDescendants(parent);
       }
     }
