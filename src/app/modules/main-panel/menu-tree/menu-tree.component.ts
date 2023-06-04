@@ -1,6 +1,6 @@
 import {FlatTreeControl} from '@angular/cdk/tree';
-import {Component, OnDestroy, OnInit, ViewEncapsulation} from '@angular/core';
-import {MatTreeFlatDataSource, MatTreeFlattener} from "@angular/material/tree";
+import {Component, OnDestroy, OnInit, ViewChild, ViewEncapsulation} from '@angular/core';
+import {MatTree, MatTreeFlatDataSource, MatTreeFlattener} from "@angular/material/tree";
 import {MenuTreeService} from "./menu-tree.service";
 import {MenuNode} from "../../../model/menu/menu-node";
 import {FlatNode} from "../../../model/menu/flat-node";
@@ -9,35 +9,50 @@ import {SpinnerService} from "../../../service/spinner.service";
 import {Icons} from "../../../commons/icons";
 import {TranslatePipe} from "@ngx-translate/core";
 import {debounceTime, Subject, Subscription} from "rxjs";
+import {ActivatedRoute, Params, Router, UrlTree} from "@angular/router";
+import {NodeData} from "../../../model/menu/node-data";
 
 @Component({
   selector: 'app-menu-tree',
   templateUrl: './menu-tree.component.html',
   styleUrls: ['./menu-tree.component.css'],
   encapsulation: ViewEncapsulation.None,
-  providers:[TranslatePipe]
+  providers: [TranslatePipe]
 })
 export class MenuTreeComponent implements OnInit, OnDestroy {
-  icons =Icons;
-  treeData:MenuNode[]=[];
-  searchValue='';
-  searchFieldSubject:Subject<string> = new Subject<string>();
-  searchFieldSubscription:Subscription|undefined;
+  icons = Icons;
+  treeData: MenuNode[] = [];
+  searchValue = '';
+  searchFieldSubject: Subject<string> = new Subject<string>();
+  searchFieldSubscription: Subscription | undefined;
+  preselectNodeByData?: NodeData;
+  @ViewChild(MatTree)
+  tree!: MatTree<MenuNode>;
+
   private _transformer = (node: MenuNode, level: number) => {
-    let txt=node.text;
+    let txt = node.text;
     // to work search with translate properly we need to translate node ones
-    if(!node.children&&!node.translated) {
+    if (!node.children && !node.translated) {
       txt = this.translatePipe.transform('MenuTree.' + node.text);
-      node.text=txt;
-      node.translated=true;
+      node.text = txt;
+      node.translated = true;
     }
-    return new FlatNode(
+    const flatNode: FlatNode = new FlatNode(
       !!node.children,
       txt,
       level,
       node.iconCls,
       node.id
-    )
+    );
+    if (this.preselectNodeByData &&
+      flatNode.nodeData?.routeId === this.preselectNodeByData.routeId &&
+      flatNode.nodeData?.projectId === this.preselectNodeByData.projectId) {
+      delete this.preselectNodeByData;
+      this.menuTreeService.selectNode(flatNode);
+      // this.expandParentNodes(flatNode);
+    }
+
+    return flatNode;
   };
 
   treeControl = new FlatTreeControl<FlatNode>(
@@ -52,6 +67,35 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
     node => node.children,
   );
 
+  /**
+   * Expand parent nodes of node
+   * @param node
+   */
+
+  expandParentNodes(node: FlatNode) {
+    const parent = this.getParentNode(node);
+    if (parent) {
+      this.treeControl.expand(parent);
+      this.expandParentNodes(parent);
+    }
+  }
+
+  /**
+   * returns parent node of entered node
+   * @param node - node which parent we are searching
+   */
+
+  getParentNode(node: FlatNode): FlatNode | null {
+    const nodeIndex = this.treeControl.dataNodes.indexOf(node);
+    for (let i = nodeIndex - 1; i >= 0; i--) {
+      const currentNode = this.treeControl.dataNodes[i];
+      if (currentNode.level < node.level) {
+        return currentNode;
+      }
+    }
+    return null;
+  }
+
   getIcon(node: MenuNode): string {
     return node.iconCls ? node.iconCls : this.icons.DOCUMENT;
   }
@@ -59,25 +103,41 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
   dataSource = new MatTreeFlatDataSource(this.treeControl, this.treeFlattener);
 
   constructor(public menuTreeService: MenuTreeService,
+              private router: Router,
+              private activatedRoute: ActivatedRoute,
               private authService: AuthService,
               private spinner: SpinnerService,
-              private translatePipe:TranslatePipe
-              ) {
+              private translatePipe: TranslatePipe
+  ) {
   }
 
   ngOnInit(): void {
+    this.activatedRoute.params.subscribe(
+      (value: Params) => {
+        const url: UrlTree = this.router.parseUrl(this.router.url),
+          projectId = url.root.children['primary'].segments[1].path,
+          routeId = url.root.children['primary'].segments[2].path
+        this.preselectNodeByData = new NodeData('', +projectId, +routeId, '', '');
+        console.log('route', projectId, routeId);
+      }
+    )
+
 
     this.menuTreeService.getMenuTree()
       .subscribe((result: MenuNode[]) => {
         result.push(new MenuNode('treeExit', this.icons.EXIT, 'exit'));
         // this.translateTree(result);
         this.dataSource.data = result;
-        this.treeData=result;
+        this.treeData = result;
         this.spinner.hideSpinner();
+        // if after receive data we have selected node expand parent nodes
+        if (this.menuTreeService.selectedNodeSubscription.getValue())
+          this.expandParentNodes(<FlatNode>this.menuTreeService.selectedNodeSubscription.getValue())
       });
 
+
     // react on search field change after 400 ms
-    this.searchFieldSubscription=this.searchFieldSubject.pipe(debounceTime(400)).subscribe(
+    this.searchFieldSubscription = this.searchFieldSubject.pipe(debounceTime(400)).subscribe(
       value => this.applyFilter(value)
     )
   }
@@ -92,7 +152,7 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
   hasChild = (_: number, node: FlatNode) => node.expandable;
 
   ngOnDestroy(): void {
-    if(this.searchFieldSubscription)
+    if (this.searchFieldSubscription)
       this.searchFieldSubscription.unsubscribe();
   }
 
@@ -138,8 +198,8 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
    * search field change value
    * @param event
    */
-  searchValueChanged(event:any){
-    let filterText=event.target.value;
+  searchValueChanged(event: any) {
+    let filterText = event.target.value;
     this.searchFieldSubject.next(filterText);
   }
 
@@ -147,7 +207,7 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
    * applying filter to tree
    * @param filterText
    */
-  applyFilter(filterText:string) {
+  applyFilter(filterText: string) {
     this.filterTree(filterText);
     // show / hide based on state of filter string
     if (filterText) {
@@ -155,6 +215,6 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
     } else {
       this.treeControl.collapseAll();
     }
-    this.searchValue=filterText;
+    this.searchValue = filterText;
   }
 }

@@ -22,6 +22,7 @@ export class AllRequestsInterceptorInterceptor implements HttpInterceptor {
         {
           next: value => {
           },
+          // обработка ошибок запроса
           error: error => {
             switch (error.status) {
               case 401: {
