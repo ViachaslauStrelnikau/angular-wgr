@@ -22,7 +22,7 @@ export class AuthService {
   }
 
   logout() {
-    this.http.get(environment.baseUrl+this.logoutUrl)
+    this.http.get(environment.baseUrl+this.logoutUrl,{withCredentials:true})
       .pipe(
         // если сервер возврашает строницу для входа, которая содержит j_username, значит выход произведен успешно
         // заменяем ее на ответ, который не вызывает ошибку при обработке
