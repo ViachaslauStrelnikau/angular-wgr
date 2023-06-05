@@ -14,6 +14,7 @@ export class MenuTreeService {
   constructor(private http: HttpClient) { }
   seletedNod: FlatNode|undefined;
   selectedNodeSubscription=new BehaviorSubject<FlatNode|null>(null);
+  expandNodeSubscription=new BehaviorSubject<FlatNode|null>(null);
 
   getMenuTree(){
     return this.http.get<MenuNode[]>(environment.baseUrl+'/Project_list.do',{withCredentials:true});

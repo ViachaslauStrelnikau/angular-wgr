@@ -44,17 +44,24 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
       node.iconCls,
       node.id
     );
-    if (this.preselectNodeByData &&
-      flatNode.nodeData?.routeId === this.preselectNodeByData.routeId &&
-      flatNode.nodeData?.projectId === this.preselectNodeByData.projectId &&
-      flatNode.nodeData?.docName === this.preselectNodeByData.docName
+    // if there is pre-select node
+    if (this.preselectNodeByData) {
+      if (flatNode.nodeData?.routeId === this.preselectNodeByData.routeId &&
+        flatNode.nodeData?.projectId === this.preselectNodeByData.projectId &&
+        flatNode.nodeData?.docName === this.preselectNodeByData.docName) {
 
-    ) {
-      delete this.preselectNodeByData;
-      this.menuTreeService.selectNode(flatNode);
-      // this.expandParentNodes(flatNode);
+        delete this.preselectNodeByData;
+        this.menuTreeService.selectNode(flatNode);
+      }
+    }else{
+      if (  // if there no pre-select node, but we have default route in user profile
+        flatNode.id.split('_')[2] === this.authService.user.getValue()?.defRouteHid.toString()&&
+        flatNode.name === this.authService.user.getValue()?.defRouteName
+      ) {
+        delete this.preselectNodeByData;
+        this.menuTreeService.expandNodeSubscription.next(flatNode);
+      }
     }
-
     return flatNode;
   };
 
@@ -106,9 +113,9 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
   dataSource = new MatTreeFlatDataSource(this.treeControl, this.treeFlattener);
 
   constructor(public menuTreeService: MenuTreeService,
+              private authService: AuthService,
               private router: Router,
               private activatedRoute: ActivatedRoute,
-              private authService: AuthService,
               private spinner: SpinnerService,
               private translatePipe: TranslatePipe
   ) {
@@ -117,12 +124,13 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.activatedRoute.params.subscribe(
       (value: Params) => {
-        const url: UrlTree = this.router.parseUrl(this.router.url),
-          projectId = url.root.children['primary'].segments[1].path,
-          routeId = url.root.children['primary'].segments[2].path,
-          docName = url.root.children['primary'].segments[3].path;
-        this.preselectNodeByData = new NodeData('', +projectId, +routeId, docName, '');
-        console.log('route', projectId, routeId);
+        const url: UrlTree = this.router.parseUrl(this.router.url);
+        if (url.root.children['primary'].segments.length > 3) {
+          const projectId = url.root.children['primary']?.segments[1].path,
+            routeId = url.root.children['primary']?.segments[2].path,
+            docName = url.root.children['primary']?.segments[3].path;
+          this.preselectNodeByData = new NodeData('', +projectId, +routeId, docName, '');
+        }
       }
     )
 
@@ -137,6 +145,15 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
         // if after receive data we have selected node expand parent nodes
         if (this.menuTreeService.selectedNodeSubscription.getValue())
           this.expandParentNodes(<FlatNode>this.menuTreeService.selectedNodeSubscription.getValue())
+        // if we hove node to expand, expanding his parents and himself
+        this.menuTreeService.expandNodeSubscription.subscribe(
+          value => {
+            if (value) {
+              this.expandParentNodes(value);
+              this.treeControl.expand(value);
+            }
+          }
+        )
       });
 
 
