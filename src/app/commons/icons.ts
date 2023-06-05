@@ -22,6 +22,7 @@ export class Icons {
   public static readonly SELECT = 'select'
   public static readonly ERASE = 'erase'
   public static readonly EXCEL = 'excel'
+  public static readonly DESCRIPTION='description'
 
   public static readonly CimSmgsDanGruz = 'CimSmgsDanGruz'
   public static readonly CimSmgsGruz = 'CimSmgsGruz'

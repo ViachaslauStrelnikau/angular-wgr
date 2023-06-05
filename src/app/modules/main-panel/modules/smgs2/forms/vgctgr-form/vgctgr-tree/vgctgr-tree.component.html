@@ -7,7 +7,7 @@
       </mat-icon>
     </button>
     <button mat-icon-button
-            (click)="onTreeClick(node)"
+            (click)="onTreeClick(node,$event)"
             [ngClass]="{'noTextAlign':!node.name}">
       <mat-icon class="type-icon"
                 [svgIcon]="node.type">

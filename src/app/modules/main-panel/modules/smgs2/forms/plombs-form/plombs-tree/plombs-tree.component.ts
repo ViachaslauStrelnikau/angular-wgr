@@ -7,6 +7,7 @@ import {SelectionModel} from "@angular/cdk/collections";
 import {CimSmgsCarlist} from "../../../../../../../model/docs/cimsmgs-carlist.model";
 import {CimSmgsKonlist} from "../../../../../../../model/docs/cimsgs-konlist.model";
 import {CimSmgsPlomb} from "../../../../../../../model/docs/cimsmgs-plomb.model";
+import {Icons} from "../../../../../../../commons/icons";
 
 /**
  * Flattened tree node that has been created from a FileNode through the flattener. Flattened
@@ -143,7 +144,9 @@ export class PlombsTreeComponent implements OnDestroy, OnInit {
     return (node instanceof CimSmgsKonlist || node instanceof CimSmgsCarlist) ? node.cimSmgsPlombs : [];
   }
 
-  onTreeClick(node: PlombFlatTreeNode) {
+  onTreeClick(node: PlombFlatTreeNode, event:MouseEvent) {
+    // prevent node expanding/collapsing
+    event.stopPropagation();
     this.treeService.selectedItem.next(node);
     this.selectionModel.select(node);
     // console.log('onTreeClick', node);
@@ -182,4 +185,6 @@ export class PlombsTreeComponent implements OnDestroy, OnInit {
     if (this.plombDataSubject)
       this.plombDataSubject.unsubscribe();
   }
+
+  protected readonly Icons = Icons;
 }

@@ -8,6 +8,7 @@ import {CimSmgsKonlist} from "../../../../../../../model/docs/cimsgs-konlist.mod
 import {CimSmgsCarlist} from "../../../../../../../model/docs/cimsmgs-carlist.model";
 import {CimSmgsDocs} from "../../../../../../../model/docs/cimsmgs-docs";
 import {CimSmgsPlomb} from "../../../../../../../model/docs/cimsmgs-plomb.model";
+import {Icons} from "../../../../../../../commons/icons";
 
 /**
  * Flattened tree node that has been created from a FileNode through the flattener. Flattened
@@ -123,7 +124,9 @@ export class G24TreeComponent implements OnDestroy {
     return (node instanceof CimSmgsKonlist || node instanceof CimSmgsCarlist) ? node.cimSmgsDocses9 : [];
   }
 
-  onTreeClick(node: DocsFlatTreeNode) {
+  onTreeClick(node: DocsFlatTreeNode,event:MouseEvent) {
+    // prevent node expanding/collapsing
+    event.stopPropagation();
     this.g24FormService.selectedItem.next(node);
     this.selectionModel.select(node);
     // console.log('onTreeClick', node);
@@ -162,4 +165,6 @@ export class G24TreeComponent implements OnDestroy {
     if (this.docDataSubject)
       this.docDataSubject.unsubscribe();
   }
+
+  protected readonly Icons = Icons;
 }

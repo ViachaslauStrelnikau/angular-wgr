@@ -186,8 +186,10 @@ export class VgctgrTreeComponent implements OnDestroy, OnInit {
     return [];
   }
 
-  onTreeClick(node: VgCtGrFlatTreeNode) {
-    // console.log('onTreeClick', node);
+  onTreeClick(node: VgCtGrFlatTreeNode,event:MouseEvent) {
+    // prevent node expanding/collapsing
+    event.stopPropagation();
+
     this.treeService.selectedItem.next(node);
     this.selectionModel.select(node);
     // if(node.dataPlomb) {

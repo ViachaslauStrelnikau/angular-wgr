@@ -7,10 +7,11 @@
       </mat-icon>
     </button>
     <button mat-icon-button
-            (click)="onTreeClick(node)"
+            (click)="onTreeClick(node,$event)"
             [ngClass]="{'noTextAlign':!node.name}">
-      <mat-icon class="type-icon">
-        {{ node.type === 'CimSmgsDocs' ? 'description' : 'folder' }}
+      <mat-icon class="type-icon"
+                [svgIcon]="node.type === 'CimSmgsDocs' ? Icons.DESCRIPTION : (this.g24FormService.isCont ? Icons.CimSmgsCarlist : Icons.CimSmgsCarlist)">
+
       </mat-icon>
       {{node.name}}
     </button>
