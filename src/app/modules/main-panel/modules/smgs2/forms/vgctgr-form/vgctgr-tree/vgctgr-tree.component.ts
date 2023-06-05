@@ -49,6 +49,7 @@ export class VgctgrTreeComponent implements OnDestroy, OnInit {
 
   dataSubject: Subscription | undefined;
   selectItemSubject: Subscription | undefined;
+  expandTreeSubject:Subscription|undefined;
 
   constructor(public treeService: VgctgrService) {
 
@@ -227,6 +228,9 @@ export class VgctgrTreeComponent implements OnDestroy, OnInit {
       this.dataSubject.unsubscribe();
     if (this.selectItemSubject)
       this.selectItemSubject.unsubscribe();
+
+    if(this.expandTreeSubject)
+      this.expandTreeSubject.unsubscribe();
   }
 }
 
