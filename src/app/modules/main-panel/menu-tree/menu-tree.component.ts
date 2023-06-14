@@ -49,7 +49,7 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
       if (flatNode.nodeData?.routeId === this.preselectNodeByData.routeId &&
         flatNode.nodeData?.projectId === this.preselectNodeByData.projectId &&
         flatNode.nodeData?.docName === this.preselectNodeByData.docName) {
-
+        console.log('preselectNodeByData',this.preselectNodeByData)
         delete this.preselectNodeByData;
         this.menuTreeService.selectNode(flatNode);
       }
@@ -130,6 +130,10 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
             routeId = url.root.children['primary']?.segments[2].path,
             docName = url.root.children['primary']?.segments[3].path;
           this.preselectNodeByData = new NodeData('', +projectId, +routeId, docName, '');
+
+          // prevent navigation if we have path to document
+          this.menuTreeService.preselecButNotNavigate = url.root.children['primary'].segments.length > 3;
+
         }
       }
     )

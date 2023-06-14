@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, HostListener, OnDestroy, OnInit} from '@angular/core';
 import {BreakpointObserver, Breakpoints} from '@angular/cdk/layout';
 import {Observable, Subscription} from 'rxjs';
 import {map, shareReplay} from 'rxjs/operators';
@@ -15,6 +15,12 @@ import {ActivatedRoute, Router} from "@angular/router";
 export class MainPanelComponent implements OnInit, OnDestroy {
   seletedDoc: FlatNode | null | undefined;
   selectDocSubscription: Subscription | undefined;
+
+  // prevent page reload
+  @HostListener('window:beforeunload', ['$event'])
+  unloadNotification($event: any) {
+    $event.returnValue = true;
+  }
 
   isHandset$: Observable<boolean> = this.breakpointObserver.observe(Breakpoints.Handset)
     .pipe(
@@ -38,9 +44,11 @@ export class MainPanelComponent implements OnInit, OnDestroy {
         console.log('selectedNodeSubscription', value);
         this.seletedDoc = value;
         if (value != null && value.nodeData != null) {
-
-          this.router.navigate(['/main', value.nodeData.projectId, value.nodeData.routeId, value.nodeData.docName])
-          console.log(value.nodeData);
+          // if we navigate 2 doc and  flag is on turn off flag and dont navigate
+          if(!this.menuTreeService.preselecButNotNavigate)
+            this.router.navigate(['/main', value.nodeData.projectId, value.nodeData.routeId, value.nodeData.docName]);
+          else
+            this.menuTreeService.preselecButNotNavigate=false;
         }
       }
     );

@@ -1,5 +1,5 @@
 import {Injectable} from '@angular/core';
-import {HttpClient, HttpErrorResponse, HttpHeaders, HttpResponse} from "@angular/common/http";
+import {HttpClient, HttpErrorResponse, HttpHeaders} from "@angular/common/http";
 import {environment} from "../../../environments/environment";
 import {BehaviorSubject, catchError, of, Subject} from "rxjs";
 import {SpinnerService} from "../spinner.service";
@@ -98,7 +98,8 @@ export class AuthService {
             this.isAuthenticated = true;
             this.isAuthSubject.next(true);
             localStorage.setItem('isAuth', String(this.isAuthenticated));
-            this.router.navigate(path?[path]:['/main']);
+
+            this.router.navigate(path?path.split('/'):['/main']);
           },
           error: error => {
             console.log('Error!!!!', error,path);

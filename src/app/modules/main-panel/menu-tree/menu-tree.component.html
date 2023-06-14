@@ -9,7 +9,7 @@
                    [ngClass]="{'nodSelected': menuTreeService.selectedNodeSubscription.getValue()===node}">
       <!-- use a disabled button to provide padding for tree leaf -->
       <button mat-icon-button disabled style="width: 1em"></button>
-      <button mat-icon-button (click)="onTreeClick(node)">
+      <button mat-icon-button (click)="onTreeClick(node)" appHighlightHover>
         <mat-icon class="mat-icon-button" [svgIcon]=getIcon(node)></mat-icon>
 <!--        {{'MenuTree.'+node.name|translate}}-->
 <!--        {{node.name}}-->
@@ -20,6 +20,7 @@
     <!-- This is the tree node template for expandable nodes -->
     <mat-tree-node *matTreeNodeDef="let node;when: hasChild"
                    matTreeNodePadding
+                   appHighlightHover
                    [ngClass]="{'mat-menu-item-highlighted': menuTreeService.selectedNodeSubscription.getValue()===node}"
     >
       <button mat-icon-button

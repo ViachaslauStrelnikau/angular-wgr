@@ -28,8 +28,10 @@ import {CimSmgsPlomb} from "../../../../../model/docs/cimsmgs-plomb.model";
 import {CimSmgsPerevoz} from "../../../../../model/docs/cimSmgsPerevoz";
 import {CimSmgsPlatel} from "../../../../../model/docs/cimsmgs-platel";
 import {CimSmgsDocs} from "../../../../../model/docs/cimsmgs-docs";
-import {ActivatedRoute, Params, Router} from "@angular/router";
+import {ActivatedRoute, Params} from "@angular/router";
 import {Icons} from "../../../../../commons/icons";
+import {CanComponentDeactivate} from "../../../../../service/can-deactivate/can-component-deactivate";
+import {Observable} from "rxjs";
 
 
 @Component({
@@ -51,7 +53,7 @@ import {Icons} from "../../../../../commons/icons";
     }
   ]
 })
-export class Smgs2FormComponent implements OnInit {
+export class Smgs2FormComponent implements OnInit, CanComponentDeactivate{
 
   form!: FormGroup;
   @Input()
@@ -681,5 +683,9 @@ export class Smgs2FormComponent implements OnInit {
   g22auto() {
     this.smgs2Service.smgsPerevozAuto(this.dataObj);
 
+  }
+
+  canDeactivate(): Observable<boolean> | Promise<boolean> | boolean {
+    return confirm('Do you want to discard the changes?');
   }
 }

@@ -13,7 +13,11 @@ export class MenuTreeService {
 
   constructor(private http: HttpClient) { }
   seletedNod: FlatNode|undefined;
+  // flag indicates that not to navigate 2 selected node
+  preselecButNotNavigate?: boolean;
+  // subscription holds selected node
   selectedNodeSubscription=new BehaviorSubject<FlatNode|null>(null);
+  // subscription holds node 2 expand
   expandNodeSubscription=new BehaviorSubject<FlatNode|null>(null);
 
   getMenuTree(){
