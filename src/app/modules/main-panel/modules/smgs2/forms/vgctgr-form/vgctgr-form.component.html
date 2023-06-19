@@ -1,6 +1,6 @@
 <div class="container">
   <!--  Заголовок-->
-  <h3 mat-dialog-title>!Вагон/Контейнер/Груз</h3>
+  <mat-toolbar color="primary" class="header-general">!Вагон/Контейнер/Груз</mat-toolbar>
   <mat-sidenav-container class="sidenav-container">
     <mat-sidenav class="sidenav"
                  mode='side'
@@ -13,7 +13,7 @@
       <!--      Форма данных-->
     </mat-sidenav>
     <mat-sidenav-content>
-      <mat-toolbar color="primary">
+      <mat-toolbar color="primary" style="margin-top: 8px">
         <button mat-raised-button
                 *ngIf="isCont"
                 (click)="vgctgrService.onImportContsXls()">

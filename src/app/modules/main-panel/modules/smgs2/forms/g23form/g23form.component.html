@@ -1,6 +1,6 @@
 <div class="container">
-  <h3 mat-dialog-title>!Уплата провозных пошлин</h3>
-  <form [formGroup]="form" class="form">
+  <mat-toolbar color="primary" class="header-general">!Уплата провозных пошлин</mat-toolbar>
+  <form [formGroup]="form" class="form-general">
     <mat-tab-group formArrayName="platels" class="tabs"
                    [selectedIndex]="selectedTab"
                    (selectedTabChange)="tabChanged($event)">

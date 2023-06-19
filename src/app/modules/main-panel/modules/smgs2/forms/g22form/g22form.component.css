@@ -1,9 +1,6 @@
 .container{
-  height: calc(100% - 50px);
-  position: relative;
-}
-.form{
-  height: calc(100% - 50px);
+  height: calc(100% - 53px);
+  padding: 3px;
   position: relative;
 }
 .tabs{

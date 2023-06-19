@@ -5,3 +5,12 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 * {
   touch-action: manipulation;
 }
+.header-general{
+  height: 50px;
+}
+.form-general{
+  margin-top: 5px;
+  height: calc(100% - 50px);
+  position: relative;
+  overflow: auto;
+}

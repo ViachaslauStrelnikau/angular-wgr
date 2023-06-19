@@ -1,5 +1,5 @@
 <div class="container">
-  <h3 mat-dialog-title>!Пломбы</h3>
+  <mat-toolbar color="primary" class="header-general">!Пломбы</mat-toolbar>
   <mat-sidenav-container class="sidenav-container">
     <mat-sidenav class="sidenav"
                  mode='side'
@@ -11,8 +11,8 @@
 
     </mat-sidenav>
     <mat-sidenav-content>
-      <mat-toolbar color="primary">
-      </mat-toolbar>
+<!--      <mat-toolbar color="primary">-->
+<!--      </mat-toolbar>-->
       <div class="content">
         <app-plomb-details *ngIf="plombService.getSelection().length>0&&plombService.getSelection()[0].type==='CimSmgsPlomb'">
         </app-plomb-details>

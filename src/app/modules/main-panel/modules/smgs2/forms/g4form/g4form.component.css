@@ -8,11 +8,7 @@ mat-form-field textarea{
   position: relative;
   height: calc(100% - 50px);
 }
-.form{
-  height: calc(100% - 50px);
-  position: relative;
-  overflow: auto;
-}
+
 .name-buttons{
   display: flex;
   flex-direction: column;

@@ -1,7 +1,6 @@
 <div class="container">
-  <h3 mat-dialog-title style="  position: sticky;">!Станции</h3>
-
-  <form [formGroup]="form" class="form">
+  <mat-toolbar color="primary" class="header-general">!Станции</mat-toolbar>
+  <form [formGroup]="form" class="form-general">
     <mat-tab-group formArrayName="cimSmgsDocses13" class="tabs"
                    [selectedIndex]="selectedTab"
                    (selectedTabChange)="tabChanged($event)"
