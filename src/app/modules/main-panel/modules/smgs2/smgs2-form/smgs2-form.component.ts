@@ -366,10 +366,11 @@ export class Smgs2FormComponent implements OnInit, CanComponentDeactivate{
    * Выводим окно изменения г.2 Выбор станции отправления
    */
   g2change() {
-    let dialogRef = this.dialog.open(NsiStaComponent, {
+    let val=this.form.get('g162r')?.value,
+      dialogRef = this.dialog.open(NsiStaComponent, {
       width: '90%',
       height: '80%',
-      data: this.form.get('g162r')?.value
+      data: val?val:''
     });
     dialogRef.afterClosed().subscribe(
       (value: NsiSta) => {

@@ -1,5 +1,5 @@
-<div class="container">
-  <h1 mat-dialog-title>!Справочник кодов ЕТСНГ</h1>
+<app-nsi-component-container
+  [title]="'!Справочник кодов ЕТСНГ'">
   <mat-toolbar class="toolbar">
     <app-search-field style="justify-content: flex-start"
                       [searchString]="params.query"
@@ -32,4 +32,4 @@
       !Отмена
     </button>
   </div>
-</div>
+</app-nsi-component-container>

@@ -1,5 +1,5 @@
-<div class="container">
-  <h1 mat-dialog-title>!Справочник опасных грузов</h1>
+<app-nsi-component-container
+  [title]="'!Справочник опасных грузов'">
   <mat-toolbar>
     <app-search-field
       [searchString]="params.query"
@@ -14,7 +14,6 @@
     [params]="params"
     (selectedRowsEmmiter)="rowsSelected($event)"
     (dblclickTable)="dblclick($event)"
-
   ></app-table>
   <!--  Кнопки управления диалогом-->
   <div mat-dialog-actions style="float: right;">
@@ -28,4 +27,5 @@
       !Отмена
     </button>
   </div>
-</div>
+</app-nsi-component-container>
+

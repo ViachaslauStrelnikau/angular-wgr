@@ -9,6 +9,7 @@ import {translitString2ru} from "../../../../../../utils/translit";
 import {environment} from "../../../../../../../environments/environment";
 import {NsiOtprComponent} from "../../../../../../commons/components/components/nsi/nsi-otpr/nsi-otpr.component";
 import {NsiOtpr} from "../../../../../../commons/components/components/nsi/model/nsi-otpr.model";
+import {Utils} from "../../../../../../utils/utils";
 
 @Component({
   selector: 'app-g1form',
@@ -119,10 +120,12 @@ export class G1formComponent implements OnInit {
   }
 
   selectOtpr() {
+    let val=this.form.get('g1r')?.value;
+
     let dialogRef = this.dialog.open(NsiOtprComponent, {
       width: '90%',
       height: '80%',
-      data:this.form.get('g1r')?.value
+      data:val?val:''
     });
     dialogRef.afterClosed().subscribe(
       (value:NsiOtpr) => {

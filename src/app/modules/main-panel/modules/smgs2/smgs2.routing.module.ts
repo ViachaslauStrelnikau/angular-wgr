@@ -7,7 +7,9 @@ import {CanDeactivateGuardService} from "../../../../service/can-deactivate/can-
 
 const routes: Routes = [
   {path: '', component: Smgs2List, canActivate: [AuthGuard]},
-  {path: 'doc/:packHid/:smgsHid', component: Smgs2FormComponent, canActivate: [AuthGuard], canDeactivate: [CanDeactivateGuardService]}
+  {path: 'doc/:packHid/:smgsHid', component: Smgs2FormComponent, canActivate: [AuthGuard]
+    // , canDeactivate: [CanDeactivateGuardService]
+  }
 ];
 
 @NgModule({

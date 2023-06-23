@@ -7,16 +7,16 @@
 
   <!-- Порядковый номер сверху-->
   <mat-label style="left: 140px;top: 14px;width:200px;font-size:11pt;position: absolute">!Порядковый номер:</mat-label>
-  <mat-form-field style="left: 300px;top: -5px;width:35px;font-size:11pt;position: absolute">
-    <input matInput type="number" name="smgs.sort" min="0"
+  <mat-form-field style="left: 300px;top: 3px;padding:0;width:65px;font-size:11pt;position: absolute" appearance="outline">
+    <input style="padding-bottom:5px" matInput type="number" name="smgs.sort" min="0" max="999"
            formControlName="sort"/>
   </mat-form-field>
 
   <!-- номер  поезда сверху-->
   <mat-label style="left: 380px;top: 14px;width:100px;font-size:11pt;position: absolute">!№ поезда:</mat-label>
-  <mat-form-field style="left: 470px;top: -5px;width:190px;font-size:11pt;position: absolute;">
-    <input matInput type="text" name="smgs.npoezd" min="0"
-           formControlName="npoezd"/>
+  <mat-form-field style="left: 470px;top: 3px;width:190px;font-size:11pt;position: absolute;" appearance="outline" >
+    <input matInput type="text" style="padding-bottom:5px" name="smgs.npoezd" autocomplete="off" min="0"
+           formControlName="npoezd">
   </mat-form-field>
 
   <button id="checkET" mat-raised-button class="small-button-withwrap" style="left: 675px;top: 3px;width:225px; position: absolute;"
@@ -41,56 +41,56 @@
           (click)="g1change()">!Изменить
   </button>
   <!--    G1-->
-  <mat-form-field style="left: 73px;top: 90px;width: 543px;position: absolute" class="small-textarea-bottom-padding">
+  <mat-form-field style="left: 73px;top: 95px;width: 543px;position: absolute" class="small-textarea-bottom-padding">
     <textarea matInput readonly name="disp.g1" style="height: 70px" class="outlined-input"
               formControlName="disp.g1"
     ></textarea>
   </mat-form-field>
   <!--  g2_ Код отправителя-->
-  <mat-form-field style="left: 506px;top: 63px;width: 110px;position: absolute"
+  <mat-form-field style="left: 506px;top: 73px;width: 110px;position: absolute"
                   class="small-input-bottom-padding">
     <input matInput type="text" name="smgs.g2_" autocomplete="off" class="outlined-input"
            formControlName="g2_">
   </mat-form-field>
 
   <!--g14 Подпись -->
-  <mat-form-field style="left: 146px;top: 170px;width: 472px;position: absolute" class="small-input-bottom-padding">
+  <mat-form-field style="left: 146px;top: 174px;width: 472px;position: absolute" class="small-input-bottom-padding">
     <input matInput type="text" role="textbox" size="1" name="smgs.g14" autocomplete="off" class="outlined-input"
            formControlName="g14">
   </mat-form-field>
 
   <!--2.Станция отправления-->
   <!-- g162r Станция рус-->
-  <mat-form-field style="left: 624px;top: 75px;width: 270px;position: absolute;z-index: 11" class="small-input-bottom-padding">
+  <mat-form-field style="left: 624px;top: 83px;width: 270px;position: absolute;z-index: 11" class="small-input-bottom-padding">
     <input matInput type="text" role="textbox" size="1" name="smgs.g162r" autocomplete="off" class="outlined-input"
            formControlName="g162r">
   </mat-form-field>
-  <button id="g2.change" mat-raised-button class="small-button-20px" style="left: 900px;top: 92px;position: absolute;"
+  <button id="g2.change" mat-raised-button class="small-button-20px" style="left: 900px;top: 90px;position: absolute;"
           (click)="g2change()">...
   </button>
   <!-- g163r Жел. дор.-->
-  <mat-form-field style="left: 973px;top: 75px;width: 70px;position: absolute;z-index: 10" class="small-input-bottom-padding">
+  <mat-form-field style="left: 973px;top: 80px;width: 73px;position: absolute;z-index: 10" class="small-input-bottom-padding">
     <input matInput type="text" role="textbox" size="1" name="smgs.g163r" autocomplete="off" class="outlined-input"
            formControlName="g163r">
   </mat-form-field>
   <!--g171 код администрации-->
-  <mat-form-field style="left: 1057px;top: 65px;width: 27px; position: absolute" class="small-input-bottom-padding">
+  <mat-form-field style="left: 1057px;top: 73px;width: 27px; position: absolute" class="small-input-bottom-padding">
     <input matInput type="text" role="textbox" size="1" name="smgs.g171" autocomplete="off" class="outlined-input"
            formControlName="g171">
   </mat-form-field>
   <!--g17 код -->
-  <mat-form-field style="left: 1093px;top: 65px;width: 68px;position: absolute" class="small-input-bottom-padding">
+  <mat-form-field style="left: 1093px;top: 73px;width: 68px;position: absolute" class="small-input-bottom-padding">
     <input matInput type="text" role="textbox" size="1" name="smgs.g17" autocomplete="off" class="outlined-input"
            formControlName="g17">
   </mat-form-field>
   <!--g16_dop_info  доп информация  -->
-  <mat-form-field style="left: 624px;top: 99px;width: 537px;position: absolute;z-index: 11" class="small-input-bottom-padding">
+  <mat-form-field style="left: 624px;top: 105px;width: 537px;position: absolute;z-index: 11" class="small-input-bottom-padding">
     <input matInput type="text" role="textbox" size="1" name="smgs.g16_dop_info" autocomplete="off" class="outlined-input"
            formControlName="g16_dop_info">
   </mat-form-field>
 
   <!--  3.Заявления отправиеля-->
-  <mat-form-field style="left: 624px;top: 140px;width: 539px;position: absolute">
+  <mat-form-field style="left: 624px;top: 150px;width: 539px;position: absolute">
   <textarea matInput role="textbox" name="smgs.zayav_otpr" style=" height: 224px" autocomplete="off" class="outlined-input"
             formControlName="zayav_otpr"></textarea>
   </mat-form-field>
@@ -105,43 +105,43 @@
           (click)="g4change()">!Изменить
   </button>
   <!--    G4-->
-  <mat-form-field style="left: 73px;top: 230px;width: 543px;position: absolute" class="small-textarea-bottom-padding">
-    <textarea matInput readonly name="disp.g4" style="height: 87px" class="outlined-input"
+  <mat-form-field style="left: 73px;top: 233px;width: 543px;position: absolute" class="small-textarea-bottom-padding">
+    <textarea matInput readonly name="disp.g4" style="height: 89px" class="outlined-input"
               formControlName="disp.g4"
     ></textarea>
   </mat-form-field>
   <!--  g5_ Код получателя-->
-  <mat-form-field style="left: 506px;top: 195px;width: 110px;position: absolute" class="small-input-bottom-padding">
+  <mat-form-field style="left: 506px;top: 205px;width: 110px;position: absolute" class="small-input-bottom-padding">
     <input matInput type="text" role="textbox" size="1" name="smgs.g5_" autocomplete="off" class="outlined-input"
            formControlName="g5_">
   </mat-form-field>
 
   <!--  5.-->
   <!-- g12 Код администрации -->
-  <mat-form-field style="left: 508px;top: 328px;width: 25px;position: absolute" class="small-input-bottom-padding">
+  <mat-form-field style="left: 508px;top: 338px;width: 25px;position: absolute" class="small-input-bottom-padding">
     <input matInput type="text" role="textbox" size="1" name="smgs.g12" autocomplete="off" class="outlined-input"
            formControlName="g12">
   </mat-form-field>
   <!-- g121 Код -->
-  <mat-form-field style="left: 545px;top: 328px;width: 70px;position: absolute" class="small-input-bottom-padding">
+  <mat-form-field style="left: 545px;top: 338px;width: 70px;position: absolute" class="small-input-bottom-padding">
     <input matInput type="text" role="textbox" size="1" name="smgs.g121" autocomplete="off" class="outlined-input"
            formControlName="g121">
   </mat-form-field>
   <!--g101rСтанция рус-->
-  <mat-form-field style="left: 4px;top: 360px;width: 420px;position: absolute" class="small-input-bottom-padding">
+  <mat-form-field style="left: 4px;top: 370px;width: 420px;position: absolute" class="small-input-bottom-padding">
     <input matInput type="text" role="textbox" size="1" name="smgs.g101r" autocomplete="off" class="outlined-input"
            formControlName="g101r">
   </mat-form-field>
-  <button id="g5.change" mat-raised-button class="small-button-20px" style="left: 431px;top: 377px;position: absolute;"
+  <button id="g5.change" mat-raised-button class="small-button-20px" style="left: 431px;top: 380px;position: absolute;"
           (click)="g5change()">!Изменить
   </button>
   <!--g102r Жел дор-->
-  <mat-form-field style="left: 540px;top: 360px;width: 74px;position: absolute" class="small-input-bottom-padding">
+  <mat-form-field style="left: 540px;top: 370px;width: 74px;position: absolute" class="small-input-bottom-padding">
     <input matInput type="text" role="textbox" size="1" name="smgs.g102r" autocomplete="off" class="outlined-input"
            formControlName="g102r">
   </mat-form-field>
   <!--g2017-->
-  <mat-form-field style="left: 4px;top: 390px;width: 611px;position: absolute" class="small-input-bottom-padding">
+  <mat-form-field style="left: 4px;top: 395px;width: 611px;position: absolute" class="small-input-bottom-padding">
     <input matInput type="text" role="textbox" size="1" name="smgs.g2017" autocomplete="off" class="outlined-input"
            formControlName="g2017">
   </mat-form-field>
@@ -151,7 +151,7 @@
           (click)="g6change()">!Изменить
   </button>
   <mat-form-field style="left: 4px;top: 445px;width: 375px;position: absolute" class="small-textarea-bottom-padding">
-  <textarea matInput readonly role="textbox" name="disp.g6" style="height: 164px" class="outlined-input"
+  <textarea matInput readonly role="textbox" name="disp.g6" style="height: 169px" class="outlined-input"
             formControlName="disp.g6"></textarea>
   </mat-form-field>
 
@@ -189,36 +189,36 @@
   <!--  </mat-form-field>-->
 
   <!--Количество конетйнеров ctcount-->
-  <mat-form-field style="left: 557px;top: 956px;width: 115px;position: absolute;" class="small-textarea-bottom-padding">
+  <mat-form-field style="left: 558px;top: 960px;width: 114px;position: absolute;" class="small-textarea-bottom-padding">
     <textarea matInput role="textbox" name="disp.ctcount" style="height: 35px;background-color: white" readOnly class="outlined-input"></textarea>
   </mat-form-field>
 
   <!--  Места plcount-->
-  <mat-form-field style="left: 673px;top: 956px;width: 115px;position: absolute;" class="small-textarea-bottom-padding">
+  <mat-form-field style="left: 675px;top: 960px;width: 114px;position: absolute;" class="small-textarea-bottom-padding">
     <textarea matInput role="textbox" name="disp.plcount" style="height: 35px;background-color: white" readOnly class="outlined-input"></textarea>
   </mat-form-field>
 
   <!--Тара g24T-->
-  <mat-label style="left: 793px;top: 974px;width: 15px;font-weight: bold;position: absolute">T:</mat-label>
-  <mat-form-field style="left: 811px;top: 967px;width: 94px;position: absolute;height: 20px" class="small-textarea-bottom-padding small-thin-field">
+  <mat-label style="left: 793px;top: 972px;width: 15px;font-weight: bold;position: absolute">T:</mat-label>
+  <mat-form-field style="left: 811px;top: 972px;width: 94px;position: absolute;height: 20px" class="small-textarea-bottom-padding small-thin-field">
     <input matInput type="text" name="smgs.g24T" readonly class="outlined-input"
            formControlName="g24T">
   </mat-form-field>
 
   <!--Брутто g24B-->
-  <mat-label style="left: 793px;top: 994px;width: 15px;font-weight: bold;position: absolute">Б:</mat-label>
-  <mat-form-field style="left: 811px;top: 987px;width: 94px;height: 20px; " class="small-textarea-bottom-padding small-thin-field">
+  <mat-label style="left: 793px;top: 992px;width: 15px;font-weight: bold;position: absolute">Б:</mat-label>
+  <mat-form-field style="left: 811px;top: 993px;width: 94px;height: 20px; " class="small-textarea-bottom-padding small-thin-field">
     <input matInput type="text" name="smgs.g24B" readonly class="outlined-input"
            formControlName="g24B">
   </mat-form-field>
 
   <!--Примечание g11_prim-->
-  <mat-form-field style="z-index: 9999; left: 4px;top: 956px; width: 550px; ;position: absolute" class="small-textarea-bottom-padding">
-    <textarea matInput role="textbox" name="smgs.g11_prim" style="height: 36px" autocomplete="off" formControlName="g11_prim" class="outlined-input"></textarea>
+  <mat-form-field style="z-index: 9999; left: 4px;top: 961px; width: 550px; ;position: absolute" class="small-textarea-bottom-padding">
+    <textarea matInput role="textbox" name="smgs.g11_prim" style="height: 34px" autocomplete="off" formControlName="g11_prim" class="outlined-input"></textarea>
   </mat-form-field>
   <!--Контейнер-->
   <mat-form-field style="left: 4px;top: 1000px;width: 550px;position: absolute" class="small-textarea-bottom-padding">
-    <textarea matInput role="textbox" name="disp.g7k" style="height: 48px" readonly autocomplete="off" class="outlined-input"></textarea>
+    <textarea matInput role="textbox" name="disp.g7k" style="height: 55px" readonly autocomplete="off" class="outlined-input"></textarea>
   </mat-form-field>
 
   <!--  19 g2012 Пломбы-->
@@ -247,7 +247,7 @@
   </mat-radio-group>
 
   <!--  21. gs_48 Способ определения массы-->
-  <mat-form-field style="left: 910px;top: 938px;width: 188px;position: absolute" class="small-textarea-bottom-padding">
+  <mat-form-field style="left: 910px;top: 943px;width: 188px;position: absolute" class="small-textarea-bottom-padding">
   <textarea matInput role="textbox" name="smgs.gs_48" rows="4" cols="20" readonly style="height: 51px" class="outlined-input"
             formControlName="gs_48"
   ></textarea>
@@ -297,20 +297,21 @@
   <button id="g24.change" mat-raised-button class="small-button-20px" style="left: 320px;top: 1282px;position: absolute;"
           (click)="g24change()">!Изменить
   </button>
-  <mat-form-field style="left: 4px;top: 1300px;width: 550px;position: absolute" class="small-textarea-bottom-padding small-thin-field">
+  <mat-form-field style="left: 4px;top: 1306px;width: 550px;position: absolute" class="small-textarea-bottom-padding small-thin-field">
     <textarea matInput role="textbox" name="disp.g24" readonly autocomplete="off" style="height: 166px" class="outlined-input"
               formControlName="disp.g24"></textarea>
   </mat-form-field>
 
   <!--  25. Информация не предназначенная для перевозчика-->
-  <mat-form-field style="left: 559px;top: 1367px;width: 609px;position: absolute" class="small-textarea-bottom-padding">
-  <textarea matInput role="textbox" name="smgs.g15r" style="height: 85px;" autocomplete="off" class="outlined-input"
+  <mat-form-field style="left: 559px;top: 1372px;width: 609px;position: absolute" class="small-textarea-bottom-padding">
+  <textarea matInput role="textbox" name="smgs.g15r" style="height: 87px;" autocomplete="off" class="outlined-input"
             formControlName="g15r"></textarea>
   </mat-form-field>
 
   <!--  26. Дата заключения договара-->
-  <mat-form-field appearance="standard" style="left: 60px;top: 1511px;width: 180px;position: absolute">
-    <input matInput [matDatepicker]="picker"
+  <mat-form-field appearance="outline" style="left: 60px;top: 1511px;width: 180px;position: absolute" >
+    <input matInput
+           [matDatepicker]="picker"
            (dateChange)="dateG281Change()"
            name="smgs.g281" role="textbox" formControlName="g281">
     <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
@@ -319,14 +320,14 @@
 
 
   <!--28 Отметки-->
-  <mat-form-field style="left: 559px;top: 1485px;width: 609px;position: absolute" class="small-textarea-bottom-padding">
-  <textarea matInput role="textbox" name="smgs.g26" style="height: 171px;" autocomplete="off" class="outlined-input"
+  <mat-form-field style="left: 559px;top: 1488px;width: 609px;position: absolute" class="small-textarea-bottom-padding">
+  <textarea matInput role="textbox" name="smgs.g26" style="height: 175px;" autocomplete="off" class="outlined-input"
             formControlName="g26"></textarea>
   </mat-form-field>
 
   <!--  29 Отправка-->
-  <mat-form-field style="left: 920px;top: 20px;width: 200px;position: absolute" class="small-input-bottom-padding">
-    <input matInput type="text" role="textbox" size="1" name="smgs.g694" autocomplete="off" class="outlined-input"
+  <mat-form-field style="left: 920px;top: 20px;width: 200px;position: absolute" class="small-input-bottom-padding" appearance="outline">
+    <input matInput type="text" role="textbox" size="1" name="smgs.g694" autocomplete="off" style="padding-bottom: 5px"
            formControlName="g694">
   </mat-form-field>
 </form>

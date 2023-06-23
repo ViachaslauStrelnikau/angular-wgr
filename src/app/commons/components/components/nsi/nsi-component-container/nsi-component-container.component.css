@@ -1,0 +1,9 @@
+.container{
+  position: relative;
+  height: calc(100% - 175px);
+}
+
+.container2linetoolbar {
+  position: relative;
+  height: calc(100% - 225px)!important;
+}

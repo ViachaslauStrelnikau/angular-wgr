@@ -1,0 +1,9 @@
+<div
+  [ngClass]="{
+  container2linetoolbar:toolbar2line,
+  container:!toolbar2line
+  }"
+>
+  <mat-toolbar color="primary" class="header-general">{{title}}</mat-toolbar>
+  <ng-content></ng-content>
+</div>

@@ -26,6 +26,7 @@ import {PlombsFormTableComponent} from "./components/tables/plombs-form-table/pl
 import {Smgs2CargoFormTableComponent} from "./components/tables/smgs2-cargo-form-table/smgs2-cargo-form-table.component";
 import {Smgs2PaymentFormTableComponent} from "./components/tables/smgs2-payment-form-table/smgs2-payment-form-table.component";
 import {VagonFormTableComponent} from "./components/tables/vagon-form-table/vagon-form-table.component";
+import { NsiComponentContainerComponent } from './components/nsi/nsi-component-container/nsi-component-container.component';
 
 
 @NgModule({
@@ -53,6 +54,7 @@ import {VagonFormTableComponent} from "./components/tables/vagon-form-table/vago
     Smgs2CargoFormTableComponent,
     Smgs2PaymentFormTableComponent,
     VagonFormTableComponent,
+    NsiComponentContainerComponent,
   ],
   imports: [
     CommonModule,

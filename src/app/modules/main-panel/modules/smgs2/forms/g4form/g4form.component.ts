@@ -46,10 +46,11 @@ export class G4formComponent implements OnInit {
     this.form.reset();
   }
   selectPoluch() {
-    let dialogRef = this.dialog.open(NsiOtprComponent, {
+    let val=this.form.get('g4r')?.value,
+    dialogRef = this.dialog.open(NsiOtprComponent, {
       width: '90%',
       height: '80%',
-      data:this.form.get('g4r')?.value
+      data:val?val:''
     });
     dialogRef.afterClosed().subscribe(
       (value:NsiOtpr) => {

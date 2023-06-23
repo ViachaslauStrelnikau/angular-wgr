@@ -17,10 +17,10 @@ export class MainPanelComponent implements OnInit, OnDestroy {
   selectDocSubscription: Subscription | undefined;
 
   // prevent page reload
-  @HostListener('window:beforeunload', ['$event'])
-  unloadNotification($event: any) {
-    $event.returnValue = true;
-  }
+  // @HostListener('window:beforeunload', ['$event'])
+  // unloadNotification($event: any) {
+  //   $event.returnValue = true;
+  // }
 
   isHandset$: Observable<boolean> = this.breakpointObserver.observe(Breakpoints.Handset)
     .pipe(

@@ -42,7 +42,7 @@ export class VgctgrDangrDetailsComponent implements OnInit,OnDestroy {
     let dialogRef = this.dialog.open(NsiCargoDanComponent, {
       width: '1024px',
       height: '90%',
-      data: this.value.numOon
+      data: this.value.numOon?this.value.numOon:''
     });
     dialogRef.afterClosed().subscribe(
       (value: NsiCargoDan) => {

@@ -1,5 +1,6 @@
-<div class="container">
-  <h1 mat-dialog-title>!Справочник кодов ГНГ</h1>
+<app-nsi-component-container
+  [toolbar2line]=true
+  [title]="'!Справочник кодов ГНГ'">
   <mat-toolbar class="search-tb">
     <app-search-field style="float: left"
                       [searchString]="params.query"
@@ -42,4 +43,4 @@
       !Отмена
     </button>
   </div>
-</div>
+</app-nsi-component-container>

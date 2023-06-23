@@ -42,7 +42,7 @@ export class VgctgrGrDetailsComponent implements OnInit, OnDestroy {
     let dialogRef = this.dialog.open(NsiGngComponent, {
       width: '1024px',
       height: '90%',
-      data: this.value.kgvn
+      data: this.value.kgvn?this.value.kgvn:''
     });
     dialogRef.afterClosed().subscribe(
       (value: NsiGng) => {
@@ -60,7 +60,7 @@ export class VgctgrGrDetailsComponent implements OnInit, OnDestroy {
     let dialogRef = this.dialog.open(NsiEtsngComponent, {
       width: '600px',
       height: '90%',
-      data: this.value.kgvn
+      data: this.value.kgvn?this.value.kgvn:''
     });
     dialogRef.afterClosed().subscribe(
 
