@@ -4,13 +4,16 @@
     <input matInput type="text" [(ngModel)]="plomb.znak"
            (focusout)="focusOutEvent($event)"
            maxlength="128"
+           #znak
     >
+    <mat-hint align="end" *ngIf="znak.value.length>0">{{znak.value.length}}/128</mat-hint>
   </mat-form-field>
 
   <mat-form-field style="width: 30%">
     <mat-label>!Количество</mat-label>
-    <input matInput type="number" min="0" max="999" [(ngModel)]="plomb.kpl"
+    <input matInput type="number" min="0" max="999" [(ngModel)]="plomb.kpl" #kpl
            (focusout)="focusOutEvent($event)"
     >
+    <mat-hint align="end" *ngIf="kpl.value">0-999</mat-hint>
   </mat-form-field>
 </div>

@@ -8,16 +8,18 @@
       <mat-tab class="form-tab" *ngFor="let perevoz of data; let idx = index" [label]="(idx+1).toString()" [formGroupName]="idx">
         <!--  Перевозчик-->
         <div>
-          <mat-form-field style="width: 62%">
+          <mat-form-field style="width: 62%;margin-top: 15px">
             <mat-label>!Перевозчик</mat-label>
             <input type="text" name="namPer" role="textbox" matInput autocomplete="off"
-                   formControlName="namPer">
+                   formControlName="namPer" #namPer>
+            <mat-hint align="end" *ngIf="namPer.value.length>0">{{namPer.value.length}}/{{fieldMaxLength['namPer']}}</mat-hint>
           </mat-form-field>
 
           <mat-form-field style="width: 20%;margin-left: 5%">
             <mat-label>!Код</mat-label>
             <input type="text" name="codePer" role="textbox" matInput autocomplete="off"
-                   formControlName="codePer">
+                   formControlName="codePer" #codePer>
+            <mat-hint align="end" *ngIf="codePer.value.length>0">{{codePer.value.length}}/{{fieldMaxLength['codePer']}}</mat-hint>
           </mat-form-field>
           <button mat-raised-button color="primary" class="nsi-button"
                   (click)="selectCarrier()">
@@ -30,7 +32,8 @@
           <mat-form-field style="width: 87%">
             <mat-label>!Станция от</mat-label>
             <input type="text" name="stBeg" role="textbox" matInput autocomplete="off"
-                   formControlName="stBeg">
+                   formControlName="stBeg" #stBeg>
+            <mat-hint align="end" *ngIf="stBeg.value.length>0">{{stBeg.value.length}}/{{fieldMaxLength['stBeg']}}</mat-hint>
           </mat-form-field>
           <button mat-raised-button color="primary" class="nsi-button"
                   (click)="selectSta1()">
@@ -43,12 +46,14 @@
           <mat-form-field style="width: 30%">
             <mat-label>!Администрация</mat-label>
             <input type="text" name="admStBeg" role="textbox" matInput autocomplete="off"
-                   formControlName="admStBeg">
+                   formControlName="admStBeg" #admStBeg>
+            <mat-hint align="end" *ngIf="admStBeg.value.length>0">{{admStBeg.value.length}}/{{fieldMaxLength['admStBeg']}}</mat-hint>
           </mat-form-field>
           <mat-form-field style="width: 65%;margin-left: 5%">
             <mat-label>!Код</mat-label>
             <input type="text" name="codStBeg" role="textbox" matInput autocomplete="off"
-                   formControlName="codStBeg">
+                   formControlName="codStBeg" #codStBeg>
+            <mat-hint align="end" *ngIf="codStBeg.value.length>0">{{codStBeg.value.length}}/{{fieldMaxLength['codStBeg']}}</mat-hint>
           </mat-form-field>
         </div>
 
@@ -57,7 +62,8 @@
           <mat-form-field style="width: 87%">
             <mat-label>!Станция от</mat-label>
             <input type="text" name="stEnd" role="textbox" matInput autocomplete="off"
-                   formControlName="stEnd">
+                   formControlName="stEnd" #stEnd>
+            <mat-hint align="end" *ngIf="stEnd.value.length>0">{{stEnd.value.length}}/{{fieldMaxLength['stEnd']}}</mat-hint>
           </mat-form-field>
           <button mat-raised-button color="primary" class="nsi-button"
                   (click)="selectSta2()">
@@ -70,12 +76,14 @@
           <mat-form-field style="width: 30%">
             <mat-label>!Администрация</mat-label>
             <input type="text" name="admStEnd" role="textbox" matInput autocomplete="off"
-                   formControlName="admStEnd">
+                   formControlName="admStEnd" #admStEnd>
+            <mat-hint align="end" *ngIf="admStEnd.value.length>0">{{admStEnd.value.length}}/{{fieldMaxLength['admStEnd']}}</mat-hint>
           </mat-form-field>
           <mat-form-field style="width: 65%;margin-left: 5%">
             <mat-label>!Код</mat-label>
             <input type="text" name="codStEnd" role="textbox" matInput autocomplete="off"
-                   formControlName="codStEnd">
+                   formControlName="codStEnd" #codStEnd>
+            <mat-hint align="end" *ngIf="codStEnd.value.length>0">{{codStEnd.value.length}}/{{fieldMaxLength['codStEnd']}}</mat-hint>
           </mat-form-field>
         </div>
 

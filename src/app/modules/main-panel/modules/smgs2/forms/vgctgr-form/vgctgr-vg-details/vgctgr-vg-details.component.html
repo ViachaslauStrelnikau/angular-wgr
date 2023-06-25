@@ -6,7 +6,9 @@
            [(ngModel)]="value.nvag"
            (focusout)="focusOutEvent($event)"
            maxlength="160"
+           #nvag
     >
+    <mat-hint align="end" *ngIf="nvag.value.length>0">{{nvag.value.length}}/160</mat-hint>
   </mat-form-field>
 
   <!--  Вагон предоставлен-->
@@ -24,7 +26,9 @@
     <mat-label>!Грузоподъемность, тн</mat-label>
     <input matInput type="number" min="0" max="99999"
            [(ngModel)]="value.grPod"
+           #grPod
     >
+    <mat-hint align="end" *ngIf="grPod.value">0-99999</mat-hint>
   </mat-form-field>
 
   <!--  Тара-->
@@ -32,7 +36,9 @@
     <mat-label>!Тара, тн</mat-label>
     <input matInput type="number" min="0" max="99"
            [(ngModel)]="value.taraVag"
+           #taraVag
     >
+    <mat-hint align="end" *ngIf="taraVag.value">0-99</mat-hint>
   </mat-form-field>
 
   <!--  Оси-->
@@ -40,7 +46,9 @@
     <mat-label>!Количество осей</mat-label>
     <input matInput type="number" min="0" max="99"
            [(ngModel)]="value.kolOs"
+           #kolOs
     >
+    <mat-hint align="end" *ngIf="kolOs.value">0-99</mat-hint>
   </mat-form-field>
 
   <!--  Владелец вагона-->
@@ -49,7 +57,9 @@
     <input matInput type="text"
            [(ngModel)]="value.klientName"
            maxlength="124"
+           #klientName
     >
+    <mat-hint align="end" *ngIf="klientName.value.length>0">{{klientName.value.length}}/124</mat-hint>
   </mat-form-field>
 
   <!--  род-->
@@ -58,7 +68,9 @@
     <input matInput type="text"
            [(ngModel)]="value.rod"
            maxlength="20"
+           #rod
     >
+    <mat-hint align="end" *ngIf="rod.value.length>0">{{rod.value.length}}/20</mat-hint>
   </mat-form-field>
 
   <!--  Владелец вагона после перегрузки-->
@@ -67,6 +79,8 @@
     <input matInput type="text"
            [(ngModel)]="value.klientName2"
            maxlength="124"
+           #klientName2
     >
+    <mat-hint align="end" *ngIf="klientName2.value.length>0">{{klientName2.value.length}}/124</mat-hint>
   </mat-form-field>
 </div>

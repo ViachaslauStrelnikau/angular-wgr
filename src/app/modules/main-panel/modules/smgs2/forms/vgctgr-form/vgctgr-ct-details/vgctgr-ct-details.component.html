@@ -6,22 +6,25 @@
            [(ngModel)]="value.utiN"
            (focusout)="focusOutEvent($event)"
            maxlength="160"
+           #utiN
     >
+    <mat-hint align="end" *ngIf="utiN.value.length>0">{{utiN.value.length}}/160</mat-hint>
   </mat-form-field>
 
   <!--  Футовость-->
   <mat-form-field class="field">
     <mat-label>!Футовость</mat-label>
     <input matInput type="number" min="0" max="99999"
-           [(ngModel)]="value.sizeFoot">
+           [(ngModel)]="value.sizeFoot" #sizeFoot>
+    <mat-hint align="end" *ngIf="sizeFoot.value">0-99999</mat-hint>
   </mat-form-field>
 
   <!--  Тара, кг-->
   <mat-form-field class="field">
     <mat-label>!Тара, кг, тн</mat-label>
     <input matInput type="number" min="0" max="99999"
-           [(ngModel)]="value.taraKont"
-    >
+           [(ngModel)]="value.taraKont" #taraKont>
+    <mat-hint align="end" *ngIf="taraKont.value">0-99999</mat-hint>
   </mat-form-field>
 
   <!--  Типоразмер-->
@@ -30,14 +33,17 @@
     <input matInput type="text"
            [(ngModel)]="value.utiType"
            maxlength="16"
+           #utiType
     >
+    <mat-hint align="end" *ngIf="utiType.value.length>0">{{utiType.value.length}}/16</mat-hint>
   </mat-form-field>
 
   <!--  Макс. Грузоподъемность-->
   <mat-form-field class="field">
     <mat-label>!Макс. Грузоподъемность</mat-label>
     <input matInput type="number" min="0" max="99999"
-           [(ngModel)]="value.grpod"
+           [(ngModel)]="value.grpod" #grpod
     >
+    <mat-hint align="end" *ngIf="grpod.value">0-99999</mat-hint>
   </mat-form-field>
 </div>

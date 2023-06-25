@@ -5,6 +5,7 @@ import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog
 import {CimSmgsDocs} from "../../../../../../model/docs/cimsmgs-docs";
 import {NsiStaComponent} from "../../../../../../commons/components/components/nsi/nsi-sta/nsi-sta.component";
 import {NsiSta} from "../../../../../../commons/components/components/nsi/model/nsi-sta.model";
+import {FormControlMaxValuesModel} from "../../../../../../model/form-control/form-control-max-values.model";
 
 @Component({
   selector: 'app-g6form',
@@ -14,6 +15,7 @@ import {NsiSta} from "../../../../../../commons/components/components/nsi/model/
 export class G6formComponent implements OnInit {
 
   form!: FormGroup;
+  fieldMaxLength!: FormControlMaxValuesModel
 
   selectedTab = 0;
 
@@ -28,6 +30,7 @@ export class G6formComponent implements OnInit {
   ngOnInit(): void {
     // this.data.push({text: '11', text2: '22', text3: '33', text4: '44', sort: 0, hid: 1, code: '1', fieldNum: '12'});
     // this.data.push({text: '55', text2: '66', text3: '77', text4: '88', sort: 0, hid: 1, code: '1', fieldNum: '12'});
+    this.fieldMaxLength = new FormControlMaxValuesModel({'text': 500, 'text2': 240, 'text3': 240, 'text4': 3});
     this.form = new FormGroup({
       cimSmgsDocses13: new FormArray([])
     })
@@ -39,10 +42,10 @@ export class G6formComponent implements OnInit {
 
   private addFormControlToModel(idx: number): FormGroup {
     const formGroup = new FormGroup({
-      "text": new FormControl(this.data[idx].text, [Validators.maxLength(500)]),
-      "text2": new FormControl(this.data[idx].text2, [Validators.maxLength(240)]),
-      "text3": new FormControl(this.data[idx].text3, [Validators.maxLength(240)]),
-      "text4": new FormControl(this.data[idx].text4, [Validators.maxLength(3)]),
+      "text": new FormControl(this.data[idx].text, [Validators.maxLength(this.fieldMaxLength['text'])]),
+      "text2": new FormControl(this.data[idx].text2, [Validators.maxLength(this.fieldMaxLength['text2'])]),
+      "text3": new FormControl(this.data[idx].text3, [Validators.maxLength(this.fieldMaxLength['text3'])]),
+      "text4": new FormControl(this.data[idx].text4, [Validators.maxLength(this.fieldMaxLength['text4'])]),
       "code": new FormControl(this.data[idx].code, []),
       "fieldNum": new FormControl(this.data[idx].fieldNum, [])
     });
@@ -67,12 +70,12 @@ export class G6formComponent implements OnInit {
 
 
   selectSta() {
-    let currForm=(<FormArray>this.form.controls['cimSmgsDocses13']).at(this.selectedTab),
+    let currForm = (<FormArray>this.form.controls['cimSmgsDocses13']).at(this.selectedTab),
       val = currForm.get('text')?.value,
       dialogRef = this.dialog.open(NsiStaComponent, {
         width: '90%',
         height: '80%',
-        data: val?val:''
+        data: val ? val : ''
       });
     dialogRef.afterClosed().subscribe(
       (value: NsiSta) => {

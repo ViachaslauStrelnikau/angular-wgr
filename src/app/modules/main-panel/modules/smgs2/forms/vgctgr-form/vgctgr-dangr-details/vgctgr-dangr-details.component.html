@@ -6,7 +6,9 @@
       <input matInput type="text"
              [(ngModel)]="value.carDName"
              maxlength="256"
+             #carDName
       >
+      <mat-hint align="end" *ngIf="carDName.value.length>0">{{carDName.value.length}}/256</mat-hint>
     </mat-form-field>
     <button mat-raised-button color="primary" class="nsi-button"
             (click)="selectDangGr()">
@@ -20,7 +22,9 @@
     <input matInput type="text"
            [(ngModel)]="value.carDNameDe"
            maxlength="256"
+           #carDNameDe
     >
+    <mat-hint align="end" *ngIf="carDNameDe.value.length>0">{{carDNameDe.value.length}}/256</mat-hint>
   </mat-form-field>
 
   <!--  Код-->
@@ -29,7 +33,9 @@
     <input matInput type="text"
            [(ngModel)]="value.codDanger"
            maxlength="32"
+           #codDanger
     >
+    <mat-hint align="end" *ngIf="codDanger.value.length>0">{{codDanger.value.length}}/32</mat-hint>
   </mat-form-field>
 
   <!--  ООН-->
@@ -39,7 +45,9 @@
            [(ngModel)]="value.numOon"
            maxlength="32"
            (focusout)="focusOutEvent($event)"
+           #numOon
     >
+    <mat-hint align="end" *ngIf="numOon.value.length>0">{{numOon.value.length}}/32</mat-hint>
   </mat-form-field>
 
   <!--  Класс-->
@@ -48,7 +56,9 @@
     <input matInput type="text"
            [(ngModel)]="value.clazz"
            maxlength="32"
+           #clazz
     >
+    <mat-hint align="end" *ngIf="clazz.value.length>0">{{clazz.value.length}}/32</mat-hint>
   </mat-form-field>
 
   <!--  Знаки-->
@@ -57,7 +67,9 @@
     <input matInput type="text"
            [(ngModel)]="value.dangSign"
            maxlength="32"
+           #dangSign
     >
+    <mat-hint align="end" *ngIf="dangSign.value.length>0">{{dangSign.value.length}}/32</mat-hint>
   </mat-form-field>
 
   <!--  Группа упаковки-->
@@ -66,7 +78,9 @@
     <input matInput type="text"
            [(ngModel)]="value.groupPack"
            maxlength="32"
+           #groupPack
     >
+    <mat-hint align="end" *ngIf="groupPack.value.length>0">{{groupPack.value.length}}/32</mat-hint>
   </mat-form-field>
 
   <!--  № Аварийной карты-->
@@ -75,7 +89,9 @@
     <input matInput type="text"
            [(ngModel)]="value.emergenC"
            maxlength="32"
+           #emergenC
     >
+    <mat-hint align="end" *ngIf="emergenC.value.length>0">{{emergenC.value.length}}/32</mat-hint>
   </mat-form-field>
 
   <!--  Штамп-->
@@ -84,7 +100,9 @@
     <input matInput type="text"
            [(ngModel)]="value.stampDName"
            maxlength="128"
+           #stampDName
     >
+    <mat-hint align="end" *ngIf="stampDName.value.length>0">{{stampDName.value.length}}/128</mat-hint>
   </mat-form-field>
 
   <!--  Доп. инфо-->
@@ -93,7 +111,9 @@
     <textarea matInput role="textbox" name="text1" rows="4" autocomplete="off"
               [(ngModel)]="value.dopInfo"
               maxlength="512"
+              #dopInfo
     ></textarea>
+    <mat-hint align="end" *ngIf="dopInfo.value.length>0">{{dopInfo.value.length}}/512</mat-hint>
   </mat-form-field>
 
 </div>

@@ -15,6 +15,7 @@ import {NsiManagementComponent} from "../../../../../../commons/components/compo
 import {NsiManagement} from "../../../../../../commons/components/components/nsi/model/nsi-management.model";
 import {environment} from "../../../../../../../environments/environment";
 import * as moment from "moment";
+import {FormControlMaxValuesModel} from "../../../../../../model/form-control/form-control-max-values.model";
 
 @Component({
   selector: 'app-g23form',
@@ -37,41 +38,7 @@ import * as moment from "moment";
 export class G23formComponent implements OnInit {
   form!: FormGroup
   selectedTab = 0;
-
-  // data: PlatelModel[] = [
-  //   {
-  //     hid: 1,
-  //     sort: 1,
-  //     codDir: '11',
-  //     codPer: '11',
-  //     datDog: '2022-10-13',
-  //     nDog: '11',
-  //     dorR: '11',
-  //     kplat: '11',
-  //     kplat3: '11',
-  //     kplat1: '11',
-  //     namePer: '11',
-  //     prim: '11',
-  //     primR: '11',
-  //     platR: '11'
-  //   },
-  //   {
-  //     hid: 2,
-  //     sort: 2,
-  //     codDir: '22',
-  //     codPer: '22',
-  //     datDog: '2022-10-13',
-  //     nDog: '22',
-  //     dorR: '22',
-  //     kplat: '22',
-  //     kplat3: '22',
-  //     kplat1: '22',
-  //     namePer: '22',
-  //     prim: '22',
-  //     primR: '22',
-  //     platR: '22'
-  //   }
-  // ]
+  fieldMaxLength!: FormControlMaxValuesModel
 
   constructor(@Inject(MAT_DIALOG_DATA) public data: CimSmgsPlatel[],
               private dialogRef: MatDialogRef<G23formComponent>,
@@ -83,6 +50,10 @@ export class G23formComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.fieldMaxLength= new FormControlMaxValuesModel({
+      "codDir": 2, "dorR": 5, "codPer": 4, "namePer": 80, "platR": 45, "primR": 400, "kplat": 50, "kplat1": 50, "kplat3": 50, "prim": 400, "nDog": 20
+    });
+
     this.form = new FormGroup({
       platels: new FormArray([])
     })
@@ -105,17 +76,17 @@ export class G23formComponent implements OnInit {
    */
   private addFormControlToModel(idx: number) {
     return new FormGroup({
-      "codDir": new FormControl(this.data[idx].codDir, [Validators.maxLength(2)]),
-      "dorR": new FormControl(this.data[idx].dorR, [Validators.maxLength(5)]),
-      "codPer": new FormControl(this.data[idx].codPer, [Validators.maxLength(4)]),
-      "namePer": new FormControl(this.data[idx].namePer, [Validators.maxLength(80)]),
-      "platR": new FormControl(this.data[idx].platR, [Validators.maxLength(45)]),
-      "primR": new FormControl(this.data[idx].primR, [Validators.maxLength(400)]),
-      "kplat": new FormControl(this.data[idx].kplat, [Validators.maxLength(50)]),
-      "kplat1": new FormControl(this.data[idx].kplat1, [Validators.maxLength(50)]),
-      "kplat3": new FormControl(this.data[idx].kplat3, [Validators.maxLength(50)]),
-      "prim": new FormControl(this.data[idx].prim, [Validators.maxLength(400)]),
-      "nDog": new FormControl(this.data[idx].nDog, [Validators.maxLength(20)]),
+      "codDir": new FormControl(this.data[idx].codDir, [Validators.maxLength(this.fieldMaxLength['codDir'])]),
+      "dorR": new FormControl(this.data[idx].dorR, [Validators.maxLength(this.fieldMaxLength['dorR'])]),
+      "codPer": new FormControl(this.data[idx].codPer, [Validators.maxLength(this.fieldMaxLength['codPer'])]),
+      "namePer": new FormControl(this.data[idx].namePer, [Validators.maxLength(this.fieldMaxLength['namePer'])]),
+      "platR": new FormControl(this.data[idx].platR, [Validators.maxLength(this.fieldMaxLength['platR'])]),
+      "primR": new FormControl(this.data[idx].primR, [Validators.maxLength(this.fieldMaxLength['primR'])]),
+      "kplat": new FormControl(this.data[idx].kplat, [Validators.maxLength(this.fieldMaxLength['kplat'])]),
+      "kplat1": new FormControl(this.data[idx].kplat1, [Validators.maxLength(this.fieldMaxLength['kplat1'])]),
+      "kplat3": new FormControl(this.data[idx].kplat3, [Validators.maxLength(this.fieldMaxLength['kplat3'])]),
+      "prim": new FormControl(this.data[idx].prim, [Validators.maxLength(this.fieldMaxLength['prim'])]),
+      "nDog": new FormControl(this.data[idx].nDog, [Validators.maxLength(this.fieldMaxLength['nDog'])]),
       "datDog": new FormControl(this.data[idx].datDog),
 
       "hid": new FormControl(this.data[idx].hid),

@@ -28,18 +28,7 @@ export class G4formComponent implements OnInit {
               ) { }
 
   ngOnInit(): void {
-    this.fieldMaxLength= new FormControlMaxValuesModel({
-      "g4r":512,
-      "g5_":10,
-      "g45_1":3,
-      "g46r":550,
-      "g48r":32,
-      "g49r":250,
-      "g47_1":10,
-      "g4_dop_info":512,
-      "g5":32,
-      "g_5inn":32
-    });
+    this.fieldMaxLength= new FormControlMaxValuesModel({"g4r":512, "g5_":10, "g45_1":3, "g46r":550, "g48r":32, "g49r":250, "g47_1":10, "g4_dop_info":512, "g5":32, "g_5inn":32});
     this.form = new FormGroup({
       "g4r":new FormControl(this.data.g4r,[Validators.maxLength(this.fieldMaxLength['g4r'])]),
       "g5_":new FormControl(this.data.g5_,[Validators.maxLength(this.fieldMaxLength['g5_'])]),

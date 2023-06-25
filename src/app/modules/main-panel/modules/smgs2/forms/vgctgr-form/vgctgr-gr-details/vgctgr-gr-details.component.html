@@ -7,7 +7,9 @@
              [(ngModel)]="value.kgvn"
              (focusout)="focusOutEvent($event)"
              maxlength="10"
+             #kgvn
       >
+      <mat-hint align="end" *ngIf="kgvn.value.length>0">{{kgvn.value.length}}/10</mat-hint>
     </mat-form-field>
     <button mat-raised-button color="primary" class="nsi-button"
             (click)="selectGng()">
@@ -18,19 +20,23 @@
   <!--  Название рус-->
   <mat-form-field class="field">
     <mat-label>!Название(рус)</mat-label>
-    <textarea matInput role="textbox" name="text1" rows="4" autocomplete="off"
+    <textarea matInput role="textbox" rows="4" autocomplete="off"
               [(ngModel)]="value.nzgr"
               maxlength="4000"
+              #nzgr
     ></textarea>
+    <mat-hint align="end" *ngIf="nzgr.value.length>0">{{nzgr.value.length}}/4000</mat-hint>
   </mat-form-field>
 
   <!--  Название-->
   <mat-form-field class="field">
     <mat-label>!Название</mat-label>
-    <textarea matInput role="textbox" name="text1" rows="4" autocomplete="off"
+    <textarea matInput role="textbox" rows="4" autocomplete="off"
               [(ngModel)]="value.nzgrEu"
               maxlength="4000"
+              #nzgrEu
     ></textarea>
+    <mat-hint align="end" *ngIf="nzgrEu.value.length>0">{{nzgrEu.value.length}}/4000</mat-hint>
   </mat-form-field>
 
   <!--  Код ЕТ СНГ-->
@@ -40,7 +46,9 @@
       <input matInput type="text"
              [(ngModel)]="value.ekgvn"
              maxlength="10"
+             #ekgvn
       >
+      <mat-hint align="end" *ngIf="ekgvn.value.length>0">{{ekgvn.value.length}}/10</mat-hint>
     </mat-form-field>
     <button mat-raised-button color="primary" class="nsi-button"
             (click)="selectEtsng()">
@@ -54,7 +62,9 @@
     <textarea matInput role="textbox" name="text1" rows="4" autocomplete="off"
               [(ngModel)]="value.enzgr"
               maxlength="4000"
+              #enzgr
     ></textarea>
+    <mat-hint align="end" *ngIf="enzgr.value.length>0">{{enzgr.value.length}}/4000</mat-hint>
   </mat-form-field>
 
   <!--  Масса, кг-->
@@ -62,7 +72,9 @@
     <mat-label>!Масса, кг</mat-label>
     <input matInput type="number" min="0" max="9999999999"
            [(ngModel)]="value.massa"
+           #massa
     >
+    <mat-hint align="end" *ngIf="massa.value">0-9999999999</mat-hint>
   </mat-form-field>
 
   <!--  Упаковка(рус)-->
@@ -72,14 +84,18 @@
       <input type="text" matInput role="textbox" autocomplete="off"
              [(ngModel)]="value.kypk"
              maxlength="6"
+             #kypk
       />
+      <mat-hint align="end" *ngIf="kypk.value.length>0">{{kypk.value.length}}/6</mat-hint>
     </mat-form-field>
     <mat-form-field style="margin-left:10px;width: 60%">
       <mat-label>!Описание</mat-label>
       <input type="text" matInput role="textbox" autocomplete="off"
              [(ngModel)]="value.upak"
              maxlength="50"
+             #upak
       />
+      <mat-hint align="end" *ngIf="upak.value.length>0">{{upak.value.length}}/50</mat-hint>
     </mat-form-field>
     <button mat-raised-button color="primary" class="nsi-button"
             (click)="selectUpak()">
@@ -92,7 +108,9 @@
     <mat-label>!Места</mat-label>
     <input matInput type="number" min="0" max="99999999"
            [(ngModel)]="value.places"
+           #places
     >
+    <mat-hint align="end" *ngIf="places.value">0-99999999</mat-hint>
   </mat-form-field>
 
   <!--  Вагон предоставлен-->

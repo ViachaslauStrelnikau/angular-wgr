@@ -7,10 +7,11 @@
     >
       <mat-tab class="form-tab" *ngFor="let g6 of data; let idx = index" [label]="(idx+1).toString()" [formGroupName]="idx">
         <!--  Код станции-->
-        <mat-form-field style="width: 100%">
+        <mat-form-field style="width: 100%;margin-top: 15px">
           <mat-label>!Код станции-</mat-label>
           <input type="text" name="text" role="textbox" matInput autocomplete="off"
-                 formControlName="text">
+                 formControlName="text" #text>
+          <mat-hint align="end" *ngIf="text.value.length>0">{{text.value.length}}/{{fieldMaxLength['text']}}</mat-hint>
         </mat-form-field>
 
         <!--  Наименование-->
@@ -18,8 +19,9 @@
           <mat-form-field style="width: 100%">
             <mat-label>!Наименование</mat-label>
             <textarea matInput role="textbox" name="text2" rows="5" autocomplete="off" style="width: 100%;"
-                      formControlName="text2"
+                      formControlName="text2" #text2
             ></textarea>
+            <mat-hint align="end" *ngIf="text2.value.length>0">{{text2.value.length}}/{{fieldMaxLength['text2']}}</mat-hint>
           </mat-form-field>
           <button mat-raised-button color="primary" class="nsi-button"
                   (click)="selectSta()">
@@ -31,16 +33,17 @@
         <mat-form-field style="width: 100%">
           <mat-label>!Дорога</mat-label>
           <input type="text" name="text3" role="textbox" matInput autocomplete="off"
-                 formControlName="text3">
+                 formControlName="text3" #text3>
+          <mat-hint align="end" *ngIf="text3.value.length>0">{{text3.value.length}}/{{fieldMaxLength['text3']}}</mat-hint>
         </mat-form-field>
 
         <!--  Код администрации-->
         <mat-form-field style="width: 100%">
           <mat-label>!Код администрации</mat-label>
           <input type="text" name="text4" role="textbox" matInput autocomplete="off"
-                 formControlName="text4">
+                 formControlName="text4" #text4>
+          <mat-hint align="end" *ngIf="text4.value.length>0">{{text4.value.length}}/{{fieldMaxLength['text4']}}</mat-hint>
         </mat-form-field>
-
       </mat-tab>
     </mat-tab-group>
     <div class="tab-controls">

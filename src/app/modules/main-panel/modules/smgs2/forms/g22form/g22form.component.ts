@@ -7,6 +7,7 @@ import {NsiCarrierComponent} from "../../../../../../commons/components/componen
 import {NsiCarrier} from "../../../../../../commons/components/components/nsi/model/nsi-carrier.model";
 import {NsiStaComponent} from "../../../../../../commons/components/components/nsi/nsi-sta/nsi-sta.component";
 import {NsiSta} from "../../../../../../commons/components/components/nsi/model/nsi-sta.model";
+import {FormControlMaxValuesModel} from "../../../../../../model/form-control/form-control-max-values.model";
 
 @Component({
   selector: 'app-g22form',
@@ -16,6 +17,7 @@ import {NsiSta} from "../../../../../../commons/components/components/nsi/model/
 export class G22formComponent implements OnInit {
 
   form!: FormGroup
+  fieldMaxLength!: FormControlMaxValuesModel
 
   selectedTab = 0;
 
@@ -26,6 +28,8 @@ export class G22formComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.fieldMaxLength= new FormControlMaxValuesModel({'admStBeg':2,'admStEnd':2,'codStBeg':6,'codStEnd':6,'codePer':4,'namPer':80,'stBeg':48,'stEnd':48});
+
     this.form = new FormGroup({
       perevozs: new FormArray([])
     })
@@ -42,14 +46,14 @@ export class G22formComponent implements OnInit {
 
   private addFormControlToModel(idx: number) {
     return new FormGroup({
-      "admStBeg": new FormControl(this.data[idx].admStBeg, [Validators.maxLength(2)]),
-      "admStEnd": new FormControl(this.data[idx].admStEnd, [Validators.maxLength(2)]),
-      "codStBeg": new FormControl(this.data[idx].codStBeg, [Validators.maxLength(6)]),
-      "codStEnd": new FormControl(this.data[idx].codStEnd, [Validators.maxLength(6)]),
-      "codePer": new FormControl(this.data[idx].codePer, [Validators.maxLength(4)]),
-      "namPer": new FormControl(this.data[idx].namPer, [Validators.maxLength(80)]),
-      "stBeg": new FormControl(this.data[idx].stBeg, [Validators.maxLength(48)]),
-      "stEnd": new FormControl(this.data[idx].stEnd, [Validators.maxLength(48)]),
+      "admStBeg": new FormControl(this.data[idx].admStBeg, [Validators.maxLength(this.fieldMaxLength['admStBeg'])]),
+      "admStEnd": new FormControl(this.data[idx].admStEnd, [Validators.maxLength(this.fieldMaxLength['admStEnd'])]),
+      "codStBeg": new FormControl(this.data[idx].codStBeg, [Validators.maxLength(this.fieldMaxLength['codStBeg'])]),
+      "codStEnd": new FormControl(this.data[idx].codStEnd, [Validators.maxLength(this.fieldMaxLength['codStEnd'])]),
+      "codePer": new FormControl(this.data[idx].codePer, [Validators.maxLength(this.fieldMaxLength['codePer'])]),
+      "namPer": new FormControl(this.data[idx].namPer, [Validators.maxLength(this.fieldMaxLength['namPer'])]),
+      "stBeg": new FormControl(this.data[idx].stBeg, [Validators.maxLength(this.fieldMaxLength['stBeg'])]),
+      "stEnd": new FormControl(this.data[idx].stEnd, [Validators.maxLength(this.fieldMaxLength['stEnd'])]),
 
       "hid": new FormControl(this.data[idx].hid),
       "sort": new FormControl(this.data[idx].sort)

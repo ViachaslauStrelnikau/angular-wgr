@@ -32,19 +32,7 @@ export class G1formComponent implements OnInit {
 
   ngOnInit(): void {
     this.fieldMaxLength= new FormControlMaxValuesModel(
-      {
-        "g1r": 512,
-        "g2_": 10,
-        "g15_1": 3,
-        "g16r": 550,
-        "g18r_1": 32,
-        "g19r": 250,
-        "g17_1": 10,
-        "g1_dop_info": 512,
-        "g2": 32,
-        "g_2inn": 32
-      }
-    );
+      {"g1r": 512, "g2_": 10, "g15_1": 3, "g16r": 550, "g18r_1": 32, "g19r": 250, "g17_1": 10, "g1_dop_info": 512, "g2": 32, "g_2inn": 32});
 
     this.form = new FormGroup({
       "g1r": new FormControl(this.data.g1r, [Validators.maxLength( this.fieldMaxLength['g1r'])]),

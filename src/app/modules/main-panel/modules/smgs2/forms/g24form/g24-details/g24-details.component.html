@@ -7,7 +7,9 @@
              [(ngModel)]="doc.ncas"
              (focusout)="focusOutEvent($event)"
              maxlength="128"
+             #ncas
       >
+      <mat-hint align="end" *ngIf="ncas.value.length>0">{{ncas.value.length}}/128</mat-hint>
     </mat-form-field>
     <button mat-raised-button color="primary" class="nsi-button"
             (click)="selectFieldOpt()">
@@ -18,11 +20,13 @@
   <!--  Текст(рус)-->
   <mat-form-field class="field">
     <mat-label>!Текст(рус)</mat-label>
-    <textarea matInput role="textbox" name="text1" rows="5" autocomplete="off"
+    <textarea matInput role="textbox" name="text1" rows="8"  autocomplete="off"
               [(ngModel)]="doc.text"
               (focusout)="focusOutEvent($event)"
               maxlength="1000"
+              #text
     ></textarea>
+    <mat-hint align="end" *ngIf="text.value.length>0">{{text.value.length}}/1000</mat-hint>
   </mat-form-field>
 
   <!--  № документа-->
@@ -32,7 +36,9 @@
            [(ngModel)]="doc.ndoc"
            (focusout)="focusOutEvent($event)"
            maxlength="2000"
+           #ndoc
     >
+    <mat-hint align="end" *ngIf="ndoc.value.length>0">{{ndoc.value.length}}/2000</mat-hint>
   </mat-form-field>
   <mat-form-field class="field">
     <input matInput
@@ -52,6 +58,8 @@
     <input matInput type="number" min="0" max="999"
            [(ngModel)]="doc.ncopy"
            (focusout)="focusOutEvent($event)"
+           #ncopy
     >
+    <mat-hint align="end" *ngIf="ncopy.value">0-999</mat-hint>
   </mat-form-field>
 </div>

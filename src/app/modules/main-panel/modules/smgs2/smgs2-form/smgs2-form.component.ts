@@ -311,7 +311,8 @@ export class Smgs2FormComponent implements OnInit, CanComponentDeactivate{
     let dat = [...this.dataObj.cimSmgsPerevoz]
     let dialogRef = this.dialog.open(G22formComponent, {
       width: '600px',
-      height: '80%',
+      minHeight:'500px',
+      height: '60%',
       data: dat
     });
     dialogRef.afterClosed().subscribe(
