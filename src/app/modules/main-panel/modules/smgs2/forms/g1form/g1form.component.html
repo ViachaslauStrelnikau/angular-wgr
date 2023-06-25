@@ -7,8 +7,9 @@
       <mat-form-field>
         <mat-label>!Наименование</mat-label>
         <textarea matInput role="textbox" name="smgs.g1r" rows="5" autocomplete="off" style="width: 100%;"
-                  formControlName="g1r"
+                  formControlName="g1r" #g1r
         ></textarea>
+        <mat-hint align="end" *ngIf="g1r.value.length>0">{{g1r.value.length}}/{{fieldMaxLength['g1r']}}</mat-hint>
       </mat-form-field>
       <div class="name-buttons">
         <button mat-raised-button color="primary" style="margin-bottom: 5px"
@@ -25,7 +26,8 @@
     <mat-form-field>
       <mat-label>!Код отправителя</mat-label>
       <input type="text" matInput role="textbox" name="smgs.g2_" autocomplete="off" style="width: 100%;"
-             formControlName="g2_"/>
+             formControlName="g2_" #g2_/>
+      <mat-hint align="end" *ngIf="g2_.value.length>0">{{g2_.value.length}}/{{fieldMaxLength['g2_']}}</mat-hint>
     </mat-form-field>
 
     <!--  Страна-->
@@ -33,13 +35,15 @@
       <mat-form-field style="width: 20%">
         <mat-label>!Код</mat-label>
         <input type="text" matInput role="textbox" name="smgs.g15_1" autocomplete="off"
-               formControlName="g15_1"/>
+               formControlName="g15_1" #g15_1/>
+        <mat-hint align="end" *ngIf="g15_1.value.length>0">{{g15_1.value.length}}/{{fieldMaxLength['g15_1']}}</mat-hint>
       </mat-form-field>
       <!--    Страна-->
       <mat-form-field style="margin-left:10px;width: 60%">
         <mat-label>!Страна</mat-label>
         <input type="text" matInput role="textbox" name="smgs.g16r" autocomplete="off"
-               formControlName="g16r"/>
+               formControlName="g16r" #g16r/>
+        <mat-hint align="end" *ngIf="g16r.value.length>0">{{g16r.value.length}}/{{fieldMaxLength['g16r']}}</mat-hint>
       </mat-form-field>
     </div>
 
@@ -47,30 +51,32 @@
     <mat-form-field>
       <mat-label>!Город</mat-label>
       <input type="text" matInput role="textbox" name="smgs.g18r_1" autocomplete="off" style="width: 100%;"
-             formControlName="g18r_1"/>
+             formControlName="g18r_1" #g18r_1/>
+      <mat-hint align="end" *ngIf="g18r_1.value.length>0">{{g18r_1.value.length}}/{{fieldMaxLength['g18r_1']}}</mat-hint>
     </mat-form-field>
 
     <!--  Адрес-->
     <mat-form-field>
       <mat-label>!Адрес</mat-label>
       <textarea matInput role="textbox" name="smgs.g19r" rows="5" autocomplete="off" style="width: 100%;"
-                formControlName="g19r"
-      ></textarea>
+                formControlName="g19r" #g19r></textarea>
+      <mat-hint align="end" *ngIf="g19r.value.length>0">{{g19r.value.length}}/{{fieldMaxLength['g19r']}}</mat-hint>
     </mat-form-field>
 
     <!--  Индекс-->
     <mat-form-field>
       <mat-label>!Индекс</mat-label>
       <input type="text" matInput role="textbox" name="smgs.g17_1" autocomplete="off" style="width: 100%;"
-             formControlName="g17_1"/>
+             formControlName="g17_1" #g17_1/>
+      <mat-hint align="end" *ngIf="g17_1.value.length>0">{{g17_1.value.length}}/{{fieldMaxLength['g17_1']}}</mat-hint>
     </mat-form-field>
 
     <!--  Доп. инфо-->
     <mat-form-field>
       <mat-label>!Доп. инфо</mat-label>
       <textarea matInput role="textbox" name="smgs.g1_dop_info" rows="5" autocomplete="off" style="width: 100%;"
-                formControlName="g1_dop_info"
-      ></textarea>
+                formControlName="g1_dop_info" #g1_dop_info></textarea>
+      <mat-hint align="end" *ngIf="g1_dop_info.value.length>0">{{g1_dop_info.value.length}}/{{fieldMaxLength['g1_dop_info']}}</mat-hint>
     </mat-form-field>
 
     <!--  Код ОКПО-->
@@ -78,13 +84,15 @@
       <mat-form-field style="width: 40%">
         <mat-label>!Код ОКПО</mat-label>
         <input type="text" matInput role="textbox" name="smgs.g2" autocomplete="off"
-               formControlName="g2"/>
+               formControlName="g2" #g2/>
+        <mat-hint align="end" *ngIf="g2.value.length>0">{{g2.value.length}}/{{fieldMaxLength['g2']}}</mat-hint>
       </mat-form-field>
       <!--    Код ИИН-->
       <mat-form-field style="margin-left:10px;width: 40%">
         <mat-label>!Код ИИН</mat-label>
         <input type="text" matInput role="textbox" name="smgs.g_2inn" autocomplete="off"
-               formControlName="g_2inn"/>
+               formControlName="g_2inn" #g_2inn/>
+        <mat-hint align="end" *ngIf="g_2inn.value.length>0">{{g_2inn.value.length}}/{{fieldMaxLength['g_2inn']}}</mat-hint>
       </mat-form-field>
     </div>
   </form>

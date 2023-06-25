@@ -8,6 +8,7 @@ import {NsiOtprComponent} from "../../../../../../commons/components/components/
 import {NsiOtpr} from "../../../../../../commons/components/components/nsi/model/nsi-otpr.model";
 import {translitString2ru} from "../../../../../../utils/translit";
 import {environment} from "../../../../../../../environments/environment";
+import {FormControlMaxValuesModel} from "../../../../../../model/form-control/form-control-max-values.model";
 
 @Component({
   selector: 'app-g4form',
@@ -17,6 +18,7 @@ import {environment} from "../../../../../../../environments/environment";
 export class G4formComponent implements OnInit {
 
   form!:FormGroup
+  fieldMaxLength!:FormControlMaxValuesModel
 
   constructor(@Inject(MAT_DIALOG_DATA) public data: Smgs2G4Model,
               private dialogRef: MatDialogRef<G4formComponent>,
@@ -26,17 +28,29 @@ export class G4formComponent implements OnInit {
               ) { }
 
   ngOnInit(): void {
+    this.fieldMaxLength= new FormControlMaxValuesModel({
+      "g4r":512,
+      "g5_":10,
+      "g45_1":3,
+      "g46r":550,
+      "g48r":32,
+      "g49r":250,
+      "g47_1":10,
+      "g4_dop_info":512,
+      "g5":32,
+      "g_5inn":32
+    });
     this.form = new FormGroup({
-      "g4r":new FormControl(this.data.g4r,[Validators.maxLength(512)]),
-      "g5_":new FormControl(this.data.g5_,[Validators.maxLength(10)]),
-      "g45_1":new FormControl(this.data.g45_1,[Validators.maxLength(3)]),
-      "g46r":new FormControl(this.data.g46r,[Validators.maxLength(550)]),
-      "g48r":new FormControl(this.data.g48r,[Validators.maxLength(32)]),
-      "g49r":new FormControl(this.data.g49r,[Validators.maxLength(250)]),
-      "g47_1":new FormControl(this.data.g47_1,[Validators.maxLength(10)]),
-      "g4_dop_info":new FormControl(this.data.g4_dop_info,[Validators.maxLength(512)]),
-      "g5":new FormControl(this.data.g5,[Validators.maxLength(32)]),
-      "g_5inn":new FormControl(this.data.g_5inn,[Validators.maxLength(32)])
+      "g4r":new FormControl(this.data.g4r,[Validators.maxLength(this.fieldMaxLength['g4r'])]),
+      "g5_":new FormControl(this.data.g5_,[Validators.maxLength(this.fieldMaxLength['g5_'])]),
+      "g45_1":new FormControl(this.data.g45_1,[Validators.maxLength(this.fieldMaxLength['g45_1'])]),
+      "g46r":new FormControl(this.data.g46r,[Validators.maxLength(this.fieldMaxLength['g46r'])]),
+      "g48r":new FormControl(this.data.g48r,[Validators.maxLength(this.fieldMaxLength['g48r'])]),
+      "g49r":new FormControl(this.data.g49r,[Validators.maxLength(this.fieldMaxLength['g49r'])]),
+      "g47_1":new FormControl(this.data.g47_1,[Validators.maxLength(this.fieldMaxLength['g47_1'])]),
+      "g4_dop_info":new FormControl(this.data.g4_dop_info,[Validators.maxLength(this.fieldMaxLength['g4_dop_info'])]),
+      "g5":new FormControl(this.data.g5,[Validators.maxLength(this.fieldMaxLength['g5'])]),
+      "g_5inn":new FormControl(this.data.g_5inn,[Validators.maxLength(this.fieldMaxLength['g_5inn'])])
     })
   }
   save(){
