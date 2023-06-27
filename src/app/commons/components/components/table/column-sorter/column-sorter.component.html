@@ -1,10 +1,4 @@
-<button
-  mat-raised-button
-  [matMenuTriggerFor]="columnMenu"
-  class="menu-button"
->
-  <mat-icon>menu</mat-icon>
-</button>
+<mat-icon [matMenuTriggerFor]="columnMenu"   class="menu-button">menu</mat-icon>
 <mat-menu #columnMenu="matMenu">
   <div cdkDropList [cdkDropListData]="columns" (cdkDropListDropped)="drop($event)">
 

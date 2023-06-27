@@ -26,7 +26,7 @@ export class ColumnSorterComponent implements OnInit {
   onHideShowColumn(column: Column, event: Event) {
     event.stopPropagation();
     column.hidden = !column.hidden;
-    this.columnsHideShowSort.emit();
+    this.columnsHideShowSort.emit(this.columns);
   }
 
   drop(event: CdkDragDrop<Column|any>) {

@@ -46,7 +46,7 @@ table th:hover .resize-handle {
 }
 
 .resize-handle:hover {
-  width: 20px;
+  width: 10px;
 }
 .spinner-div{
   display: inline-block;
@@ -119,6 +119,8 @@ table th:hover .resize-handle {
 .page-title{
   margin: auto;
 }
+
+/*управление страницами*/
 .mat-paginator {
   height: 50px; /* Set the desired height */
   display: flex;
@@ -128,4 +130,53 @@ table th:hover .resize-handle {
 :host >>> .mat-paginator-container{
   min-height: 50px;
   height: 50px;
+}
+
+/*анимация*/
+mat-table {
+  opacity: 0;
+}
+
+mat-table.show {
+  opacity: 1;
+}
+
+mat-row {
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+mat-row.show {
+  opacity: 1;
+}
+
+mat-cell {
+  padding: 10px;
+}
+
+@keyframes slideInFromLeft {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
 }

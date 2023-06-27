@@ -18,11 +18,20 @@ import {HttpClient} from "@angular/common/http";
 import {Column} from "./model/column.model";
 import {MatDialog} from "@angular/material/dialog";
 import {SelectionModel} from "@angular/cdk/collections";
+import {animate, style, transition, trigger} from "@angular/animations";
 
 @Component({
   selector: 'app-table',
   templateUrl: './table.component.html',
   styleUrls: ['./table.component.css'],
+  animations: [
+    trigger('drawRow', [
+      transition(':enter', [
+        style({ opacity: 0, transform: 'translateX(-100%)' }),
+        animate('250ms ease-out', style({ opacity: 1, transform: 'translateX(0)' }))
+      ])
+    ])
+  ]
 })
 export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterViewChecked {
   @ViewChild(MatPaginator) paginator!: MatPaginator;
