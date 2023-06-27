@@ -6,7 +6,8 @@
   <mat-divider></mat-divider>
   <!--  если нет управления страницами, то не таблица занимает все место выделнное под нее-->
   <div [ngClass]="{'user-table-container':showPaginator,'user-table-container-wout-paggination':!showPaginator}">
-    <table mat-table class="full-width-table" matSort aria-label="Elements">
+    <table mat-table class="full-width-table" matSort matSortDisableClear aria-label="Elements">
+
       <ng-container *ngFor="let column of columns; let i = index"
                     [matColumnDef]=column.dataIndex
                     (click)="onHeaderClick($event)">
@@ -24,12 +25,13 @@
         </td>
       </ng-container>
 
+
       <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true" class="header" [hidden]="!showHeader"></tr>
       <tr mat-row [style]="rowCls"
           *matRowDef="let row;columns: displayedColumns;"
           [ngClass]="{
-          selected:selectedRows.indexOf(row)!==-1,
-          zebra:dataSource.data.indexOf(row)%2==1&&selectedRows.indexOf(row)===-1}"
+          selected:selModel.isSelected(row),
+          zebra:dataSource.data.indexOf(row)%2==1&&selModel.selected.indexOf(row)===-1}"
           (click)="onRowClick(row,$event)"
           (dblclick)="onRowDblClick(row)"
       ></tr>

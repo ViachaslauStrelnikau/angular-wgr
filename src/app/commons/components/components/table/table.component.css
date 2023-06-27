@@ -102,3 +102,6 @@ table th:hover .resize-handle {
 .page-title{
   margin: auto;
 }
+mat-paginator {
+  /*height: 50px;*/
+}

@@ -17,6 +17,7 @@ import {TableDataSource, TableItem} from './table-datasource';
 import {HttpClient} from "@angular/common/http";
 import {Column} from "./model/column.model";
 import {MatDialog} from "@angular/material/dialog";
+import {SelectionModel} from "@angular/cdk/collections";
 
 @Component({
   selector: 'app-table',
@@ -28,6 +29,10 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   @ViewChild(MatSort) sort!: MatSort;
   @ViewChild(MatTable) table!: MatTable<TableItem>;
   @ViewChild(MatTable, {read: ElementRef}) private matTableRef!: ElementRef;
+
+  // выбранные записи
+  @Input()
+  selModel = new SelectionModel<any>(true, [], true);
 
   /** Columns displayed in the table. Columns IDs can be added, removed, or reordered. */
   @Input()
@@ -60,9 +65,9 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   @Input()
   title = ''
   //выбранные строки
-  @Input()
-  selectedRows: MatRowDef<any>[] = [];
-  //Показывать заголовок колонок таблицы
+  // @Input()
+  // selectedRows: MatRowDef<any>[] = [];
+  // Показывать заголовок колонок таблицы
   @Input()
   showHeader: boolean = true;
   //Показывать управление страницей
@@ -77,12 +82,11 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   @Input()
   data: any[] | undefined
   @Input()
-  showNoDataMsg:boolean|undefined
+  showNoDataMsg: boolean | undefined
   @Input()
-  noDataMsg=' No data';
+  noDataMsg = ' No data';
 
-
-  //Строка выбрана
+  // Строка выбрана
   @Output()
   selectedRowsEmmiter: EventEmitter<any[]> = new EventEmitter<any[]>();
   //Двойной счелчек по строке
@@ -100,7 +104,7 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   resizableMouseup!: (() => void);
   private columnWidthInited = false;
 
-  constructor(private renderer: Renderer2, public http: HttpClient, public dialog:MatDialog) {
+  constructor(private renderer: Renderer2, public http: HttpClient, public dialog: MatDialog) {
     this.dataSource = new TableDataSource(this);
   }
 
@@ -120,7 +124,7 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
 
     //если поменялись параметры запроса обновляем данные
     if (changes.hasOwnProperty('params') && changes['params'].previousValue !== undefined) {
-      console.log('ngOnChanges',changes);
+      console.log('ngOnChanges', changes);
       this.dataSource.load();
       return;
     }
@@ -140,9 +144,11 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   onRowDblClick(row: MatRowDef<any>) {
     // console.log('onRowDblClick',row)
     this.dblclickTable.next(row);
-    this.selectedRows = [row];
+    this.selModel.setSelection(row)
 
-    this.selectedRowsEmmiter.next(this.selectedRows);
+    // this.selectedRows = [row];
+
+    this.selectedRowsEmmiter.next(this.selModel.selected);
   }
 
   /**
@@ -151,25 +157,43 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
    * @param event
    */
   onRowClick(row: MatRowDef<any>, event: MouseEvent) {
-    if (event.shiftKey && this.selectedRows && this.selectedRows.length > 0) {
-      const idx1 = this.dataSource.data.indexOf(this.selectedRows[0]);
-      this.selectedRows = [];
+
+    // если ничего не выбрано. выбираем
+    if (this.selModel.selected.length == 0) {
+      this.selModel.setSelection(row);
+    }
+
+
+    // нажата CTRL додавляем к выделению
+    if (event.ctrlKey) {
+      this.selModel.select(row);
+    } else
+      // если нажата SHIFT
+    if (event.shiftKey) {
+
+      // this.selectedRows = [];
+
+      // ишем начало и конец области выбделения
+      const idx1 = this.dataSource.data.indexOf(this.selModel.selected[0]);
       const idx2 = this.dataSource.data.indexOf(row);
       const start = Math.min(idx1, idx2);
       const end = Math.max(idx1, idx2);
+
       if (idx2 > idx1) {
         for (let i = start; i <= end; i++) {
-          this.selectedRows.push(this.dataSource.data[i]);
+          this.selModel.select(this.dataSource.data[i]);
         }
       } else {
         for (let i = end; i >= start; i--) {
-          this.selectedRows.push(this.dataSource.data[i]);
+          this.selModel.select(this.dataSource.data[i]);
         }
       }
-    } else
-      this.selectedRows = [row];
+    } else {
+      this.selModel.setSelection(row);
+      // this.selectedRows = [row];
+    }
 
-    this.selectedRowsEmmiter.next(this.selectedRows);
+    this.selectedRowsEmmiter.next(this.selModel.selected);
   }
 
   ngAfterViewInit(): void {
