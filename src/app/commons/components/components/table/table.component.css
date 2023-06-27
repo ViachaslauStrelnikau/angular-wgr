@@ -11,6 +11,7 @@ table th:hover .resize-handle {
 }
 .header-text{
   color: black;
+  margin-left: auto;
   display: flex;
   justify-content: center;
   font:bold 14px tahoma, arial, verdana, sans-serif
@@ -96,6 +97,17 @@ table th:hover .resize-handle {
 .header{
   background-color: lightgrey;
 }
+.header-cell{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  grid-template-rows: repeat(1, auto);
+  justify-items: center;
+  align-items: center;
+}
+.header-menu-btn{
+  justify-self: end;
+}
+
 .top-bar {
   height: 3em;
   background-color: lightgrey;

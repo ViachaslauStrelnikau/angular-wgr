@@ -11,4 +11,5 @@ export interface Column {
   dataType?: string,
   columnCls?:string,
   pipe?:PipeTransform
+  hidden?:boolean
 }

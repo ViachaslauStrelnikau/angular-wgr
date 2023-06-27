@@ -223,7 +223,8 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   initDisplayedColumns() {
     this.displayedColumns = [];
     this.columns.forEach((column, index) => {
-      this.displayedColumns.push(column['dataIndex']);
+      if(!column.hidden)
+        this.displayedColumns.push(column['dataIndex']);
     });
   }
 
@@ -335,5 +336,11 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
     // console.log('ngAfterViewChecked');
     if (!this.columnWidthInited && this.setColumnsWidth())
       this.columnWidthInited = true;
+  }
+
+  onColumnHideShowSort(columns: Column[]) {
+    this.columns=columns;
+    this.initDisplayedColumns();
+
   }
 }

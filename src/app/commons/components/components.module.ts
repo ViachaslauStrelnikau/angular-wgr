@@ -27,6 +27,8 @@ import {Smgs2CargoFormTableComponent} from "./components/tables/smgs2-cargo-form
 import {Smgs2PaymentFormTableComponent} from "./components/tables/smgs2-payment-form-table/smgs2-payment-form-table.component";
 import {VagonFormTableComponent} from "./components/tables/vagon-form-table/vagon-form-table.component";
 import { NsiComponentContainerComponent } from './components/nsi/nsi-component-container/nsi-component-container.component';
+import { ColumnSorterComponent } from './components/table/column-sorter/column-sorter.component';
+import {DragDropModule} from "@angular/cdk/drag-drop";
 
 
 @NgModule({
@@ -55,12 +57,14 @@ import { NsiComponentContainerComponent } from './components/nsi/nsi-component-c
     Smgs2PaymentFormTableComponent,
     VagonFormTableComponent,
     NsiComponentContainerComponent,
+    ColumnSorterComponent,
   ],
   imports: [
     CommonModule,
     MaterialModule,
     TranslateModule,
-    FormsModule
+    FormsModule,
+    DragDropModule
   ],
   exports: [
     LangComboComponent,

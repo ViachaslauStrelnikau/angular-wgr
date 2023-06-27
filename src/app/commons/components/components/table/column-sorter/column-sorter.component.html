@@ -1,0 +1,18 @@
+<button
+  mat-raised-button
+  [matMenuTriggerFor]="columnMenu"
+  class="menu-button"
+>
+  <mat-icon>menu</mat-icon>
+</button>
+<mat-menu #columnMenu="matMenu">
+  <div cdkDropList [cdkDropListData]="columns" (cdkDropListDropped)="drop($event)">
+
+    <div mat-menu-item *ngFor="let column of columns" (click)="onHideShowColumn(column,$event)" cdkDrag>
+      <mat-checkbox
+        [checked]="!!!column.hidden">
+      </mat-checkbox>
+      <mat-label class="menu-label">{{column.name}}</mat-label>
+    </div>
+  </div>
+</mat-menu>
