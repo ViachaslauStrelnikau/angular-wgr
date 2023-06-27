@@ -59,22 +59,24 @@ table th:hover .resize-handle {
 .full-width-table {
   width: 100%;
 }
+
 .mat-divider {
   border-top-color: darkgray;
 }
-.user-table-component-container{
 
+.user-table-component-container{
   height: 100%;
   width: 100%;
   display: flex;
   flex-direction: column;
-
 }
+
 .user-table-container {
   height: calc(100% - 3em);
   overflow: auto;
   /*border: 1px green solid;*/
 }
+
 .user-table-container-wout-paggination {
   height: calc(100%);
   overflow: auto;
@@ -102,6 +104,13 @@ table th:hover .resize-handle {
 .page-title{
   margin: auto;
 }
-mat-paginator {
-  /*height: 50px;*/
+.mat-paginator {
+  height: 50px; /* Set the desired height */
+  display: flex;
+  align-items: center; /* Vertically center the content */
+}
+
+:host >>> .mat-paginator-container{
+  min-height: 50px;
+  height: 50px;
 }
