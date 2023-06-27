@@ -13,7 +13,10 @@ table th:hover .resize-handle {
   color: black;
   display: flex;
   justify-content: center;
-  font-size: 12pt;
+  font:bold 14px tahoma, arial, verdana, sans-serif
+}
+.table-text{
+  font:normal 14px tahoma, arial, verdana, sans-serif
 }
 .zebra{
   background-color: rgba(211, 211, 211, 0.16);

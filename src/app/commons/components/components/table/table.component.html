@@ -17,7 +17,7 @@
         </th>
 
         <!--   Выводим ячейку   -->
-        <td mat-cell *matCellDef="let row" [style]="column.columnCls?column.columnCls:cellCls" [style.width]="column.width+'px'">
+        <td mat-cell *matCellDef="let row" class="table-text" [style]="column.columnCls?column.columnCls:cellCls" [style.width]="column.width+'px'">
           <!--          Если нет формата даты, то применяем pipe, если есть и выводим-->
           <div *ngIf="!column.pipe" [innerHTML]="(column.dateFormat ? (row[column.dataIndex]| date:column.dateFormat) : row[column.dataIndex])"></div>
           <!--          Если формат даты, то выводим дату в введенном пользователем формате-->
