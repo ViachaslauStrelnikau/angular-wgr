@@ -9,10 +9,10 @@
   <app-table
     [columns]="columns"
     [url]="url"
+    [selModel]="selModel"
     totalProperty="total"
     fetchMethod="post"
     [params]="params"
-    (selectedRowsEmmiter)="rowsSelected($event)"
     (dblclickTable)="dblclick($event)"
   ></app-table>
   <!--  Кнопки управления диалогом-->

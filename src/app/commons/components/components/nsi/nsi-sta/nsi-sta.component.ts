@@ -3,6 +3,7 @@ import {NsiOtpr} from "../model/nsi-otpr.model";
 import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
 import {NsiSta} from "../model/nsi-sta.model";
 import {Column} from "../../table/model/column.model";
+import {SelectionModel} from "@angular/cdk/collections";
 
 @Component({
   selector: 'app-nsi-sta',
@@ -10,7 +11,6 @@ import {Column} from "../../table/model/column.model";
   styleUrls: ['./nsi-sta.component.css']
 })
 export class NsiStaComponent{
-  selectedRecords: NsiSta[] = [];
   url = '/Sta_list.do'
   params = {"page": 1, "start": 0, "limit": 50, query: ""}
   columns: Column[] = [
@@ -22,6 +22,7 @@ export class NsiStaComponent{
     {name: 'headerCodeAdm', dataIndex: 'managno', width: 20},
     {name: 'headerCountry', dataIndex: 'countryname', width: 20}
   ];
+  selModel=new SelectionModel<NsiSta>(false,[],true);
 
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: string,  private dialogRef: MatDialogRef<NsiStaComponent>) {
@@ -34,14 +35,11 @@ export class NsiStaComponent{
   }
 
   select() {
-    this.dialogRef.close(this.selectedRecords[0])
+    if(this.selModel.selected.length>0)
+      this.dialogRef.close(this.selModel.selected[0])
   }
 
   dblclick(otpr: NsiOtpr) {
     this.dialogRef.close(otpr)
-  }
-
-  rowsSelected(otprs: NsiSta[]) {
-    this.selectedRecords = otprs;
   }
 }

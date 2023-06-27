@@ -2,6 +2,7 @@ import {Component, Inject} from '@angular/core';
 import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
 import {NsiCargoDan} from "../model/nsi-cargo-dan.model";
 import {Column} from "../../table/model/column.model";
+import {SelectionModel} from "@angular/cdk/collections";
 
 @Component({
   selector: 'app-nsi-cargo-dan',
@@ -24,6 +25,7 @@ export class NsiCargoDanComponent {
     {name: 'headerEmergenCard', dataIndex: 'emergenCard', width: 20},
     {name: 'headerStamps', dataIndex: 'stamps', width: 20}
   ];
+  selModel= new SelectionModel<NsiCargoDan>(false,[],true)
 
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: string,  private dialogRef: MatDialogRef<NsiCargoDanComponent>) {
@@ -34,14 +36,11 @@ export class NsiCargoDanComponent {
   }
 
   select() {
-    this.dialogRef.close(this.selectedRecords[0])
+    if(this.selModel.selected.length>0)
+      this.dialogRef.close(this.selModel.selected[0])
   }
 
   dblclick(rec: NsiCargoDan) {
     this.dialogRef.close(rec)
-  }
-
-  rowsSelected(recordes: NsiCargoDan[]) {
-    this.selectedRecords = recordes;
   }
 }

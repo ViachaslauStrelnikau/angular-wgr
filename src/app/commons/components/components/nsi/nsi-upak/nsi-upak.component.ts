@@ -2,6 +2,7 @@ import {Component, Inject} from '@angular/core';
 import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
 import {NsiUpak} from "../model/nsi-upak.model";
 import {Column} from "../../table/model/column.model";
+import {SelectionModel} from "@angular/cdk/collections";
 
 @Component({
   selector: 'app-nsi-upak',
@@ -9,7 +10,6 @@ import {Column} from "../../table/model/column.model";
   styleUrls: ['./nsi-upak.component.css']
 })
 export class NsiUpakComponent {
-  selectedRecords: NsiUpak[] = [];
   url = '/Nsi_upak_view.do'
   params = {"page": 1, "start": 0, "limit": 50, query: ""}
   columns: Column[] = [
@@ -17,6 +17,7 @@ export class NsiUpakComponent {
     {name: 'nzypRu', dataIndex: 'nzypRu', width: 20},
     {name: 'nzypDe', dataIndex: 'nzypDe', width: 20}
   ];
+  selModel= new SelectionModel<NsiUpak>(false,[],true)
 
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: string,  private dialogRef: MatDialogRef<NsiUpakComponent>) {
@@ -28,14 +29,11 @@ export class NsiUpakComponent {
   }
 
   select() {
-    this.dialogRef.close(this.selectedRecords[0])
+    if(this.selModel.selected.length>0)
+      this.dialogRef.close(this.selModel.selected[0])
   }
 
   dblclick(otpr: NsiUpak) {
     this.dialogRef.close(otpr)
-  }
-
-  rowsSelected(otprs: NsiUpak[]) {
-    this.selectedRecords = otprs;
   }
 }

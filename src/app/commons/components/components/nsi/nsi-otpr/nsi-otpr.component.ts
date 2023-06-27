@@ -2,6 +2,7 @@ import {Component, Inject} from '@angular/core';
 import {NsiOtpr} from "../model/nsi-otpr.model";
 import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
 import {Column} from "../../table/model/column.model";
+import {SelectionModel} from "@angular/cdk/collections";
 
 @Component({
   selector: 'app-nsi-otpr',
@@ -9,8 +10,6 @@ import {Column} from "../../table/model/column.model";
   styleUrls: ['./nsi-otpr.component.css']
 })
 export class NsiOtprComponent {
-  selectedRecords: NsiOtpr[] = [];
-
   url = '/NsiSmgsG1_list.do'
   params = {"page": 1, "start": 0, "limit": 50, query: ""}
   columns: Column[] = [
@@ -34,6 +33,7 @@ export class NsiOtprComponent {
     {name: 'headerDopInfo', dataIndex: 'dop_info', width: 10},
     {name: 'headerINN', dataIndex: 'g_2inn', width: 10}
   ];
+  selModel= new SelectionModel<NsiOtpr>(false,[], true)
 
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: string,  private dialogRef: MatDialogRef<NsiOtprComponent>) {
@@ -44,14 +44,11 @@ export class NsiOtprComponent {
   }
 
   select() {
-    this.dialogRef.close(this.selectedRecords[0])
+    if(this.selModel.selected.length>0)
+      this.dialogRef.close(this.selModel.selected[0])
   }
 
   dblclick(otpr: NsiOtpr) {
     this.dialogRef.close(otpr)
-  }
-
-  rowsSelected(otprs: NsiOtpr[]) {
-    this.selectedRecords = otprs;
   }
 }

@@ -3,6 +3,7 @@ import {Component, Inject} from '@angular/core';
 import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
 import {NsiMass} from "../model/nsi-mass.model";
 import {Column} from "../../table/model/column.model";
+import {SelectionModel} from "@angular/cdk/collections";
 
 @Component({
   selector: 'app-nsi-masses',
@@ -10,32 +11,29 @@ import {Column} from "../../table/model/column.model";
   styleUrls: ['./nsi-masses.component.css']
 })
 export class NsiMassesComponent {
-  selectedRecords: NsiMass[] = [];
-
   url = '/Nsi_mass_view.do'
   params = {"page": 1, "start": 0, "limit": 50, query: ""}
   columns: Column[] = [
     {name: 'headerCode', dataIndex: 'massName', width: 20},
     {name: 'headerName', dataIndex: 'massNo', width: 20}
   ];
+  selModel = new SelectionModel<NsiMass>(false, [], true)
 
   constructor(
-    @Inject(MAT_DIALOG_DATA) public data: string,  private dialogRef: MatDialogRef<NsiMassesComponent>) {
-    this.params={...this.params,query:data}
+    @Inject(MAT_DIALOG_DATA) public data: string, private dialogRef: MatDialogRef<NsiMassesComponent>) {
+    this.params = {...this.params, query: data}
   }
-  onSearch(searchString:string){
-    this.params={...this.params,query:searchString}
+
+  onSearch(searchString: string) {
+    this.params = {...this.params, query: searchString}
   }
 
   select() {
-    this.dialogRef.close(this.selectedRecords[0])
+    if (this.selModel.selected.length > 0)
+      this.dialogRef.close(this.selModel.selected[0])
   }
 
   dblclick(otpr: NsiMass) {
     this.dialogRef.close(otpr)
-  }
-
-  rowsSelected(otprs: NsiMass[]) {
-    this.selectedRecords = otprs;
   }
 }

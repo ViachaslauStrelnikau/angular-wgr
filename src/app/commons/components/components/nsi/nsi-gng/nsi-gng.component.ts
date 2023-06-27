@@ -3,6 +3,7 @@ import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
 import {NsiGng} from "../model/nsi-gng.model";
 import {MatRadioChange} from "@angular/material/radio";
 import {Column} from "../../table/model/column.model";
+import {SelectionModel} from "@angular/cdk/collections";
 
 @Component({
   selector: 'app-nsi-gng',
@@ -10,13 +11,12 @@ import {Column} from "../../table/model/column.model";
   styleUrls: ['./nsi-gng.component.css']
 })
 export class NsiGngComponent {
-  selectedRecords: NsiGng[] = [];
-
   url = '/Nsi_gng_view.do'
   params = {"page": 1, "start": 0, "limit": 50, query: ""}
   selectedLang = 'pl'
   selectedLangs = []
   columns: Column[] = [];
+  selModel = new SelectionModel<NsiGng>(false, [], true)
 
   private columnsSetUp() {
     this.columns = [
@@ -25,7 +25,11 @@ export class NsiGngComponent {
     ]
     switch (this.selectedLang) {
       case 'pl':
-        this.columns.push({name: 'headerNamePl', dataIndex: 'namePl', width: 20}, {name: 'headerUwagi', dataIndex: 'uwagi', width: 20});
+        this.columns.push({name: 'headerNamePl', dataIndex: 'namePl', width: 20}, {
+          name: 'headerUwagi',
+          dataIndex: 'uwagi',
+          width: 20
+        });
         break;
       case 'de':
         this.columns.push({name: 'headerNameDe', dataIndex: 'nameDe', width: 20});
@@ -56,15 +60,12 @@ export class NsiGngComponent {
   }
 
   select() {
-    this.selectAndExit(this.selectedRecords[0]);
+    if (this.selModel.selected.length > 0)
+      this.selectAndExit(this.selModel.selected[0]);
   }
 
   dblclick(rec: NsiGng) {
     this.selectAndExit(rec);
-  }
-
-  rowsSelected(recordes: NsiGng[]) {
-    this.selectedRecords = recordes;
   }
 
   selectAndExit(record: NsiGng) {

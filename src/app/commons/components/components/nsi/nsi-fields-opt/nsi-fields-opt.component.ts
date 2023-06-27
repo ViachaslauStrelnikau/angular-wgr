@@ -3,6 +3,7 @@ import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
 import {NsiFieldOpts} from "../model/nsi-field-opts.model";
 import {Column} from "../../table/model/column.model";
 import {Icons} from "../../../../icons";
+import {SelectionModel} from "@angular/cdk/collections";
 
 @Component({
   selector: 'app-nsi-fields-opt',
@@ -10,9 +11,6 @@ import {Icons} from "../../../../icons";
   styleUrls: ['./nsi-fields-opt.component.css']
 })
 export class NsiFieldsOptComponent {
-
-  selectedRecords: NsiFieldOpts[] = [];
-
   url = '/Nsi_fieldsOpt_view.do'
   params = {"page": 1, "start": 0, "limit": 50, query: "",type:9}
   readonly icons=Icons;
@@ -24,6 +22,7 @@ export class NsiFieldsOptComponent {
     {name: 'headerName2', dataIndex: 'nsiFDsc2', width: 20},
     {name: 'headerName3', dataIndex: 'nsiFDsc3', width: 20}
   ];
+  selModel= new SelectionModel<NsiFieldOpts>(false,[],true)
 
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: string, private dialogRef: MatDialogRef<NsiFieldsOptComponent>) {
@@ -35,15 +34,11 @@ export class NsiFieldsOptComponent {
   }
 
   select() {
-    this.dialogRef.close(this.selectedRecords[0])
+    this.dialogRef.close(this.selModel.selected[0])
   }
 
   dblclick(rec: NsiFieldOpts) {
     this.dialogRef.close(rec)
-  }
-
-  rowsSelected(recordes: NsiFieldOpts[]) {
-    this.selectedRecords = recordes;
   }
 
 }

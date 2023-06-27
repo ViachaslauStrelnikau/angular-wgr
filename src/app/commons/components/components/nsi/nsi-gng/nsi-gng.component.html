@@ -28,13 +28,13 @@
     totalProperty="total"
     fetchMethod="post"
     [params]="params"
-    (selectedRowsEmmiter)="rowsSelected($event)"
+    [selModel]="selModel"
     (dblclickTable)="dblclick($event)"
   ></app-table>
   <!--  Кнопки управления диалогом-->
   <div mat-dialog-actions style="float: right;">
     <button mat-raised-button (click)="select()"
-            [disabled]="selectedRecords.length===0">
+            [disabled]="selModel.selected.length===0">
       <mat-icon [svgIcon]="'select'"></mat-icon>
       !Выбрать
     </button>

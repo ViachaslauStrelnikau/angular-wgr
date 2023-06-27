@@ -2,6 +2,7 @@ import {Component, Inject} from '@angular/core';
 import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
 import {NsiManagement} from "../model/nsi-management.model";
 import {Column} from "../../table/model/column.model";
+import {SelectionModel} from "@angular/cdk/collections";
 
 @Component({
   selector: 'app-nsi-managment',
@@ -9,8 +10,6 @@ import {Column} from "../../table/model/column.model";
   styleUrls: ['./nsi-managment.component.css']
 })
 export class NsiManagementComponent {
-  selectedRecords: NsiManagement[] = [];
-
   url = '/Nsi_management_view.do'
   params = {"page": 1, "start": 0, "limit": 50, query: ""}
   columns: Column[] = [
@@ -20,24 +19,23 @@ export class NsiManagementComponent {
     {name: 'headerCountry', dataIndex: 'countryname', width: 20},
     {name: 'managName', dataIndex: 'managName', width: 20}
   ];
+  selModel = new SelectionModel<NsiManagement>(false, [], true)
 
   constructor(
-    @Inject(MAT_DIALOG_DATA) public data: string,  private dialogRef: MatDialogRef<NsiManagementComponent>) {
-    this.params={...this.params,query:data}
+    @Inject(MAT_DIALOG_DATA) public data: string, private dialogRef: MatDialogRef<NsiManagementComponent>) {
+    this.params = {...this.params, query: data}
   }
-  onSearch(searchString:string){
-    this.params={...this.params,query:searchString}
+
+  onSearch(searchString: string) {
+    this.params = {...this.params, query: searchString}
   }
 
   select() {
-    this.dialogRef.close(this.selectedRecords[0])
+    if (this.selModel.selected.length > 0)
+      this.dialogRef.close(this.selModel.selected[0])
   }
 
   dblclick(rec: NsiManagement) {
     this.dialogRef.close(rec)
-  }
-
-  rowsSelected(recordes: NsiManagement[]) {
-    this.selectedRecords = recordes;
   }
 }

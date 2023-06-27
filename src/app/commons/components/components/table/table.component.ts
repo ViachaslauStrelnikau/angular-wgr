@@ -64,9 +64,7 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   //Заголовок таблицы
   @Input()
   title = ''
-  //выбранные строки
-  // @Input()
-  // selectedRows: MatRowDef<any>[] = [];
+
   // Показывать заголовок колонок таблицы
   @Input()
   showHeader: boolean = true;
@@ -86,9 +84,9 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   @Input()
   noDataMsg = ' No data';
 
-  // Строка выбрана
-  @Output()
-  selectedRowsEmmiter: EventEmitter<any[]> = new EventEmitter<any[]>();
+  // // Строка выбрана
+  // @Output()
+  // selectedRowsEmmiter: EventEmitter<any[]> = new EventEmitter<any[]>();
   //Двойной счелчек по строке
   @Output()
   dblclickTable: EventEmitter<any> = new EventEmitter<any>();
@@ -148,7 +146,7 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
 
     // this.selectedRows = [row];
 
-    this.selectedRowsEmmiter.next(this.selModel.selected);
+    // this.selectedRowsEmmiter.next(this.selModel.selected);
   }
 
   /**
@@ -193,7 +191,7 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
       // this.selectedRows = [row];
     }
 
-    this.selectedRowsEmmiter.next(this.selModel.selected);
+    // this.selectedRowsEmmiter.next(this.selModel.selected);
   }
 
   ngAfterViewInit(): void {
