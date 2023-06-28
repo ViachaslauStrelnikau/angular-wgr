@@ -25,6 +25,7 @@ export class ColumnSorterComponent implements OnInit {
 
   onHideShowColumn(column: Column, event: Event) {
     event.stopPropagation();
+    event.preventDefault();
     column.hidden = !column.hidden;
     this.columnsHideShowSort.emit(this.columns);
   }

@@ -57,14 +57,30 @@
       </tr>
     </table>
   </div>
+  <button style="width: 0!important;height: 0!important;" [mat-menu-trigger-for]="columnMenu"></button>
   <!--  Управление страницами-->
-  <mat-paginator #paginator *ngIf="showPaginator"
+  <mat-paginator
+    appCustomPagginator (settingsClick)="onSettings($event)"
+    #paginator *ngIf="showPaginator"
                  [pageIndex]="currentPage"
                  [pageSize]="pageSize"
                  [pageSizeOptions]="paginatorOptions"
                  showFirstLastButtons="true"
                  aria-label="Select page">
   </mat-paginator>
+
+  <mat-menu #columnMenu="matMenu">
+    <div cdkDropList [cdkDropListData]="columns" (cdkDropListDropped)="drop($event)">
+
+      <div mat-menu-item *ngFor="let column of columns"
+           (click)="onHideShowColumn(column,$event)" cdkDrag>
+        <mat-checkbox
+          [checked]=!column.hidden>
+        </mat-checkbox>
+        <mat-label class="menu-label">{{column.name}}</mat-label>
+      </div>
+    </div>
+  </mat-menu>
 </div>
 <div class="spinner-div" *ngIf="dataSource.loading">
   <mat-progress-spinner class="spinner" mode="indeterminate"></mat-progress-spinner>

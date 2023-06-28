@@ -19,6 +19,8 @@ import {Column} from "./model/column.model";
 import {MatDialog} from "@angular/material/dialog";
 import {SelectionModel} from "@angular/cdk/collections";
 import {animate, style, transition, trigger} from "@angular/animations";
+import {CdkDragDrop, moveItemInArray} from "@angular/cdk/drag-drop";
+import {MatMenuTrigger} from "@angular/material/menu";
 
 @Component({
   selector: 'app-table',
@@ -27,8 +29,8 @@ import {animate, style, transition, trigger} from "@angular/animations";
   animations: [
     trigger('drawRow', [
       transition(':enter', [
-        style({ opacity: 0, transform: 'translateX(-100%)' }),
-        animate('250ms ease-out', style({ opacity: 1, transform: 'translateX(0)' }))
+        style({opacity: 0, transform: 'translateX(-100%)'}),
+        animate('250ms ease-out', style({opacity: 1, transform: 'translateX(0)'}))
       ])
     ])
   ]
@@ -38,6 +40,8 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   @ViewChild(MatSort) sort!: MatSort;
   @ViewChild(MatTable) table!: MatTable<TableItem>;
   @ViewChild(MatTable, {read: ElementRef}) private matTableRef!: ElementRef;
+  @ViewChild(MatMenuTrigger)
+  settingMenu!: MatMenuTrigger
 
   // выбранные записи
   @Input()
@@ -232,7 +236,7 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   initDisplayedColumns() {
     this.displayedColumns = [];
     this.columns.forEach((column, index) => {
-      if(!column.hidden)
+      if (!column.hidden)
         this.displayedColumns.push(column['dataIndex']);
     });
   }
@@ -348,8 +352,36 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   }
 
   onColumnHideShowSort(columns: Column[]) {
-    this.columns=columns;
+    this.columns = columns;
     this.initDisplayedColumns();
 
   }
+
+  onSettings(event:Event) {
+    event.preventDefault();
+    event.stopPropagation();
+    console.log('settings',this.settingMenu)
+    // const menu = this.el.nativeElement.querySelector('.my-menu');
+    // this.renderer.addClass(this.settingMenu, 'mat-menu-before');
+    // @ts-ignore
+
+    // const menu = this.settingMenu._elementRef.nativeElement;
+    // this.renderer.addClass(menu, 'mat-menu-before-show');
+    this.settingMenu.openMenu();
+  }
+
+  onHideShowColumn(column: Column, event: Event) {
+    event.stopPropagation();
+    event.preventDefault()
+    column.hidden = !column.hidden;
+    this.initDisplayedColumns();
+
+  }
+
+  drop(event: CdkDragDrop<Column | any>) {
+    console.log('drop', event)
+    moveItemInArray(this.columns, event.previousIndex, event.currentIndex);
+    this.initDisplayedColumns();
+  }
+
 }

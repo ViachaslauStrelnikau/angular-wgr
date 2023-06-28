@@ -29,6 +29,8 @@ import {VagonFormTableComponent} from "./components/tables/vagon-form-table/vago
 import { NsiComponentContainerComponent } from './components/nsi/nsi-component-container/nsi-component-container.component';
 import { ColumnSorterComponent } from './components/table/column-sorter/column-sorter.component';
 import {DragDropModule} from "@angular/cdk/drag-drop";
+import {DirectivesModule} from "../../directives/directives.module";
+import { CustomPagginatorDirective } from './components/table/custom-pagginator-directive/custom-pagginator.directive';
 
 
 @NgModule({
@@ -58,13 +60,15 @@ import {DragDropModule} from "@angular/cdk/drag-drop";
     VagonFormTableComponent,
     NsiComponentContainerComponent,
     ColumnSorterComponent,
+    CustomPagginatorDirective,
   ],
   imports: [
     CommonModule,
     MaterialModule,
     TranslateModule,
     FormsModule,
-    DragDropModule
+    DragDropModule,
+    DirectivesModule
   ],
   exports: [
     LangComboComponent,
