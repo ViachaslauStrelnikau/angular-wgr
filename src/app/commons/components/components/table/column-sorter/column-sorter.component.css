@@ -8,11 +8,13 @@
 }
 .menu-button{
   width: 20px;
+  height: 20px;
   margin-right: 5px;
   margin-top: -10px;
   background-color: lightgray;
   border: 1px solid rgba(128, 128, 128, 0);
-  padding-bottom: 10px;
+  padding-bottom: 15px;
+  padding-right: 4px;
 }
 .cdk-drag-preview {
   box-sizing: border-box;

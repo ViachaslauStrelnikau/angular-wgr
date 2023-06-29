@@ -57,7 +57,10 @@
       </tr>
     </table>
   </div>
-  <button style="width: 0!important;height: 0!important;" [mat-menu-trigger-for]="columnMenu"></button>
+<!--  скрытая кнопка для вывода меню столбцов-->
+<div style="width: 100%;align-items: center;display: flex; justify-content: center;height: 0">
+  <button disabled="disabled" style="height: 0;border: 0" [mat-menu-trigger-for]="columnMenu" ></button>
+</div>
   <!--  Управление страницами-->
   <mat-paginator
     appCustomPagginator (settingsClick)="onSettings($event)"
@@ -69,9 +72,8 @@
                  aria-label="Select page">
   </mat-paginator>
 
-  <mat-menu #columnMenu="matMenu">
+  <mat-menu #columnMenu="matMenu" xPosition="after" yPosition="above">
     <div cdkDropList [cdkDropListData]="columns" (cdkDropListDropped)="drop($event)">
-
       <div mat-menu-item *ngFor="let column of columns"
            (click)="onHideShowColumn(column,$event)" cdkDrag>
         <mat-checkbox

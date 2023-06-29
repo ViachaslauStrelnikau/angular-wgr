@@ -299,7 +299,7 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
         }
       }
     });
-    this.resizableMouseup = this.renderer.listen('document', 'mouseup', (event) => {
+    this.resizableMouseup = this.renderer.listen('document', 'mouseup', () => {
       if (this.pressed) {
         this.pressed = false;
         this.currentResizeIndex = -1;
@@ -346,7 +346,6 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   }
 
   ngAfterViewChecked() {
-    // console.log('ngAfterViewChecked');
     if (!this.columnWidthInited && this.setColumnsWidth())
       this.columnWidthInited = true;
   }
@@ -360,13 +359,6 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   onSettings(event:Event) {
     event.preventDefault();
     event.stopPropagation();
-    console.log('settings',this.settingMenu)
-    // const menu = this.el.nativeElement.querySelector('.my-menu');
-    // this.renderer.addClass(this.settingMenu, 'mat-menu-before');
-    // @ts-ignore
-
-    // const menu = this.settingMenu._elementRef.nativeElement;
-    // this.renderer.addClass(menu, 'mat-menu-before-show');
     this.settingMenu.openMenu();
   }
 
