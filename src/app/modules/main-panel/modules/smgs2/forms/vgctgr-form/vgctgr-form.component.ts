@@ -1,7 +1,7 @@
 import {Component, Inject, OnInit} from '@angular/core';
 import {VgctgrService} from "./vgctgr.service";
 import {Smgs2Service} from "../../smgs2-form/smgs2.service";
-import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
+import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog";
 import {CimSmgsCarlist} from "../../../../../../model/docs/cimsmgs-carlist.model";
 
 @Component({
@@ -67,4 +67,14 @@ export class VgctgrFormComponent implements OnInit {
     // console.log(this.vgctgrService.data);
     this.dialogRef.close(this.vgctgrService.data);
   }
+}
+
+export function openVgctgrFormDialog(dialog: MatDialog, data: CimSmgsCarlist[]) {
+  let dialogRef = dialog.open(VgctgrFormComponent, {
+    width: '1200px',
+    height: '95%',
+    disableClose: true,
+    data: data
+  });
+  return dialogRef.afterClosed();
 }

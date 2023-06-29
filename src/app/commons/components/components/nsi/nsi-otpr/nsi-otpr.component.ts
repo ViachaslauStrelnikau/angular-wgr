@@ -1,6 +1,6 @@
 import {Component, Inject} from '@angular/core';
 import {NsiOtpr} from "../model/nsi-otpr.model";
-import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
+import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog";
 import {Column} from "../../table/model/column.model";
 import {SelectionModel} from "@angular/cdk/collections";
 
@@ -33,22 +33,32 @@ export class NsiOtprComponent {
     {name: 'headerDopInfo', dataIndex: 'dop_info', width: 10},
     {name: 'headerINN', dataIndex: 'g_2inn', width: 10}
   ];
-  selModel= new SelectionModel<NsiOtpr>(false,[], true)
+  selModel = new SelectionModel<NsiOtpr>(false, [], true)
 
   constructor(
-    @Inject(MAT_DIALOG_DATA) public data: string,  private dialogRef: MatDialogRef<NsiOtprComponent>) {
-    this.params={...this.params,query:data}
+    @Inject(MAT_DIALOG_DATA) public data: string, private dialogRef: MatDialogRef<NsiOtprComponent>) {
+    this.params = {...this.params, query: data}
   }
-  onSearch(searchString:string){
-    this.params={...this.params,query:searchString}
+
+  onSearch(searchString: string) {
+    this.params = {...this.params, query: searchString}
   }
 
   select() {
-    if(this.selModel.selected.length>0)
+    if (this.selModel.selected.length > 0)
       this.dialogRef.close(this.selModel.selected[0])
   }
 
   dblclick(otpr: NsiOtpr) {
     this.dialogRef.close(otpr)
   }
+}
+
+export function openNsiOtprSelectDialof(dialog: MatDialog, data: string | undefined) {
+  let dialogRef = dialog.open(NsiOtprComponent, {
+    width: '90%',
+    height: '80%',
+    data: data ? data : ''
+  });
+  return dialogRef.afterClosed();
 }

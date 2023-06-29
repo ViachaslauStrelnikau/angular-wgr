@@ -7,7 +7,9 @@ import {MatDialog} from "@angular/material/dialog";
 import * as moment from "moment";
 import {Moment} from "moment";
 import {CimSmgsDocs} from "../../../../../../../model/docs/cimsmgs-docs";
-import {NsiFieldsOptComponent} from "../../../../../../../commons/components/components/nsi/nsi-fields-opt/nsi-fields-opt.component";
+import {
+  openNsiDieldOptSelectDialog
+} from "../../../../../../../commons/components/components/nsi/nsi-fields-opt/nsi-fields-opt.component";
 import {NsiFieldOpts} from "../../../../../../../commons/components/components/nsi/model/nsi-field-opts.model";
 
 @Component({
@@ -16,7 +18,8 @@ import {NsiFieldOpts} from "../../../../../../../commons/components/components/n
   styleUrls: ['./g24-details.component.css'],
   providers: [
     {provide: DateAdapter, useClass: MomentDateAdapter, deps: [MAT_DATE_LOCALE]},
-    {provide: MAT_DATE_FORMATS, useValue: {
+    {
+      provide: MAT_DATE_FORMATS, useValue: {
         parse: {
           dateInput: 'DD.MM.YY',
         },
@@ -30,7 +33,7 @@ import {NsiFieldOpts} from "../../../../../../../commons/components/components/n
 export class G24DetailsComponent implements OnInit, OnDestroy {
   doc: CimSmgsDocs = new CimSmgsDocs();
   docSub: Subscription | undefined;
-  date:Moment|undefined
+  date: Moment | undefined
 
   constructor(public g24FormService: G24FormService,
               private dialog: MatDialog
@@ -44,23 +47,17 @@ export class G24DetailsComponent implements OnInit, OnDestroy {
         if (node && node.dataDocs) {
           this.doc = node.dataDocs;
           // формируем дату в проксиобъект, так как в основном объекте дата текст
-          if(this.doc.dat)
-            this.date=moment(this.doc.dat,'DD.MM.YY');
+          if (this.doc.dat)
+            this.date = moment(this.doc.dat, 'DD.MM.YY');
         }
       }
     )
   }
 
   selectFieldOpt() {
-    let dialogRef = this.dialog.open(NsiFieldsOptComponent, {
-      width: '80%',
-      height: '90%',
-      data: ''
-    });
-    dialogRef.afterClosed().subscribe(
+    openNsiDieldOptSelectDialog(this.dialog, '').subscribe(
       (value: NsiFieldOpts) => {
         if (value) {
-          // console.log('value', value)
           this.doc.ncas = value.nsiFNcas;
           this.doc.text = value.nsiFDesc;
         }

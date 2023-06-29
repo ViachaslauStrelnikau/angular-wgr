@@ -1,26 +1,35 @@
 import {Component, Input, OnInit} from '@angular/core';
 import {FormControl, FormGroup, Validators} from "@angular/forms";
 import {Smgs2Service} from "./smgs2.service";
-import {DateAdapter, ErrorStateMatcher, MAT_DATE_FORMATS, MAT_DATE_LOCALE, ShowOnDirtyErrorStateMatcher} from "@angular/material/core";
+import {
+  DateAdapter,
+  ErrorStateMatcher,
+  MAT_DATE_FORMATS,
+  MAT_DATE_LOCALE,
+  ShowOnDirtyErrorStateMatcher
+} from "@angular/material/core";
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {MatDialog} from "@angular/material/dialog";
-import {G1formComponent} from "../forms/g1form/g1form.component";
-
-import {G4formComponent} from "../forms/g4form/g4form.component";
-import {G22formComponent} from "../forms/g22form/g22form.component";
-import {G6formComponent} from "../forms/g6form/g6form.component";
-import {G23formComponent} from "../forms/g23form/g23form.component";
-import {PlombsFormComponent} from "../forms/plombs-form/plombs-form.component";
-import {G24formComponent} from "../forms/g24form/g24form.component";
-import {VgctgrFormComponent} from "../forms/vgctgr-form/vgctgr-form.component";
+import {openG1formDialog} from "../forms/g1form/g1form.component";
+import {openG4formDialog} from "../forms/g4form/g4form.component";
+import {openG22formDialog} from "../forms/g22form/g22form.component";
+import {openG6formDialog} from "../forms/g6form/g6form.component";
+import {openg23formDialog} from "../forms/g23form/g23form.component";
+import {openPlombsForm} from "../forms/plombs-form/plombs-form.component";
+import {openG24formDialog} from "../forms/g24form/g24form.component";
+import {openVgctgrFormDialog} from "../forms/vgctgr-form/vgctgr-form.component";
 import * as moment from "moment";
 import {CimSmgs} from "../../../../../model/docs/cimsmgs";
 import {Button} from "../../../../../model/Button.model";
 import {Smgs2G1Model} from "../../../../../model/docs/smgs2-g1.model";
 import {Smgs2G4Model} from "../../../../../model/docs/smgs2-g4.model";
-import {NsiMassesComponent} from "../../../../../commons/components/components/nsi/nsi-masses/nsi-masses.component";
+import {
+  openNsiMassesSelectDialog
+} from "../../../../../commons/components/components/nsi/nsi-masses/nsi-masses.component";
 import {NsiMass} from "../../../../../commons/components/components/nsi/model/nsi-mass.model";
-import {NsiStaComponent} from "../../../../../commons/components/components/nsi/nsi-sta/nsi-sta.component";
+import {
+  openNsiStaSelectDialog
+} from "../../../../../commons/components/components/nsi/nsi-sta/nsi-sta.component";
 import {NsiSta} from "../../../../../commons/components/components/nsi/model/nsi-sta.model";
 import {CimSmgsGruz} from "../../../../../model/docs/cimsmgs-gruz.model";
 import {CimSmgsCarlist} from "../../../../../model/docs/cimsmgs-carlist.model";
@@ -53,21 +62,28 @@ import {Observable} from "rxjs";
     }
   ]
 })
-export class Smgs2FormComponent implements OnInit, CanComponentDeactivate{
+export class Smgs2FormComponent implements OnInit, CanComponentDeactivate {
 
   form!: FormGroup;
   @Input()
   dataObj: CimSmgs = new CimSmgs()
   buttons: Button[] = [
-    {text: '!Ведомость',iconCls:Icons.DOCUMENT, class: 'medium-button',menu:[
-        {text: '!Вагонная',iconCls:Icons.WAGON, class: 'medium-button'},
-        {text: '!Контейнерная',iconCls:Icons.CONTAINER, class: 'medium-button'}
-      ]},
-    {text: '!Сохранить',iconCls:Icons.SAVE,  handler: this.saveSmgs.bind(this), class: 'medium-button'},
-    {text: '!Сохранить и выйти',iconCls:Icons.SAVE, handler: this.saveExit.bind(this), class: 'medium-button'},
-    {text: '!Сохранить и печать',iconCls:Icons.SAVE_PDF, handler: this.saveSmgs.bind(this), class: 'medium-button'},
-    {text: '!Сохранить и предпросморт',iconCls:Icons.SAVE_PDF,  handler: this.saveAndPreview.bind(this), class: 'medium-button'},
-    {text: '!Закрыть',iconCls:Icons.DELETE,  handler: this.exit.bind(this), class: 'medium-button'}
+    {
+      text: '!Ведомость', iconCls: Icons.DOCUMENT, class: 'medium-button', menu: [
+        {text: '!Вагонная', iconCls: Icons.WAGON, class: 'medium-button'},
+        {text: '!Контейнерная', iconCls: Icons.CONTAINER, class: 'medium-button'}
+      ]
+    },
+    {text: '!Сохранить', iconCls: Icons.SAVE, handler: this.saveSmgs.bind(this), class: 'medium-button'},
+    {text: '!Сохранить и выйти', iconCls: Icons.SAVE, handler: this.saveExit.bind(this), class: 'medium-button'},
+    {text: '!Сохранить и печать', iconCls: Icons.SAVE_PDF, handler: this.saveSmgs.bind(this), class: 'medium-button'},
+    {
+      text: '!Сохранить и предпросморт',
+      iconCls: Icons.SAVE_PDF,
+      handler: this.saveAndPreview.bind(this),
+      class: 'medium-button'
+    },
+    {text: '!Закрыть', iconCls: Icons.DELETE, handler: this.exit.bind(this), class: 'medium-button'}
   ]
 
   constructor(private smgs2Service: Smgs2Service, public dialog: MatDialog, private route: ActivatedRoute) {
@@ -76,17 +92,17 @@ export class Smgs2FormComponent implements OnInit, CanComponentDeactivate{
   ngOnInit(): void {
     this.route.params.subscribe(
       (params: Params) => {
-        this.smgs2Service.params["smgs.hid"]=params['smgsHid'];
-        this.smgs2Service.params["smgs.packDoc.hid"]=params['packHid'];
+        this.smgs2Service.params["smgs.hid"] = params['smgsHid'];
+        this.smgs2Service.params["smgs.packDoc.hid"] = params['packHid'];
         this.smgs2Service.getSmgs().subscribe(
           {
-            next:value => {
+            next: value => {
               console.log(value['doc'])
               this.dataObj = value.doc;
               this.dataObj.type = 12;
               this.dataObj.docType1 = 7;
             },
-            error:error => {
+            error: error => {
               //Todo error handling
               console.log(error);
             }
@@ -168,15 +184,8 @@ export class Smgs2FormComponent implements OnInit, CanComponentDeactivate{
    */
   g1change() {
     let dat = Object.assign(new Smgs2G1Model(), this.dataObj);
-    // console.log(dat);
-    let dialogRef = this.dialog.open(G1formComponent, {
-      width: '600px',
-      height: '90%',
-      data: dat
-    });
-    dialogRef.afterClosed().subscribe(
+    openG1formDialog(this.dialog, dat).subscribe(
       value => {
-        // console.log('g1change', value);
         if (value) {
           // @ts-ignore
           Object.keys(value).map(key => this.dataObj[key] = value[key]);
@@ -192,16 +201,8 @@ export class Smgs2FormComponent implements OnInit, CanComponentDeactivate{
    */
   g4change() {
     let dat = Object.assign(new Smgs2G4Model(), this.dataObj);
-    // console.log(dat);
-    let dialogRef = this.dialog.open(G4formComponent, {
-      width: '600px',
-      height: '90%',
-      data: dat
-    });
-
-    dialogRef.afterClosed().subscribe(
+    openG4formDialog(this.dialog, dat).subscribe(
       value => {
-        // console.log('g4change', value);
         if (value) {
           // @ts-ignore
           Object.keys(value).map(key => this.dataObj[key] = value[key]);
@@ -216,14 +217,8 @@ export class Smgs2FormComponent implements OnInit, CanComponentDeactivate{
    * Выводим окно изменения г.6
    */
   g6change() {
-    let dialogRef = this.dialog.open(G6formComponent, {
-      width: '600px',
-      height: '70%',
-      data: [...this.dataObj.cimSmgsDocses13]
-    });
-    dialogRef.afterClosed().subscribe(
+    openG6formDialog(this.dialog, [...this.dataObj.cimSmgsDocses13]).subscribe(
       value => {
-        // console.log('g6change', value);
         if (value) {
           this.dataObj.cimSmgsDocses13 = [...value];
           this.setDisplayedFieldG6();
@@ -236,13 +231,7 @@ export class Smgs2FormComponent implements OnInit, CanComponentDeactivate{
    * Выводим окно изменения г.15
    */
   g15change() {
-    let dat = this.dataObj.cimSmgsCarLists;
-    let dialogRef = this.dialog.open(VgctgrFormComponent, {
-      width: '1200px',
-      height: '95%',
-      data: dat
-    });
-    dialogRef.afterClosed().subscribe(
+    openVgctgrFormDialog(this.dialog, this.dataObj.cimSmgsCarLists).subscribe(
       value => {
         if (value)
           this.dataObj.cimSmgsCarLists = value;
@@ -272,68 +261,46 @@ export class Smgs2FormComponent implements OnInit, CanComponentDeactivate{
    * Выводим окно изменения г.21
    */
   g21change() {
-    let dat = this.form.get('gs_48')?.value
-    let dialogRef = this.dialog.open(NsiMassesComponent, {
-      width: '600px',
-      height: '90%',
-      data: dat
-    });
-    dialogRef.afterClosed().subscribe(
-      (value: NsiMass) => {
-        if (value)
-          this.form.patchValue({'gs_48': value.massName})
-      }
-    )
+    openNsiMassesSelectDialog(this.dialog, this.form.get('gs_48')?.value)
+      .subscribe(
+        (value: NsiMass) => {
+          if (value)
+            this.form.patchValue({'gs_48': value.massName})
+        }
+      )
   }
 
   /**
    * Выводим окно изменения г.19
    */
   plombsChange() {
-    let dat = this.dataObj.cimSmgsCarLists;
-    let dialogRef = this.dialog.open(PlombsFormComponent, {
-      width: '800px',
-      height: '80%',
-      data: dat
-    });
-    dialogRef.afterClosed().subscribe(
-      value => {
-        if (value)
-          this.dataObj.cimSmgsCarLists = value;
-      }
-    )
+    openPlombsForm(this.dialog, this.dataObj.cimSmgsCarLists)
+      .subscribe(
+        value => {
+          if (value)
+            this.dataObj.cimSmgsCarLists = value;
+        }
+      )
   }
 
   /**
    * Выводим окно изменения г.22 Перевозчики
    */
   g22change() {
-    let dat = [...this.dataObj.cimSmgsPerevoz]
-    let dialogRef = this.dialog.open(G22formComponent, {
-      width: '600px',
-      minHeight:'500px',
-      height: '60%',
-      data: dat
-    });
-    dialogRef.afterClosed().subscribe(
-      value => {
-        if (value)
-          this.dataObj.cimSmgsPerevoz = [...value];
-      }
-    )
+    openG22formDialog(this.dialog, [...this.dataObj.cimSmgsPerevoz])
+      .subscribe(
+        value => {
+          if (value)
+            this.dataObj.cimSmgsPerevoz = [...value];
+        }
+      )
   }
 
   /**
    * Выводим окно изменения г.22 Уплата провозных пошлин
    */
   g23change() {
-    let dat = [...this.dataObj.cimSmgsPlatels]
-    let dialogRef = this.dialog.open(G23formComponent, {
-      width: '600px',
-      height: '93%',
-      data: dat
-    });
-    dialogRef.afterClosed().subscribe(
+    openg23formDialog(this.dialog, [...this.dataObj.cimSmgsPlatels]).subscribe(
       value => {
         if (value)
           this.dataObj.cimSmgsPlatels = [...value];
@@ -345,60 +312,43 @@ export class Smgs2FormComponent implements OnInit, CanComponentDeactivate{
    * Выводим окно изменения г.22 Документы
    */
   g24change() {
-    console.log('g24', this.dataObj.cimSmgsCarLists);
-    let dat = this.dataObj.cimSmgsCarLists;
-    let dialogRef = this.dialog.open(G24formComponent, {
-      width: '1200px',
-      height: '80%',
-      data: dat
-    });
-    dialogRef.afterClosed().subscribe(
-      value => {
-        console.log('save', value)
-        if (value) {
-          this.dataObj.cimSmgsCarLists = value;
-          this.setDisplayedFieldG24();
+    openG24formDialog(this.dialog, this.dataObj.cimSmgsCarLists)
+      .subscribe(
+        value => {
+          console.log('save', value)
+          if (value) {
+            this.dataObj.cimSmgsCarLists = value;
+            this.setDisplayedFieldG24();
+          }
         }
-      }
-    )
+      )
   }
 
   /**
    * Выводим окно изменения г.2 Выбор станции отправления
    */
   g2change() {
-    let val=this.form.get('g162r')?.value,
-      dialogRef = this.dialog.open(NsiStaComponent, {
-      width: '90%',
-      height: '80%',
-      data: val?val:''
-    });
-    dialogRef.afterClosed().subscribe(
-      (value: NsiSta) => {
-        // console.log('g2change',value)
-        if (value) {
-          this.form.patchValue({
-            g162r: value.staName,
-            g163r: value.mnamerus,
-            g16_dop_info: (value.staNameEn + ' ' + value.staNameCh),
-            g171: value.managno,
-            g17: value.staNo
-          })
+    openNsiStaSelectDialog(this.dialog, this.form.get('g162r')?.value)
+      .subscribe(
+        (value: NsiSta) => {
+          if (value) {
+            this.form.patchValue({
+              g162r: value.staName,
+              g163r: value.mnamerus,
+              g16_dop_info: (value.staNameEn + ' ' + value.staNameCh),
+              g171: value.managno,
+              g17: value.staNo
+            })
+          }
         }
-      }
-    )
+      )
   }
 
   /**
    * Выводим окно изменения г.5 Выбор станции отправления
    */
   g5change() {
-    let dialogRef = this.dialog.open(NsiStaComponent, {
-      width: '90%',
-      height: '80%',
-      data: this.form.get('g101r')?.value
-    });
-    dialogRef.afterClosed().subscribe(
+    openNsiStaSelectDialog(this.dialog, this.form.get('g101r')?.value).subscribe(
       (value: NsiSta) => {
         // console.log('g5change',value);
         if (value) {
@@ -561,6 +511,7 @@ export class Smgs2FormComponent implements OnInit, CanComponentDeactivate{
     this.prepareDocForSave();
     this.smgs2Service.saveAndPreview(this.dataObj);
   }
+
   /**
    * СОхраняет документ
    */
@@ -568,11 +519,12 @@ export class Smgs2FormComponent implements OnInit, CanComponentDeactivate{
     this.prepareDocForSave();
     this.smgs2Service.saveAndDoNothing(this.dataObj);
   }
-  saveExit(){
+
+  saveExit() {
     this.smgs2Service.saveExit(this.dataObj);
   }
 
-  exit(){
+  exit() {
     this.smgs2Service.exit();
   }
 

@@ -3,7 +3,9 @@ import {VgctgrService} from "../vgctgr.service";
 import {Subscription} from "rxjs";
 import {MatDialog} from "@angular/material/dialog";
 import {CimSmgsDanGruz} from "../../../../../../../model/docs/cimsmgs-dangruz.model";
-import {NsiCargoDanComponent} from "../../../../../../../commons/components/components/nsi/nsi-cargo-dan/nsi-cargo-dan.component";
+import {
+  openNsiCargoDanSelectDialog
+} from "../../../../../../../commons/components/components/nsi/nsi-cargo-dan/nsi-cargo-dan.component";
 import {NsiCargoDan} from "../../../../../../../commons/components/components/nsi/model/nsi-cargo-dan.model";
 
 
@@ -12,41 +14,37 @@ import {NsiCargoDan} from "../../../../../../../commons/components/components/ns
   templateUrl: './vgctgr-dangr-details.component.html',
   styleUrls: ['./vgctgr-dangr-details.component.css']
 })
-export class VgctgrDangrDetailsComponent implements OnInit,OnDestroy {
+export class VgctgrDangrDetailsComponent implements OnInit, OnDestroy {
 
-  constructor(public ctvggrService:VgctgrService,private dialog:MatDialog) {}
+  constructor(public ctvggrService: VgctgrService, private dialog: MatDialog) {
+  }
 
-  value:CimSmgsDanGruz= new CimSmgsDanGruz();
+  value: CimSmgsDanGruz = new CimSmgsDanGruz();
   sub: Subscription | undefined;
 
   ngOnInit(): void {
-    this.sub=this.ctvggrService.selectedItem.subscribe(
+    this.sub = this.ctvggrService.selectedItem.subscribe(
       value => {
-        if(value &&value.dataDanGruz) {
+        if (value && value.dataDanGruz) {
           this.value = value.dataDanGruz;
         }
       }
     )
   }
 
-  focusOutEvent(event:Event){
+  focusOutEvent(event: Event) {
     this.ctvggrService.dataSubject.next(this.ctvggrService.data);
   }
 
   ngOnDestroy(): void {
-    if(this.sub)
+    if (this.sub)
       this.sub.unsubscribe();
   }
 
-  selectDangGr(){
-    let dialogRef = this.dialog.open(NsiCargoDanComponent, {
-      width: '1024px',
-      height: '90%',
-      data: this.value.numOon?this.value.numOon:''
-    });
-    dialogRef.afterClosed().subscribe(
+  selectDangGr() {
+    openNsiCargoDanSelectDialog(this.dialog, this.value.numOon).subscribe(
       (value: NsiCargoDan) => {
-        if(value) {
+        if (value) {
           this.value.carDName = value.carDName;
           this.value.carDNameDe = value.carDNameDe;
           this.value.codDanger = value.codDanger;

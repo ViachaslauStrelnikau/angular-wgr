@@ -1,5 +1,5 @@
 import {Component, Inject} from '@angular/core';
-import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
+import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog";
 import {NsiFieldOpts} from "../model/nsi-field-opts.model";
 import {Column} from "../../table/model/column.model";
 import {Icons} from "../../../../icons";
@@ -12,8 +12,8 @@ import {SelectionModel} from "@angular/cdk/collections";
 })
 export class NsiFieldsOptComponent {
   url = '/Nsi_fieldsOpt_view.do'
-  params = {"page": 1, "start": 0, "limit": 50, query: "",type:9}
-  readonly icons=Icons;
+  params = {"page": 1, "start": 0, "limit": 50, query: "", type: 9}
+  readonly icons = Icons;
 
   columns: Column[] = [
     {name: 'headerCoedEdi', dataIndex: 'nsiFNn', width: 20},
@@ -22,7 +22,7 @@ export class NsiFieldsOptComponent {
     {name: 'headerName2', dataIndex: 'nsiFDsc2', width: 20},
     {name: 'headerName3', dataIndex: 'nsiFDsc3', width: 20}
   ];
-  selModel= new SelectionModel<NsiFieldOpts>(false,[],true)
+  selModel = new SelectionModel<NsiFieldOpts>(false, [], true)
 
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: string, private dialogRef: MatDialogRef<NsiFieldsOptComponent>) {
@@ -40,5 +40,13 @@ export class NsiFieldsOptComponent {
   dblclick(rec: NsiFieldOpts) {
     this.dialogRef.close(rec)
   }
+}
 
+export function openNsiDieldOptSelectDialog(dialog: MatDialog, data: string | undefined) {
+  let dialogRef = dialog.open(NsiFieldsOptComponent, {
+    width: '80%',
+    height: '90%',
+    data: data ? data : ''
+  });
+  return dialogRef.afterClosed();
 }

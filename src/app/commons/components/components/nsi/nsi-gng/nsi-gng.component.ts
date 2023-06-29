@@ -1,5 +1,5 @@
 import {Component, Inject} from '@angular/core';
-import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
+import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog";
 import {NsiGng} from "../model/nsi-gng.model";
 import {MatRadioChange} from "@angular/material/radio";
 import {Column} from "../../table/model/column.model";
@@ -80,4 +80,13 @@ export class NsiGngComponent {
     rec.nameEn = nzgrEu.join("\n");
     this.dialogRef.close(rec);
   }
+}
+
+export function openNsiGngSelectDialog(dialog: MatDialog, data: string | undefined) {
+  let dialogRef = dialog.open(NsiGngComponent, {
+    width: '80%',
+    height: '90%',
+    data: data ? data : ''
+  });
+  return dialogRef.afterClosed();
 }

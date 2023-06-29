@@ -1,5 +1,5 @@
 import {Component, Inject} from '@angular/core';
-import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
+import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog";
 import {NsiUpak} from "../model/nsi-upak.model";
 import {Column} from "../../table/model/column.model";
 import {SelectionModel} from "@angular/cdk/collections";
@@ -36,4 +36,13 @@ export class NsiUpakComponent {
   dblclick(otpr: NsiUpak) {
     this.dialogRef.close(otpr)
   }
+}
+
+export function openNsiUpakSelectDialog(dialog:MatDialog, data:string|undefined){
+  let dialogRef = dialog.open(NsiUpakComponent, {
+    width: '600px',
+    height: '90%',
+    data: data?data:''
+  });
+  return dialogRef.afterClosed()
 }

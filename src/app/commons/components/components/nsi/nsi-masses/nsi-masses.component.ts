@@ -1,9 +1,12 @@
 import {Component, Inject} from '@angular/core';
 
-import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
+import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog";
 import {NsiMass} from "../model/nsi-mass.model";
 import {Column} from "../../table/model/column.model";
 import {SelectionModel} from "@angular/cdk/collections";
+import {
+  PlombsFormComponent
+} from "../../../../../modules/main-panel/modules/smgs2/forms/plombs-form/plombs-form.component";
 
 @Component({
   selector: 'app-nsi-masses',
@@ -36,4 +39,14 @@ export class NsiMassesComponent {
   dblclick(otpr: NsiMass) {
     this.dialogRef.close(otpr)
   }
+}
+
+export function openNsiMassesSelectDialog(dialog: MatDialog, data: string | undefined) {
+  let dialogRef = dialog.open(PlombsFormComponent, {
+    width: '800px',
+    height: '80%',
+    disableClose: true,
+    data: data
+  });
+  return dialogRef.afterClosed();
 }

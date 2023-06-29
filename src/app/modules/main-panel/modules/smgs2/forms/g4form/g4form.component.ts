@@ -4,7 +4,9 @@ import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog
 import {HttpClient, HttpParams} from "@angular/common/http";
 import {Smgs2G4Model} from "../../../../../../model/docs/smgs2-g4.model";
 import {SpinnerService} from "../../../../../../service/spinner.service";
-import {NsiOtprComponent} from "../../../../../../commons/components/components/nsi/nsi-otpr/nsi-otpr.component";
+import {
+  openNsiOtprSelectDialof
+} from "../../../../../../commons/components/components/nsi/nsi-otpr/nsi-otpr.component";
 import {NsiOtpr} from "../../../../../../commons/components/components/nsi/model/nsi-otpr.model";
 import {translitString2ru} from "../../../../../../utils/translit";
 import {environment} from "../../../../../../../environments/environment";
@@ -17,49 +19,58 @@ import {FormControlMaxValuesModel} from "../../../../../../model/form-control/fo
 })
 export class G4formComponent implements OnInit {
 
-  form!:FormGroup
-  fieldMaxLength!:FormControlMaxValuesModel
+  form!: FormGroup
+  fieldMaxLength!: FormControlMaxValuesModel
 
   constructor(@Inject(MAT_DIALOG_DATA) public data: Smgs2G4Model,
               private dialogRef: MatDialogRef<G4formComponent>,
               public dialog: MatDialog,
               private spinnerService: SpinnerService,
               private http: HttpClient
-              ) { }
+  ) {
+  }
 
   ngOnInit(): void {
-    this.fieldMaxLength= new FormControlMaxValuesModel({"g4r":512, "g5_":10, "g45_1":3, "g46r":550, "g48r":32, "g49r":250, "g47_1":10, "g4_dop_info":512, "g5":32, "g_5inn":32});
+    this.fieldMaxLength = new FormControlMaxValuesModel({
+      "g4r": 512,
+      "g5_": 10,
+      "g45_1": 3,
+      "g46r": 550,
+      "g48r": 32,
+      "g49r": 250,
+      "g47_1": 10,
+      "g4_dop_info": 512,
+      "g5": 32,
+      "g_5inn": 32
+    });
     this.form = new FormGroup({
-      "g4r":new FormControl(this.data.g4r,[Validators.maxLength(this.fieldMaxLength['g4r'])]),
-      "g5_":new FormControl(this.data.g5_,[Validators.maxLength(this.fieldMaxLength['g5_'])]),
-      "g45_1":new FormControl(this.data.g45_1,[Validators.maxLength(this.fieldMaxLength['g45_1'])]),
-      "g46r":new FormControl(this.data.g46r,[Validators.maxLength(this.fieldMaxLength['g46r'])]),
-      "g48r":new FormControl(this.data.g48r,[Validators.maxLength(this.fieldMaxLength['g48r'])]),
-      "g49r":new FormControl(this.data.g49r,[Validators.maxLength(this.fieldMaxLength['g49r'])]),
-      "g47_1":new FormControl(this.data.g47_1,[Validators.maxLength(this.fieldMaxLength['g47_1'])]),
-      "g4_dop_info":new FormControl(this.data.g4_dop_info,[Validators.maxLength(this.fieldMaxLength['g4_dop_info'])]),
-      "g5":new FormControl(this.data.g5,[Validators.maxLength(this.fieldMaxLength['g5'])]),
-      "g_5inn":new FormControl(this.data.g_5inn,[Validators.maxLength(this.fieldMaxLength['g_5inn'])])
+      "g4r": new FormControl(this.data.g4r, [Validators.maxLength(this.fieldMaxLength['g4r'])]),
+      "g5_": new FormControl(this.data.g5_, [Validators.maxLength(this.fieldMaxLength['g5_'])]),
+      "g45_1": new FormControl(this.data.g45_1, [Validators.maxLength(this.fieldMaxLength['g45_1'])]),
+      "g46r": new FormControl(this.data.g46r, [Validators.maxLength(this.fieldMaxLength['g46r'])]),
+      "g48r": new FormControl(this.data.g48r, [Validators.maxLength(this.fieldMaxLength['g48r'])]),
+      "g49r": new FormControl(this.data.g49r, [Validators.maxLength(this.fieldMaxLength['g49r'])]),
+      "g47_1": new FormControl(this.data.g47_1, [Validators.maxLength(this.fieldMaxLength['g47_1'])]),
+      "g4_dop_info": new FormControl(this.data.g4_dop_info, [Validators.maxLength(this.fieldMaxLength['g4_dop_info'])]),
+      "g5": new FormControl(this.data.g5, [Validators.maxLength(this.fieldMaxLength['g5'])]),
+      "g_5inn": new FormControl(this.data.g_5inn, [Validators.maxLength(this.fieldMaxLength['g_5inn'])])
     })
   }
-  save(){
+
+  save() {
     this.dialogRef.close(this.form.value);
   }
-  clearForm(){
+
+  clearForm() {
     this.form.reset();
   }
+
   selectPoluch() {
-    let val=this.form.get('g4r')?.value,
-    dialogRef = this.dialog.open(NsiOtprComponent, {
-      width: '90%',
-      height: '80%',
-      data:val?val:''
-    });
-    dialogRef.afterClosed().subscribe(
-      (value:NsiOtpr) => {
+    openNsiOtprSelectDialof(this.dialog, this.form.get('g4r')?.value).subscribe(
+      (value: NsiOtpr) => {
         // console.log('selectPoluch',value)
         // если есть значение, то устанавливаем
-        if(value) {
+        if (value) {
           this.form.patchValue({
             "g4r": value.g1r,
             "g5_": value.g2,
@@ -76,6 +87,7 @@ export class G4formComponent implements OnInit {
       }
     )
   }
+
   translitG4() {
     if (this.form) {
       let str: string[] = [],
@@ -95,7 +107,10 @@ export class G4formComponent implements OnInit {
           .append('start', 0)
           .append('limit', 10);
         this.spinnerService.showSpinner();
-        this.http.post<{ total: number, rows: { anaim: string, krnaim: string }[] }>(environment.baseUrl + '/Nsi_countries_view.do', httpParams,
+        this.http.post<{
+          total: number,
+          rows: { anaim: string, krnaim: string }[]
+        }>(environment.baseUrl + '/Nsi_countries_view.do', httpParams,
           {withCredentials: true})
           .subscribe({
               next: result => {
@@ -142,4 +157,14 @@ export class G4formComponent implements OnInit {
       }
     }
   }
+}
+
+export function openG4formDialog(dialog: MatDialog, data: Smgs2G4Model) {
+  let dialogRef = dialog.open(G4formComponent, {
+    width: '600px',
+    height: '90%',
+    disableClose: true,
+    data: data
+  });
+  return dialogRef.afterClosed();
 }

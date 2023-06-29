@@ -1,8 +1,12 @@
 import {Component, Inject, OnInit} from '@angular/core';
 import {MAT_DIALOG_DATA, MatDialog} from "@angular/material/dialog";
 import {CimSmgsDocs} from "../../../../../../../model/docs/cimsmgs-docs";
-import {FileUploadData} from "../../../../../../../commons/components/components/dialogs/file-upload-dialog/file-upload-data.model";
-import {NsiFieldsOptComponent} from "../../../../../../../commons/components/components/nsi/nsi-fields-opt/nsi-fields-opt.component";
+import {
+  FileUploadData
+} from "../../../../../../../commons/components/components/dialogs/file-upload-dialog/file-upload-data.model";
+import {
+  openNsiDieldOptSelectDialog
+} from "../../../../../../../commons/components/components/nsi/nsi-fields-opt/nsi-fields-opt.component";
 import {NsiFieldOpts} from "../../../../../../../commons/components/components/nsi/model/nsi-field-opts.model";
 
 @Component({
@@ -20,16 +24,11 @@ export class G24FileUploadComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.doc=(<CimSmgsDocs>this.data.object)
+    this.doc = (<CimSmgsDocs>this.data.object)
   }
 
   selectFieldOpt() {
-    let dialogRef = this.dialog.open(NsiFieldsOptComponent, {
-      width: '80%',
-      height: '90%',
-      data: ''
-    });
-    dialogRef.afterClosed().subscribe(
+    openNsiDieldOptSelectDialog(this.dialog, '').subscribe(
       (value: NsiFieldOpts) => {
         if (value) {
           // console.log('value', value)

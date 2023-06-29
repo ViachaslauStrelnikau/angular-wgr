@@ -3,7 +3,9 @@ import {FormArray, FormControl, FormGroup, Validators} from "@angular/forms";
 import {MatTabChangeEvent} from "@angular/material/tabs";
 import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog";
 import {CimSmgsDocs} from "../../../../../../model/docs/cimsmgs-docs";
-import {NsiStaComponent} from "../../../../../../commons/components/components/nsi/nsi-sta/nsi-sta.component";
+import {
+  openNsiStaSelectDialog
+} from "../../../../../../commons/components/components/nsi/nsi-sta/nsi-sta.component";
 import {NsiSta} from "../../../../../../commons/components/components/nsi/model/nsi-sta.model";
 import {FormControlMaxValuesModel} from "../../../../../../model/form-control/form-control-max-values.model";
 
@@ -19,8 +21,6 @@ export class G6formComponent implements OnInit {
 
   selectedTab = 0;
 
-  // data: Smgs2G6Model[] = []
-
   constructor(@Inject(MAT_DIALOG_DATA) public data: CimSmgsDocs[],
               private dialogRef: MatDialogRef<G6formComponent>,
               private dialog: MatDialog
@@ -28,8 +28,6 @@ export class G6formComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // this.data.push({text: '11', text2: '22', text3: '33', text4: '44', sort: 0, hid: 1, code: '1', fieldNum: '12'});
-    // this.data.push({text: '55', text2: '66', text3: '77', text4: '88', sort: 0, hid: 1, code: '1', fieldNum: '12'});
     this.fieldMaxLength = new FormControlMaxValuesModel({'text': 500, 'text2': 240, 'text3': 240, 'text4': 3});
     this.form = new FormGroup({
       cimSmgsDocses13: new FormArray([])
@@ -70,14 +68,8 @@ export class G6formComponent implements OnInit {
 
 
   selectSta() {
-    let currForm = (<FormArray>this.form.controls['cimSmgsDocses13']).at(this.selectedTab),
-      val = currForm.get('text')?.value,
-      dialogRef = this.dialog.open(NsiStaComponent, {
-        width: '90%',
-        height: '80%',
-        data: val ? val : ''
-      });
-    dialogRef.afterClosed().subscribe(
+    let currForm = (<FormArray>this.form.controls['cimSmgsDocses13']).at(this.selectedTab);
+    openNsiStaSelectDialog(this.dialog, currForm.get('text')?.value).subscribe(
       (value: NsiSta) => {
         // console.log('g2change',value)
         if (value) {
@@ -95,4 +87,14 @@ export class G6formComponent implements OnInit {
   save() {
     this.dialogRef.close(this.form.value['cimSmgsDocses13']);
   }
+}
+
+export function openG6formDialog(dialog: MatDialog, data: CimSmgsDocs[]) {
+  let dialogRef = dialog.open(G6formComponent, {
+    width: '600px',
+    height: '70%',
+    disableClose: true,
+    data: data
+  });
+  return dialogRef.afterClosed();
 }

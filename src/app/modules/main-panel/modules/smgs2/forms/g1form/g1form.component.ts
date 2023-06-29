@@ -7,7 +7,9 @@ import {HttpClient, HttpParams} from "@angular/common/http";
 import {SpinnerService} from "../../../../../../service/spinner.service";
 import {translitString2ru} from "../../../../../../utils/translit";
 import {environment} from "../../../../../../../environments/environment";
-import {NsiOtprComponent} from "../../../../../../commons/components/components/nsi/nsi-otpr/nsi-otpr.component";
+import {
+  openNsiOtprSelectDialof
+} from "../../../../../../commons/components/components/nsi/nsi-otpr/nsi-otpr.component";
 import {NsiOtpr} from "../../../../../../commons/components/components/nsi/model/nsi-otpr.model";
 import {FormControlMaxValuesModel} from "../../../../../../model/form-control/form-control-max-values.model";
 
@@ -18,8 +20,6 @@ import {FormControlMaxValuesModel} from "../../../../../../model/form-control/fo
 })
 export class G1formComponent implements OnInit {
 
-  // @Input()
-  // data:Smgs2G1Model=new Smgs2G1Model();
   form!: FormGroup
   fieldMaxLength!:FormControlMaxValuesModel
 
@@ -124,14 +124,7 @@ export class G1formComponent implements OnInit {
   }
 
   selectOtpr() {
-    let val=this.form.get('g1r')?.value;
-
-    let dialogRef = this.dialog.open(NsiOtprComponent, {
-      width: '90%',
-      height: '80%',
-      data:val?val:''
-    });
-    dialogRef.afterClosed().subscribe(
+    openNsiOtprSelectDialof(this.dialog,this.form.get('g1r')?.value).subscribe(
       (value:NsiOtpr) => {
         // console.log('selectOtpr',value)
         this.form.patchValue({
@@ -140,4 +133,13 @@ export class G1formComponent implements OnInit {
       }
     )
   }
+}
+export function openG1formDialog(dialog: MatDialog, model:Smgs2G1Model){
+  let dialogRef = dialog.open(G1formComponent, {
+    width: '600px',
+    height: '90%',
+    disableClose: true,
+    data: model
+  });
+  return dialogRef.afterClosed();
 }

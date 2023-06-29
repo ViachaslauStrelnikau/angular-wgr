@@ -3,9 +3,13 @@ import {FormArray, FormControl, FormGroup, Validators} from "@angular/forms";
 import {MatTabChangeEvent} from "@angular/material/tabs";
 import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog";
 import {CimSmgsPerevoz} from "../../../../../../model/docs/cimSmgsPerevoz";
-import {NsiCarrierComponent} from "../../../../../../commons/components/components/nsi/nsi-carrier/nsi-carrier.component";
+import {
+  openNsiCarrierSelectDialog
+} from "../../../../../../commons/components/components/nsi/nsi-carrier/nsi-carrier.component";
 import {NsiCarrier} from "../../../../../../commons/components/components/nsi/model/nsi-carrier.model";
-import {NsiStaComponent} from "../../../../../../commons/components/components/nsi/nsi-sta/nsi-sta.component";
+import {
+  openNsiStaSelectDialog
+} from "../../../../../../commons/components/components/nsi/nsi-sta/nsi-sta.component";
 import {NsiSta} from "../../../../../../commons/components/components/nsi/model/nsi-sta.model";
 import {FormControlMaxValuesModel} from "../../../../../../model/form-control/form-control-max-values.model";
 
@@ -28,7 +32,16 @@ export class G22formComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.fieldMaxLength= new FormControlMaxValuesModel({'admStBeg':2,'admStEnd':2,'codStBeg':6,'codStEnd':6,'codePer':4,'namPer':80,'stBeg':48,'stEnd':48});
+    this.fieldMaxLength = new FormControlMaxValuesModel({
+      'admStBeg': 2,
+      'admStEnd': 2,
+      'codStBeg': 6,
+      'codStEnd': 6,
+      'codePer': 4,
+      'namPer': 80,
+      'stBeg': 48,
+      'stEnd': 48
+    });
 
     this.form = new FormGroup({
       perevozs: new FormArray([])
@@ -36,7 +49,7 @@ export class G22formComponent implements OnInit {
 
     for (let idx = 0; idx < this.data.length; idx++) {
       // если есть свойство select выбираем эту вкладку как текущую и удаляем свойство
-      if(this.data[idx].select) {
+      if (this.data[idx].select) {
         this.selectedTab = idx;
         delete this.data[idx].select;
       }
@@ -64,16 +77,11 @@ export class G22formComponent implements OnInit {
    * Выбор перевозчика
    */
   selectCarrier() {
-    let currForm = (<FormArray>this.form.controls['perevozs']).at(this.selectedTab),
-      dialogRef = this.dialog.open(NsiCarrierComponent, {
-        width: '720px',
-        height: '90%',
-        data: ''
-      });
-    dialogRef.afterClosed().subscribe((carrier: NsiCarrier) => {
+    let currForm = (<FormArray>this.form.controls['perevozs']).at(this.selectedTab);
+    openNsiCarrierSelectDialog(this.dialog, '').subscribe((carrier: NsiCarrier) => {
       currForm.patchValue({
-        'namPer':carrier.carrNameShort,
-        'codePer':carrier.carrNo
+        'namPer': carrier.carrNameShort,
+        'codePer': carrier.carrNo
       })
     });
   }
@@ -82,16 +90,10 @@ export class G22formComponent implements OnInit {
    * Выбор станция отправления
    */
   selectSta1() {
-    let currForm = (<FormArray>this.form.controls['perevozs']).at(this.selectedTab),
-      val = currForm.get('stBeg')?.value,
-      dialogRef = this.dialog.open(NsiStaComponent, {
-        width: '90%',
-        height: '80%',
-        data: val ? val : ''
-      });
-    dialogRef.afterClosed().subscribe((station: NsiSta) => {
+    let currForm = (<FormArray>this.form.controls['perevozs']).at(this.selectedTab);
+    openNsiStaSelectDialog(this.dialog, currForm.get('stBeg')?.value).subscribe((station: NsiSta) => {
       currForm.patchValue({
-        'stBeg':station.staName
+        'stBeg': station.staName
       })
     });
   }
@@ -100,16 +102,10 @@ export class G22formComponent implements OnInit {
    * Выбор станции назначения
    */
   selectSta2() {
-    let currForm = (<FormArray>this.form.controls['perevozs']).at(this.selectedTab),
-      val = currForm.get('stEnd')?.value,
-      dialogRef = this.dialog.open(NsiStaComponent, {
-        width: '90%',
-        height: '80%',
-        data: val ? val : ''
-      });
-    dialogRef.afterClosed().subscribe((station: NsiSta) => {
+    let currForm = (<FormArray>this.form.controls['perevozs']).at(this.selectedTab);
+    openNsiStaSelectDialog(this.dialog, currForm.get('stEnd')?.value).subscribe((station: NsiSta) => {
       currForm.patchValue({
-        'stEnd':station.staName
+        'stEnd': station.staName
       })
     });
   }
@@ -133,5 +129,16 @@ export class G22formComponent implements OnInit {
     // console.log(this.data);
     this.dialogRef.close(this.form.value['perevozs']);
   }
+}
 
+
+export function openG22formDialog(dialog: MatDialog, data: CimSmgsPerevoz[]) {
+  let dialogRef = dialog.open(G22formComponent, {
+    width: '600px',
+    minHeight: '500px',
+    height: '60%',
+    disableClose: true,
+    data: data
+  });
+  return dialogRef.afterClosed()
 }

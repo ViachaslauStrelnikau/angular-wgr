@@ -1,5 +1,5 @@
 import {Component, Inject} from '@angular/core';
-import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
+import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog";
 import {NsiEtsng} from "../model/nsi-etsng.model";
 import {MatRadioChange} from "@angular/material/radio";
 import {Column} from "../../table/model/column.model";
@@ -12,23 +12,24 @@ import {SelectionModel} from "@angular/cdk/collections";
 })
 export class NsiEtsngComponent {
   url = '/Nsi_etsng_view.do'
-  params = {"page": 1, "start": 0, "limit": 50, query: "",flag:true}
+  params = {"page": 1, "start": 0, "limit": 50, query: "", flag: true}
   columns: Column[] = [
     {name: 'headerCode', dataIndex: 'code', width: 20},
     {name: 'headerName', dataIndex: 'name', width: 20}
   ];
-  selModel= new SelectionModel<NsiEtsng>(false,[],true);
+  selModel = new SelectionModel<NsiEtsng>(false, [], true);
 
   constructor(
-    @Inject(MAT_DIALOG_DATA) public data: string,  private dialogRef: MatDialogRef<NsiEtsngComponent>) {
-    this.params={...this.params,query:data}
+    @Inject(MAT_DIALOG_DATA) public data: string, private dialogRef: MatDialogRef<NsiEtsngComponent>) {
+    this.params = {...this.params, query: data}
   }
-  onSearch(searchString:string){
-    this.params={...this.params,query:searchString}
+
+  onSearch(searchString: string) {
+    this.params = {...this.params, query: searchString}
   }
 
   select() {
-    if(this.selModel.selected.length>0)
+    if (this.selModel.selected.length > 0)
       this.dialogRef.close(this.selModel.selected[0])
   }
 
@@ -36,7 +37,16 @@ export class NsiEtsngComponent {
     this.dialogRef.close(rec)
   }
 
-  onModeChange(event:MatRadioChange){
-    this.params={...this.params,flag: event.value}
+  onModeChange(event: MatRadioChange) {
+    this.params = {...this.params, flag: event.value}
   }
+}
+
+export function openNsiEtsngSelectDialog(dialog: MatDialog, data: string | undefined) {
+  let dialogRef = dialog.open(NsiEtsngComponent, {
+    width: '600px',
+    height: '90%',
+    data: data ? data : ''
+  });
+  return dialogRef.afterClosed()
 }

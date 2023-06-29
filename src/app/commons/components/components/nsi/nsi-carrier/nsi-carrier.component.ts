@@ -1,5 +1,5 @@
 import {Component, Inject} from '@angular/core';
-import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
+import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog";
 import {NsiCarrier} from "../model/nsi-carrier.model";
 import {Column} from "../../table/model/column.model";
 import {SelectionModel} from "@angular/cdk/collections";
@@ -36,4 +36,13 @@ export class NsiCarrierComponent {
   dblclick(rec: NsiCarrier) {
     this.dialogRef.close(rec)
   }
+}
+
+export function openNsiCarrierSelectDialog(dialog:MatDialog, data:string){
+  let dialogRef = dialog.open(NsiCarrierComponent, {
+    width: '720px',
+    height: '90%',
+    data: data
+  });
+  return dialogRef.afterClosed();
 }

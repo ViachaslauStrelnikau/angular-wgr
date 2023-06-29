@@ -1,5 +1,5 @@
 import {Component, Inject} from '@angular/core';
-import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
+import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog";
 import {NsiManagement} from "../model/nsi-management.model";
 import {Column} from "../../table/model/column.model";
 import {SelectionModel} from "@angular/cdk/collections";
@@ -38,4 +38,12 @@ export class NsiManagementComponent {
   dblclick(rec: NsiManagement) {
     this.dialogRef.close(rec)
   }
+}
+export function openNsiManagmentSelectDialog(dialog:MatDialog, data:string|undefined ){
+  let       dialogRef = dialog.open(NsiManagementComponent, {
+    width: '720px',
+    height: '90%',
+    data: data
+  });
+  return dialogRef.afterClosed();
 }

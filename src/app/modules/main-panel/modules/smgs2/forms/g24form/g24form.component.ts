@@ -300,3 +300,15 @@ export class G24formComponent implements OnInit {
     return newDocs;
   }
 }
+
+export function openG24formDialog(dialog:MatDialog, data:CimSmgsCarlist[]){
+
+  let dialogRef = dialog.open(G24formComponent, {
+    width: '1200px',
+    height: '80%',
+    disableClose: true,
+    data: data
+  });
+  return dialogRef.afterClosed()
+
+}

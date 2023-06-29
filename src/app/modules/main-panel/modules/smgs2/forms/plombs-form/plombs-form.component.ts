@@ -3,7 +3,9 @@ import {PlombFormService} from "./plomb-form.service";
 import {Smgs2Service} from "../../smgs2-form/smgs2.service";
 import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog";
 import {CimSmgsCarlist} from "../../../../../../model/docs/cimsmgs-carlist.model";
-import {YesNoDialogComponent} from "../../../../../../commons/components/components/dialogs/yesno-dialog/yes-no-dialog.component";
+import {
+  YesNoDialogComponent
+} from "../../../../../../commons/components/components/dialogs/yesno-dialog/yes-no-dialog.component";
 import {CimSmgsPlomb} from "../../../../../../model/docs/cimsmgs-plomb.model";
 
 @Component({
@@ -128,26 +130,26 @@ export class PlombsFormComponent implements OnInit {
           if (this.checkplomb(plomb)) {
             const separator = this.findSeparator(plomb);
             const znakArray = plomb.znak.split(separator);
-            newPlombs.push(...this.createPlombsFromStringArray(znakArray,plomb.kpl));
+            newPlombs.push(...this.createPlombsFromStringArray(znakArray, plomb.kpl));
 
           } else {
             newPlombs.push(plomb);
           }
         }
-        konlist.cimSmgsPlombs=newPlombs;
+        konlist.cimSmgsPlombs = newPlombs;
       }
       const newPlombs = [];
       for (const plomb of carlist.cimSmgsPlombs) {
         if (this.checkplomb(plomb)) {
           const separator = this.findSeparator(plomb);
           const znakArray = plomb.znak.split(separator);
-          newPlombs.push(...this.createPlombsFromStringArray(znakArray,plomb.kpl));
+          newPlombs.push(...this.createPlombsFromStringArray(znakArray, plomb.kpl));
 
         } else {
           newPlombs.push(plomb);
         }
       }
-      carlist.cimSmgsPlombs=newPlombs;
+      carlist.cimSmgsPlombs = newPlombs;
     }
     this.plombService.refreshTree();
     this.plombService.clearSelection();
@@ -156,12 +158,22 @@ export class PlombsFormComponent implements OnInit {
   createPlombsFromStringArray(znakArray: string[], kpl: number): CimSmgsPlomb[] {
     const newPlombs: CimSmgsPlomb[] = [];
     for (const znak of znakArray) {
-        const newPlomb= new CimSmgsPlomb();
-        newPlomb.kpl=kpl;
-        newPlomb.znak=znak;
-        newPlombs.push(newPlomb);
+      const newPlomb = new CimSmgsPlomb();
+      newPlomb.kpl = kpl;
+      newPlomb.znak = znak;
+      newPlombs.push(newPlomb);
     }
 
     return newPlombs;
   }
+}
+
+export function openPlombsForm(dialog: MatDialog, data: CimSmgsCarlist[]) {
+  let dialogRef = dialog.open(PlombsFormComponent, {
+    width: '800px',
+    height: '80%',
+    disableClose: true,
+    data: data
+  });
+  return dialogRef.afterClosed()
 }

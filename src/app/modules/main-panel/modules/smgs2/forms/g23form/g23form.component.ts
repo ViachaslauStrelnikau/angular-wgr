@@ -7,11 +7,17 @@ import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {CimSmgsPlatel} from "../../../../../../model/docs/cimsmgs-platel";
 import {SpinnerService} from "../../../../../../service/spinner.service";
 import {HttpClient, HttpParams} from "@angular/common/http";
-import {NsiPlatelComponent} from "../../../../../../commons/components/components/nsi/nsi-platel/nsi-platel.component";
+import {
+  openNsiPlatelSelectDialog
+} from "../../../../../../commons/components/components/nsi/nsi-platel/nsi-platel.component";
 import {NsiPlatel} from "../../../../../../commons/components/components/nsi/model/nsi-platel.model";
-import {NsiCarrierComponent} from "../../../../../../commons/components/components/nsi/nsi-carrier/nsi-carrier.component";
+import {
+  openNsiCarrierSelectDialog
+} from "../../../../../../commons/components/components/nsi/nsi-carrier/nsi-carrier.component";
 import {NsiCarrier} from "../../../../../../commons/components/components/nsi/model/nsi-carrier.model";
-import {NsiManagementComponent} from "../../../../../../commons/components/components/nsi/nsi-managment/nsi-management.component";
+import {
+  openNsiManagmentSelectDialog
+} from "../../../../../../commons/components/components/nsi/nsi-managment/nsi-management.component";
 import {NsiManagement} from "../../../../../../commons/components/components/nsi/model/nsi-management.model";
 import {environment} from "../../../../../../../environments/environment";
 import * as moment from "moment";
@@ -50,8 +56,18 @@ export class G23formComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.fieldMaxLength= new FormControlMaxValuesModel({
-      "codDir": 2, "dorR": 5, "codPer": 4, "namePer": 80, "platR": 45, "primR": 400, "kplat": 50, "kplat1": 50, "kplat3": 50, "prim": 400, "nDog": 20
+    this.fieldMaxLength = new FormControlMaxValuesModel({
+      "codDir": 2,
+      "dorR": 5,
+      "codPer": 4,
+      "namePer": 80,
+      "platR": 45,
+      "primR": 400,
+      "kplat": 50,
+      "kplat1": 50,
+      "kplat3": 50,
+      "prim": 400,
+      "nDog": 20
     });
 
     this.form = new FormGroup({
@@ -60,7 +76,7 @@ export class G23formComponent implements OnInit {
 
     for (let i = 0; i < this.data.length; i++) {
       // если есть свойство select выбираем эту вкладку как текущую и удаляем свойство
-      if(this.data[i].select) {
+      if (this.data[i].select) {
         this.selectedTab = i;
         delete this.data[i].select;
       }
@@ -103,14 +119,8 @@ export class G23formComponent implements OnInit {
    * Выбираем Плательщика
    */
   selectPayer() {
-    let currForm = (<FormArray>this.form.controls['platels']).at(this.selectedTab),
-      val = currForm.get('platR')?.value,
-      dialogRef = this.dialog.open(NsiPlatelComponent, {
-        width: '720px',
-        height: '90%',
-        data: val
-      });
-    dialogRef.afterClosed().subscribe(
+    let currForm = (<FormArray>this.form.controls['platels']).at(this.selectedTab);
+    openNsiPlatelSelectDialog(this.dialog, currForm.get('platR')?.value).subscribe(
       (value: NsiPlatel) => {
         if (value) {
           currForm.patchValue(
@@ -131,13 +141,8 @@ export class G23formComponent implements OnInit {
    * Выбираем перевозчика
    */
   selectCarrier() {
-    let currForm = (<FormArray>this.form.controls['platels']).at(this.selectedTab),
-      dialogRef = this.dialog.open(NsiCarrierComponent, {
-        width: '720px',
-        height: '90%',
-        data: ''
-      });
-    dialogRef.afterClosed().subscribe(
+    let currForm = (<FormArray>this.form.controls['platels']).at(this.selectedTab);
+    openNsiCarrierSelectDialog(this.dialog, '').subscribe(
       (value: NsiCarrier) => {
         if (value) {
           // console.log('value', value)
@@ -155,50 +160,45 @@ export class G23formComponent implements OnInit {
    * выбираем администрацию
    */
   selectManagement() {
-    let currForm = (<FormArray>this.form.controls['platels']).at(this.selectedTab),
-      val = currForm.get('dorR')?.value,
-      dialogRef = this.dialog.open(NsiManagementComponent, {
-        width: '720px',
-        height: '90%',
-        data: val
-      });
-    dialogRef.afterClosed().subscribe(
-      (value: NsiManagement) => {
-        if (value) {
-          currForm.patchValue({
-            'codDir': value.managNo,
-            'dorR': value.mnamerus
-          });
+    let currForm = (<FormArray>this.form.controls['platels']).at(this.selectedTab);
+    openNsiManagmentSelectDialog(this.dialog, currForm.get('dorR')?.value)
+      .subscribe(
+        (value: NsiManagement) => {
+          if (value) {
+            currForm.patchValue({
+              'codDir': value.managNo,
+              'dorR': value.mnamerus
+            });
 
-          //если есть номер администрации, ищем имя перевозчика
-          if (value.managNo) {
-            const url = environment.baseUrl + '/Carrier_list.do',
-              httpParams = new HttpParams()
-                .append('query', '00' + value.managNo)
-                .append('limit', 1)
-                .append('start', 0);
-            this.spinner.showSpinner();
-            this.http.post<{ total: number, rows: NsiCarrier[] }>(url, httpParams, {withCredentials: true}).subscribe(
-              {
-                next: (respons) => {
-                  this.spinner.hideSpinner();
-                  if (respons.rows.length > 0) {
-                    currForm.patchValue({
-                      'namePer': respons.rows[0].carrNameShort,
-                      'codPer': respons.rows[0].carrNo
-                    });
+            //если есть номер администрации, ищем имя перевозчика
+            if (value.managNo) {
+              const url = environment.baseUrl + '/Carrier_list.do',
+                httpParams = new HttpParams()
+                  .append('query', '00' + value.managNo)
+                  .append('limit', 1)
+                  .append('start', 0);
+              this.spinner.showSpinner();
+              this.http.post<{ total: number, rows: NsiCarrier[] }>(url, httpParams, {withCredentials: true}).subscribe(
+                {
+                  next: (respons) => {
+                    this.spinner.hideSpinner();
+                    if (respons.rows.length > 0) {
+                      currForm.patchValue({
+                        'namePer': respons.rows[0].carrNameShort,
+                        'codPer': respons.rows[0].carrNo
+                      });
+                    }
+                  },
+                  error: err => {
+                    this.spinner.hideSpinner();
+                    console.log('ERROR!', err);
                   }
-                },
-                error: err => {
-                  this.spinner.hideSpinner();
-                  console.log('ERROR!', err);
                 }
-              }
-            )
+              )
+            }
           }
         }
-      }
-    )
+      )
   }
 
   /**
@@ -206,7 +206,7 @@ export class G23formComponent implements OnInit {
    */
   pickerChange() {
     const currForm = (<FormArray>this.form.controls['platels']).at(this.selectedTab)
-    currForm.value.datDog=moment(currForm.value.datDog).format('YYYY-MM-DD');
+    currForm.value.datDog = moment(currForm.value.datDog).format('YYYY-MM-DD');
   }
 
   /**
@@ -232,4 +232,14 @@ export class G23formComponent implements OnInit {
     // console.log(this.data);
     this.dialogRef.close(this.form.value['platels']);
   }
+}
+
+export function openg23formDialog(dialog: MatDialog, data: CimSmgsPlatel[]) {
+  let dialogRef = dialog.open(G23formComponent, {
+    width: '600px',
+    height: '93%',
+    disableClose: true,
+    data: data
+  });
+  return dialogRef.afterClosed()
 }

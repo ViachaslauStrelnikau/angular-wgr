@@ -1,5 +1,5 @@
 import {Component, Inject} from '@angular/core';
-import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
+import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog";
 import {NsiPlatel} from "../model/nsi-platel.model";
 import {Column} from "../../table/model/column.model";
 import {SelectionModel} from "@angular/cdk/collections";
@@ -21,22 +21,32 @@ export class NsiPlatelComponent {
     {name: 'headerPayerCode', dataIndex: 'kplat1', width: 20},
     {name: 'headerPayerCode', dataIndex: 'kplat2', width: 20}
   ];
-  selModel=new SelectionModel<NsiPlatel>(false,[],true)
+  selModel = new SelectionModel<NsiPlatel>(false, [], true)
 
   constructor(
-    @Inject(MAT_DIALOG_DATA) public data: string,  private dialogRef: MatDialogRef<NsiPlatelComponent>) {
-    this.params={...this.params,query:data}
+    @Inject(MAT_DIALOG_DATA) public data: string, private dialogRef: MatDialogRef<NsiPlatelComponent>) {
+    this.params = {...this.params, query: data}
   }
-  onSearch(searchString:string){
-    this.params={...this.params,query:searchString}
+
+  onSearch(searchString: string) {
+    this.params = {...this.params, query: searchString}
   }
 
   select() {
-    if(this.selModel.selected.length>0)
+    if (this.selModel.selected.length > 0)
       this.dialogRef.close(this.selModel.selected[0])
   }
 
   dblclick(rec: NsiPlatel) {
     this.dialogRef.close(rec)
   }
+}
+
+export function openNsiPlatelSelectDialog(dialog: MatDialog, data: string | undefined) {
+  let dialogRef = dialog.open(NsiPlatelComponent, {
+    width: '720px',
+    height: '90%',
+    data: data
+  });
+  return dialogRef.afterClosed();
 }
