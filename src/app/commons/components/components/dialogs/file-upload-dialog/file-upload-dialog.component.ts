@@ -1,5 +1,5 @@
 import {Component, Inject, OnInit} from '@angular/core';
-import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
+import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog";
 import {FileUploadData} from "./file-upload-data.model";
 import {environment} from "../../../../../../environments/environment";
 import {Icons} from "../../../../icons";
@@ -57,4 +57,12 @@ export class FileUploadDialogComponent implements OnInit {
         '_self','');
     }
   }
+}
+export function openFileUploadDialog(dialog:MatDialog, data: FileUploadData){
+  let uploadDialog = dialog.open(FileUploadDialogComponent, {
+    width: '600px',
+    data: data
+  });
+
+  return uploadDialog.afterClosed()
 }

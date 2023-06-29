@@ -6,7 +6,7 @@ import {Observable, BehaviorSubject} from 'rxjs';
 import {HttpParams, HttpResponse} from "@angular/common/http";
 import {TableComponent} from "./table.component";
 import {environment} from "../../../../../environments/environment";
-import {MessageBoxComponent} from "../dialogs/message-box/message-box.component";
+import {showMessageBox} from "../dialogs/message-box/message-box.component";
 
 export interface TableItem {
   name: string;
@@ -184,13 +184,7 @@ export class TableDataSource extends DataSource<any> {
             if (error.indexOf('NoSuchMethodException') !== -1)
               console.log('Wrong URL');
 
-            this.ownerTable.dialog.open(MessageBoxComponent, {
-              width: "50%",
-              data: {
-                title: 'Error!',
-                text: [error]
-              }
-            });
+            showMessageBox(this.ownerTable.dialog,{title: 'Error!', text: [error]});
           }
         }
       )

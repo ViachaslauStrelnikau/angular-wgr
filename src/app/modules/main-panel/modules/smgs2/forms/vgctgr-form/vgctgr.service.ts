@@ -10,8 +10,12 @@ import {MessageService} from "../../../../../../service/message/message.service"
 import {CimSmgsKonlist} from "../../../../../../model/docs/cimsgs-konlist.model";
 import {CimSmgsGruz} from "../../../../../../model/docs/cimsmgs-gruz.model";
 import {CimSmgsDanGruz} from "../../../../../../model/docs/cimsmgs-dangruz.model";
-import {FileUploadDialogComponent} from "../../../../../../commons/components/components/dialogs/file-upload-dialog/file-upload-dialog.component";
-import {FileUploadData} from "../../../../../../commons/components/components/dialogs/file-upload-dialog/file-upload-data.model";
+import {
+  openFileUploadDialog
+} from "../../../../../../commons/components/components/dialogs/file-upload-dialog/file-upload-dialog.component";
+import {
+  FileUploadData
+} from "../../../../../../commons/components/components/dialogs/file-upload-dialog/file-upload-data.model";
 import {MimeTypes} from "../../../../../../utils/mime-types";
 import {Utils} from "../../../../../../utils/utils";
 import {ContSmgs2} from "../../../../../../model/docs/dto/cont-smgs2.model";
@@ -36,7 +40,7 @@ export class VgctgrService {
     private dialog: MatDialog,
     private http: HttpClient,
     private spinner: SpinnerService,
-    private messageService:MessageService
+    private messageService: MessageService
   ) {
   }
 
@@ -244,19 +248,15 @@ export class VgctgrService {
    */
   onImportContsXls() {
     const url = '/Doc2Doc_uploadXLS.do',
-      importDialog = this.dialog.open(FileUploadDialogComponent, {
-        width: '600px',
-        data: {
-          title: '!Импорт Excel файла контейнеров',
-          acceptedTypes: MimeTypes.excelMimeTypes,
-          multifile: false,
-          templateUrl:'/Doc2Doc_downloadExcel.do?&groupBy=13&search.docType=CONTS_TEMPLATE_CS2.xlsx'
-        }
-      });
-
-    importDialog.afterClosed().subscribe(
+      data = <FileUploadData>{
+        title: '!Импорт Excel файла контейнеров',
+        acceptedTypes: MimeTypes.excelMimeTypes,
+        multiFile: false,
+        templateUrl: '/Doc2Doc_downloadExcel.do?&groupBy=13&search.docType=CONTS_TEMPLATE_CS2.xlsx'
+      };
+    openFileUploadDialog(this.dialog, data).subscribe(
       (data: FileUploadData) => {
-        if (data&& data.selectedFiles?.length > 0) {
+        if (data && data.selectedFiles?.length > 0) {
 
           // console.log('onImportContsXls', data.selectedFiles);
           let filename = data.selectedFiles[0].name,
@@ -271,7 +271,10 @@ export class VgctgrService {
           this.spinner.showSpinner();
           //контейнерная отправка
           if (name === 'uploadContsXLS') {
-            this.http.post<{ rows: ContSmgs2[], total: number }>((environment.baseUrl + url), formData, {withCredentials: true}).subscribe(
+            this.http.post<{
+              rows: ContSmgs2[],
+              total: number
+            }>((environment.baseUrl + url), formData, {withCredentials: true}).subscribe(
               {
                 next: value => {
                   // console.log(value);
@@ -285,7 +288,10 @@ export class VgctgrService {
               }
             )
           } else { //вагонааая отпарвка
-            this.http.post<{ rows: VagSmgs2[], total: number }>((environment.baseUrl + url), formData, {withCredentials: true}).subscribe(
+            this.http.post<{
+              rows: VagSmgs2[],
+              total: number
+            }>((environment.baseUrl + url), formData, {withCredentials: true}).subscribe(
               {
                 next: value => {
                   this.importVags(value.rows);
@@ -333,7 +339,7 @@ export class VgctgrService {
       }
       //если контейнер с таким номером не существует создаем
       if (!newKont) {
-        newKont=this.createKontByDTO(importedVag,rootCont);
+        newKont = this.createKontByDTO(importedVag, rootCont);
         newVag.cimSmgsKonLists.push(newKont);
       }
       // если есть пломбы заменяем ткеущие
@@ -393,11 +399,11 @@ export class VgctgrService {
 
   private createKontByDTO(importedVag: ContSmgs2, rootCont: CimSmgsKonlist | undefined): CimSmgsKonlist {
     const newKont = new CimSmgsKonlist();
-    newKont.utiN=importedVag.utiN;
-    newKont.sizeFoot=importedVag.sizeFoot?importedVag.sizeFoot:rootCont?.sizeFoot;
-    newKont.taraKont=importedVag.taraKont?importedVag.taraKont:rootCont?.taraKont;
-    newKont.utiType=importedVag.utiType?importedVag.utiType:rootCont?.utiType;
-    newKont.grpod=importedVag.grPodCont?importedVag.grPodCont:rootCont?.grpod;
+    newKont.utiN = importedVag.utiN;
+    newKont.sizeFoot = importedVag.sizeFoot ? importedVag.sizeFoot : rootCont?.sizeFoot;
+    newKont.taraKont = importedVag.taraKont ? importedVag.taraKont : rootCont?.taraKont;
+    newKont.utiType = importedVag.utiType ? importedVag.utiType : rootCont?.utiType;
+    newKont.grpod = importedVag.grPodCont ? importedVag.grPodCont : rootCont?.grpod;
     return newKont;
   }
 
