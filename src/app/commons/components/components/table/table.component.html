@@ -57,32 +57,25 @@
       </tr>
     </table>
   </div>
-<!--  скрытая кнопка для вывода меню столбцов-->
-<div style="width: 100%;align-items: center;display: flex; justify-content: center;height: 0">
-  <button disabled="disabled" style="height: 0;border: 0" [mat-menu-trigger-for]="columnMenu" ></button>
-</div>
+  <!--  скрытая кнопка для вывода меню столбцов-->
+  <app-column-sorter
+    #paggingSorter
+    style="width: 100%;align-items: center;display: flex; justify-content: center;height: 0"
+    [columns]="columns"
+    [invisible]="true"
+    (columnsHideShowSort)="onColumnHideShowSort($event)">
+    >
+  </app-column-sorter>
   <!--  Управление страницами-->
   <mat-paginator
     appCustomPagginator (settingsClick)="onSettings($event)"
     #paginator *ngIf="showPaginator"
-                 [pageIndex]="currentPage"
-                 [pageSize]="pageSize"
-                 [pageSizeOptions]="paginatorOptions"
-                 showFirstLastButtons="true"
-                 aria-label="Select page">
+    [pageIndex]="currentPage"
+    [pageSize]="pageSize"
+    [pageSizeOptions]="paginatorOptions"
+    showFirstLastButtons="true"
+    aria-label="Select page">
   </mat-paginator>
-
-  <mat-menu #columnMenu="matMenu" xPosition="after" yPosition="above">
-    <div cdkDropList [cdkDropListData]="columns" (cdkDropListDropped)="drop($event)">
-      <div mat-menu-item *ngFor="let column of columns"
-           (click)="onHideShowColumn(column,$event)" cdkDrag>
-        <mat-checkbox
-          [checked]=!column.hidden>
-        </mat-checkbox>
-        <mat-label class="menu-label">{{column.name}}</mat-label>
-      </div>
-    </div>
-  </mat-menu>
 </div>
 <div class="spinner-div" *ngIf="dataSource.loading">
   <mat-progress-spinner class="spinner" mode="indeterminate"></mat-progress-spinner>

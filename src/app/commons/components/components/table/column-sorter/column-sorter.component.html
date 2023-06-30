@@ -1,8 +1,26 @@
-<mat-icon [matMenuTriggerFor]="columnMenu" class="menu-button">menu</mat-icon>
-<mat-menu #columnMenu="matMenu">
-  <div cdkDropList [cdkDropListData]="columns" (cdkDropListDropped)="drop($event)">
+<mat-icon [matMenuTriggerFor]="columnMenu"
+          class="menu-button"
+          [ngClass]="{
+            'menu-button':!invisible,
+            'menu-button-hide':invisible
+          }"
 
-    <div mat-menu-item *ngFor="let column of columns" (click)="onHideShowColumn(column,$event)" cdkDrag>
+>menu
+</mat-icon>
+<mat-menu #columnMenu="matMenu">
+  <div cdkDropList
+       [cdkDropListData]="columns"
+       (cdkDropListDropped)="drop($event)"
+       class="drag-drop-list"
+  >
+
+    <div mat-menu-item
+         *ngFor="let column of columns"
+         (click)="onHideShowColumn(column,$event)"
+         cdkDrag
+         class="item drag-drop-item"
+    >
+      <div class="drop-placeholder" *cdkDragPlaceholder> </div>
       <mat-checkbox
         [checked]="!!!column.hidden">
       </mat-checkbox>

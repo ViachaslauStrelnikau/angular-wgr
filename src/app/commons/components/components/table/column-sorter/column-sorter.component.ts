@@ -1,6 +1,7 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {Column} from "../model/column.model";
 import {CdkDragDrop, moveItemInArray} from "@angular/cdk/drag-drop";
+import {MatMenuTrigger} from "@angular/material/menu";
 
 /**
  * Меня скрывает/показывает колонки таблицы
@@ -16,6 +17,13 @@ export class ColumnSorterComponent implements OnInit {
   columnsHideShowSort: EventEmitter<Column[]> = new EventEmitter();
   @Input()
   columns: Column[] = [];
+  @Input()
+  invisible=false;
+
+
+  @ViewChild(MatMenuTrigger)
+  settingMenu!: MatMenuTrigger
+
 
   constructor() {
   }
@@ -34,6 +42,10 @@ export class ColumnSorterComponent implements OnInit {
     console.log('drop',event)
     moveItemInArray(this.columns, event.previousIndex, event.currentIndex);
     this.columnsHideShowSort.emit(this.columns);
+  }
+
+  getMenu(){
+      return this.settingMenu;
   }
 
 }

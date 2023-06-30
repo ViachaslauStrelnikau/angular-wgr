@@ -21,6 +21,7 @@ import {SelectionModel} from "@angular/cdk/collections";
 import {animate, style, transition, trigger} from "@angular/animations";
 import {CdkDragDrop, moveItemInArray} from "@angular/cdk/drag-drop";
 import {MatMenuTrigger} from "@angular/material/menu";
+import {ColumnSorterComponent} from "./column-sorter/column-sorter.component";
 
 @Component({
   selector: 'app-table',
@@ -42,6 +43,9 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   @ViewChild(MatTable, {read: ElementRef}) private matTableRef!: ElementRef;
   @ViewChild(MatMenuTrigger)
   settingMenu!: MatMenuTrigger
+
+  @ViewChild('paggingSorter')
+  paggingSorter!: ColumnSorterComponent;
 
   // выбранные записи
   @Input()
@@ -359,7 +363,8 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   onSettings(event:Event) {
     event.preventDefault();
     event.stopPropagation();
-    this.settingMenu.openMenu();
+    // this.settingMenu.openMenu();
+    this.paggingSorter.getMenu().openMenu();
   }
 
   onHideShowColumn(column: Column, event: Event) {
