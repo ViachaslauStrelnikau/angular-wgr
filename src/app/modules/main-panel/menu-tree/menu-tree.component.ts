@@ -11,13 +11,22 @@ import {TranslatePipe} from "@ngx-translate/core";
 import {debounceTime, Subject, Subscription} from "rxjs";
 import {ActivatedRoute, Params, Router, UrlTree} from "@angular/router";
 import {NodeData} from "../../../model/menu/node-data";
+import {animate, style, transition, trigger} from "@angular/animations";
 
 @Component({
   selector: 'app-menu-tree',
   templateUrl: './menu-tree.component.html',
   styleUrls: ['./menu-tree.component.css'],
   encapsulation: ViewEncapsulation.None,
-  providers: [TranslatePipe]
+  providers: [TranslatePipe],
+  animations: [
+    trigger('simpleFade', [
+        transition('*=>1', [
+          style({opacity: 0}),
+          animate(300)
+        ])
+      ]
+    )]
 })
 export class MenuTreeComponent implements OnInit, OnDestroy {
   icons = Icons;
@@ -49,13 +58,13 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
       if (flatNode.nodeData?.routeId === this.preselectNodeByData.routeId &&
         flatNode.nodeData?.projectId === this.preselectNodeByData.projectId &&
         flatNode.nodeData?.docName === this.preselectNodeByData.docName) {
-        console.log('preselectNodeByData',this.preselectNodeByData)
+        console.log('preselectNodeByData', this.preselectNodeByData)
         delete this.preselectNodeByData;
         this.menuTreeService.selectNode(flatNode);
       }
-    }else{
+    } else {
       if (  // if there no pre-select node, but we have default route in user profile
-        flatNode.id.split('_')[2] === this.authService.user.getValue()?.defRouteHid.toString()&&
+        flatNode.id.split('_')[2] === this.authService.user.getValue()?.defRouteHid.toString() &&
         flatNode.name === this.authService.user.getValue()?.defRouteName
       ) {
         delete this.preselectNodeByData;

@@ -1,12 +1,16 @@
 <div class="tree-cintainer">
+<!--  строка поиска-->
   <mat-form-field class="sticky-search">
     <input matInput minlength="2" (keyup)="searchValueChanged($event)" placeholder="{{'search'|translate}}" #input>
   </mat-form-field>
+<!--  дерево-->
   <mat-tree [dataSource]="dataSource" [treeControl]="treeControl" class="tree-body">
     <!-- This is the tree node template for leaf nodes -->
     <mat-tree-node *matTreeNodeDef="let node"
                    matTreeNodePadding
-                   [ngClass]="{'nodSelected': menuTreeService.selectedNodeSubscription.getValue()===node}">
+                   [ngClass]="{'nodSelected': menuTreeService.selectedNodeSubscription.getValue()===node}"
+                   [@simpleFade]="node.level?1:0"
+    >
       <!-- use a disabled button to provide padding for tree leaf -->
       <button mat-icon-button disabled style="width: 1em"></button>
       <button mat-icon-button (click)="onTreeClick(node)" appHighlightHover>
@@ -15,20 +19,20 @@
 <!--        {{node.name}}-->
         <span [innerHTML]="node.name| highlight:searchValue"></span>
       </button>
-
     </mat-tree-node>
+
     <!-- This is the tree node template for expandable nodes -->
     <mat-tree-node *matTreeNodeDef="let node;when: hasChild"
                    matTreeNodePadding
                    appHighlightHover
                    [ngClass]="{'mat-menu-item-highlighted': menuTreeService.selectedNodeSubscription.getValue()===node}"
+                   [@simpleFade]="node.level?1:0"
     >
       <button mat-icon-button
               matTreeNodeToggle
               [attr.aria-label]="'Toggle ' + node.name"
               (click)="onTreeClick(node)">
-        <mat-icon
-          class="mat-icon-rtl-mirror">{{treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'}}</mat-icon>
+        <mat-icon class="mat-icon-rtl-mirror">{{treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'}}</mat-icon>
         <mat-icon class="mat-icon-rtl-mirror" [svgIcon]="treeControl.isExpanded(node)?icons.FOLDER_OPENED:icons.FOLDER"></mat-icon>
         <span [innerHTML]="node.name| highlight:searchValue"></span>
 <!--        {{node.name}}-->
