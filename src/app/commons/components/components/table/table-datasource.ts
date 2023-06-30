@@ -60,9 +60,6 @@ export class TableDataSource extends DataSource<any> {
     }
 
     return this.dataSubject.asObservable();
-    // else {
-    //   throw Error('Please set the paginator and sort on the data source before connecting.');
-    // }
   }
 
   /**
@@ -159,8 +156,8 @@ export class TableDataSource extends DataSource<any> {
       }
       request.pipe(
         tap((response: HttpResponse<any>) => {
-          console.log(response.headers);
-          console.log(response.headers.get('Location'));
+          // console.log(response.headers);
+          // console.log(response.headers.get('Location'));
         }),
         map((response: HttpResponse<any>) => response.body)
       ).subscribe(
@@ -190,17 +187,8 @@ export class TableDataSource extends DataSource<any> {
       )
     }else {
       this.dataSubject.next(this.data);
-      // console.log(this.data)
     }
 
-    // else {
-    //   // console.log('load without pagination');
-    //   this.ownerTable.http.get<any[]>(this.ownerTable.url).subscribe(
-    //     value => {
-    //       this.data = value;
-    //       this.dataSubject.next(value);
-    //     })
-    // }
   }
 }
 
