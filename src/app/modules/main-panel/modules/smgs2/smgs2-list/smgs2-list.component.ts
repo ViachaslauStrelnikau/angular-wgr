@@ -34,13 +34,20 @@ export class Smgs2List implements OnInit {
   }
 
   ngOnInit(): void {
-    this.route.params.subscribe(
+    this.route.queryParams.subscribe(
       (value:Params )=> {
         console.log('this.route.params.subscrib',value);
         this.params={...this.params,'search.routeId':value['route']}
         // this.params['search.routeId']=value['route'];
       }
     )
+    // this.route.params.subscribe(
+    //   (value:Params )=> {
+    //     console.log('this.route.params.subscrib',value);
+    //     this.params={...this.params,'search.routeId':value['route']}
+    //     // this.params['search.routeId']=value['route'];
+    //   }
+    // )
   }
   smgs2DblClick(rec:{packId:number,hid:number}){
     // console.log('smgs2DblClick',rec);

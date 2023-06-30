@@ -45,8 +45,11 @@ export class MainPanelComponent implements OnInit, OnDestroy {
         this.seletedDoc = value;
         if (value != null && value.nodeData != null) {
           // if we navigate 2 doc and  flag is on turn off flag and dont navigate
-          if(!this.menuTreeService.preselecButNotNavigate)
-            this.router.navigate(['/main', value.nodeData.projectId, value.nodeData.routeId, value.nodeData.docName]);
+          if(!this.menuTreeService.preselecButNotNavigate) {
+            // param reloadList added to reload list by activating same route
+            this.router.navigate(['/main', value.nodeData.projectId, value.nodeData.routeId, value.nodeData.docName],
+              {queryParams: {'reloadList': new Date().getMilliseconds()}});
+          }
           else
             this.menuTreeService.preselecButNotNavigate=false;
         }

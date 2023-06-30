@@ -20,7 +20,12 @@ export class AuthGuard implements CanActivate {
         if(isAuth){
           return true;
         } else{
-          this.authService.getUserProfileAndNavigate(state.url);
+          // удаляем параметр для того чтобы перезагрузить список документов
+          // ToDo сделать красиво )
+          const urlTree = this.router.parseUrl(state.url);
+          delete urlTree.queryParams['reloadList']
+
+          this.authService.getUserProfileAndNavigate(urlTree.toString());
           return false;
           // return this.router.createUrlTree(['/auth']);
         }
