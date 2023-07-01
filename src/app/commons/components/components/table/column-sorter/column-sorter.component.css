@@ -19,6 +19,10 @@
 .menu-button-hide{
   height: 0;
 }
+
+.mat-menu-item .mat-icon{
+  margin-right: 3px;
+}
 /*-----анимации*/
 
 .cdk-drag-preview {
