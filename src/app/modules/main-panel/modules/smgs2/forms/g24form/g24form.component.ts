@@ -307,6 +307,7 @@ export function openG24formDialog(dialog:MatDialog, data:CimSmgsCarlist[]){
     width: '1200px',
     height: '80%',
     disableClose: true,
+    panelClass:'modal-panel',
     data: data
   });
   return dialogRef.afterClosed()

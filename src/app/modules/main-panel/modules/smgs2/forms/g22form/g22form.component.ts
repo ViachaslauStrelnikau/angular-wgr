@@ -138,6 +138,7 @@ export function openG22formDialog(dialog: MatDialog, data: CimSmgsPerevoz[]) {
     minHeight: '500px',
     height: '60%',
     disableClose: true,
+    panelClass:'modal-panel',
     data: data
   });
   return dialogRef.afterClosed()

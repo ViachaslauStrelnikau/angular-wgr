@@ -48,6 +48,7 @@ export function openNsiStaSelectDialog(dialog: MatDialog, data: string | undefin
   let dialogRef = dialog.open(NsiStaComponent, {
     width: '90%',
     height: '80%',
+    panelClass:'modal-panel',
     disableClose: true,
     data: data ? data : ''
   });

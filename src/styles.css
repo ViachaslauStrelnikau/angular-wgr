@@ -1,16 +1,39 @@
 /* You can add global styles to this file, and also import other style files */
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
 * {
   touch-action: manipulation;
 }
-.header-general{
+
+.header-general {
   height: 50px;
 }
-.form-general{
+
+.form-general {
   margin-top: 5px;
   height: calc(100% - 50px);
   position: relative;
   overflow: auto;
+}
+
+@media screen and (max-width: 959px) {
+
+  .modal-panel {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    width: 100% !important;
+    height: 100% !important;
+
+
+  }
+
 }

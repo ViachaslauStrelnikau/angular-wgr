@@ -94,6 +94,7 @@ export function openG6formDialog(dialog: MatDialog, data: CimSmgsDocs[]) {
     width: '600px',
     height: '70%',
     disableClose: true,
+    panelClass:'modal-panel',
     data: data
   });
   return dialogRef.afterClosed();

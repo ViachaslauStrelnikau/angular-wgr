@@ -42,6 +42,8 @@ export function openNsiUpakSelectDialog(dialog:MatDialog, data:string|undefined)
   let dialogRef = dialog.open(NsiUpakComponent, {
     width: '600px',
     height: '90%',
+    panelClass:'modal-panel',
+    disableClose: true,
     data: data?data:''
   });
   return dialogRef.afterClosed()

@@ -138,6 +138,7 @@ export function openG1formDialog(dialog: MatDialog, model:Smgs2G1Model){
   let dialogRef = dialog.open(G1formComponent, {
     width: '600px',
     height: '90%',
+    panelClass:'modal-panel',
     disableClose: true,
     data: model
   });

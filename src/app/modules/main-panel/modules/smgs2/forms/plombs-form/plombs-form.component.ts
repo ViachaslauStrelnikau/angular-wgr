@@ -173,6 +173,7 @@ export function openPlombsForm(dialog: MatDialog, data: CimSmgsCarlist[]) {
     width: '800px',
     height: '80%',
     disableClose: true,
+    panelClass:'modal-panel',
     data: data
   });
   return dialogRef.afterClosed()

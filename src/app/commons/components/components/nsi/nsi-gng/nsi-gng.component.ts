@@ -86,6 +86,8 @@ export function openNsiGngSelectDialog(dialog: MatDialog, data: string | undefin
   let dialogRef = dialog.open(NsiGngComponent, {
     width: '80%',
     height: '90%',
+    panelClass:'modal-panel',
+    disableClose: true,
     data: data ? data : ''
   });
   return dialogRef.afterClosed();

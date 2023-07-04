@@ -45,6 +45,7 @@ export function openNsiMassesSelectDialog(dialog: MatDialog, data: string | unde
   let dialogRef = dialog.open(PlombsFormComponent, {
     width: '800px',
     height: '80%',
+    panelClass:'modal-panel',
     disableClose: true,
     data: data
   });

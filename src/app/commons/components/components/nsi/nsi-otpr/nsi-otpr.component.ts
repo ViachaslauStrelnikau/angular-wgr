@@ -58,6 +58,8 @@ export function openNsiOtprSelectDialof(dialog: MatDialog, data: string | undefi
   let dialogRef = dialog.open(NsiOtprComponent, {
     width: '90%',
     height: '80%',
+    panelClass:'modal-panel',
+    disableClose: true,
     data: data ? data : ''
   });
   return dialogRef.afterClosed();

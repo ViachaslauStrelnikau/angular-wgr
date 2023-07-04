@@ -164,6 +164,7 @@ export function openG4formDialog(dialog: MatDialog, data: Smgs2G4Model) {
     width: '600px',
     height: '90%',
     disableClose: true,
+    panelClass:'modal-panel',
     data: data
   });
   return dialogRef.afterClosed();

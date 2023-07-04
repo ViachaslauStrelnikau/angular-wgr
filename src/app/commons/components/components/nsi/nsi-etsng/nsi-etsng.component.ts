@@ -46,6 +46,8 @@ export function openNsiEtsngSelectDialog(dialog: MatDialog, data: string | undef
   let dialogRef = dialog.open(NsiEtsngComponent, {
     width: '600px',
     height: '90%',
+    panelClass:'modal-panel',
+    disableClose: true,
     data: data ? data : ''
   });
   return dialogRef.afterClosed()

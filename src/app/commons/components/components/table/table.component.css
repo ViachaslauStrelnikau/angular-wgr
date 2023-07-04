@@ -17,7 +17,13 @@ table th:hover .resize-handle {
   font:bold 14px tahoma, arial, verdana, sans-serif
 }
 .table-text{
-  font:normal 14px tahoma, arial, verdana, sans-serif
+  font:normal 14px tahoma, arial, verdana, sans-serif;
+}
+
+/*отступ текста в таблице, чтобы лучше влазил в мобильную весрию*/
+:host >>> th.mat-header-cell:first-of-type, td.mat-cell:first-of-type, td.mat-footer-cell:first-of-type{
+  padding-left: 5px!important;
+  padding-right: 5px!important;
 }
 .zebra{
   background-color: rgba(211, 211, 211, 0.16);

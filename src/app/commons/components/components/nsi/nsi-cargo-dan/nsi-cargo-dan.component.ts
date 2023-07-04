@@ -51,6 +51,8 @@ export function openNsiCargoDanSelectDialog(dialog: MatDialog, data: string | un
   let dialogRef = dialog.open(NsiCargoDanComponent, {
     width: '1024px',
     height: '90%',
+    panelClass:'modal-panel',
+    disableClose: true,
     data: data ? data : ''
   });
   return dialogRef.afterClosed();

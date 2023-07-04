@@ -46,6 +46,8 @@ export function openNsiDieldOptSelectDialog(dialog: MatDialog, data: string | un
   let dialogRef = dialog.open(NsiFieldsOptComponent, {
     width: '80%',
     height: '90%',
+    panelClass:'modal-panel',
+    disableClose: true,
     data: data ? data : ''
   });
   return dialogRef.afterClosed();

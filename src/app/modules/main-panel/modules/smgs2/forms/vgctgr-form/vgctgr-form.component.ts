@@ -74,6 +74,7 @@ export function openVgctgrFormDialog(dialog: MatDialog, data: CimSmgsCarlist[]) 
     width: '1200px',
     height: '95%',
     disableClose: true,
+    panelClass:'modal-panel',
     data: data
   });
   return dialogRef.afterClosed();

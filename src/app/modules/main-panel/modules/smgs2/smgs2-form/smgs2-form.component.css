@@ -35,6 +35,7 @@ mat-form-field textarea {
   height: 20px;
   display: flex !important;
   position: relative;
+  white-space: nowrap;
   top: -7px;
   justify-content: center !important;
 }

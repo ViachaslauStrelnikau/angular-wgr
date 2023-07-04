@@ -239,6 +239,7 @@ export function openg23formDialog(dialog: MatDialog, data: CimSmgsPlatel[]) {
     width: '600px',
     height: '93%',
     disableClose: true,
+    panelClass:'modal-panel',
     data: data
   });
   return dialogRef.afterClosed()

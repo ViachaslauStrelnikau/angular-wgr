@@ -46,6 +46,8 @@ export function openNsiPlatelSelectDialog(dialog: MatDialog, data: string | unde
   let dialogRef = dialog.open(NsiPlatelComponent, {
     width: '720px',
     height: '90%',
+    panelClass:'modal-panel',
+    disableClose: true,
     data: data
   });
   return dialogRef.afterClosed();

@@ -42,6 +42,8 @@ export function openNsiCarrierSelectDialog(dialog:MatDialog, data:string){
   let dialogRef = dialog.open(NsiCarrierComponent, {
     width: '720px',
     height: '90%',
+    panelClass:'modal-panel',
+    disableClose: true,
     data: data
   });
   return dialogRef.afterClosed();
