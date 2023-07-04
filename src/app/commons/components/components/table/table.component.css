@@ -11,17 +11,16 @@ table th:hover .resize-handle {
 }
 .header-text{
   color: black;
-  margin-left: auto;
-  display: flex;
-  justify-content: center;
-  font:bold 14px tahoma, arial, verdana, sans-serif
+  flex: 1;
+  text-align: center;
+  font:bold 14px tahoma, arial, verdana, sans-serif;
 }
 .table-text{
   font:normal 14px tahoma, arial, verdana, sans-serif;
 }
 
 /*отступ текста в таблице, чтобы лучше влазил в мобильную весрию*/
-:host >>> th.mat-header-cell:first-of-type, td.mat-cell:first-of-type, td.mat-footer-cell:first-of-type{
+:host >>> th.mat-header-cell{
   padding-left: 5px!important;
   padding-right: 5px!important;
 }
@@ -104,14 +103,18 @@ table th:hover .resize-handle {
   background-color: lightgrey;
 }
 .header-cell{
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-  grid-template-rows: repeat(1, auto);
-  justify-items: center;
+  /*display: grid;*/
+  /*grid-template-columns: repeat(auto-fit, minmax(0, 1fr));*/
+  /*grid-template-rows: repeat(1, auto);*/
+  /*justify-items: center;*/
+  /*align-items: center;*/
+  display: flex;
+  justify-content: space-between;
   align-items: center;
 }
 .header-menu-btn{
-  justify-self: end;
+  margin-left: auto;
+
 }
 
 .top-bar {

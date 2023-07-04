@@ -29,8 +29,9 @@
       </div>
     </mat-sidenav-content>
   </mat-sidenav-container>
+
   <!--      Панель управления элементами-->
-  <div style="float: left;">
+  <div style="float: left;width: 100%">
     <button mat-raised-button (click)="addVag()">
       <mat-icon [svgIcon]="'CimSmgsCarlist'"></mat-icon>
       +!Вагон
@@ -61,7 +62,7 @@
     </button>
   </div>
   <!--  Кнопки управления диалогом-->
-  <div mat-dialog-actions style="float: right;">
+  <mat-dialog-actions style="float: right;">
     <button mat-raised-button (click)="save()">
       <mat-icon [svgIcon]="'save'"></mat-icon>
       Ok
@@ -70,5 +71,6 @@
       <mat-icon [svgIcon]="'exit'"></mat-icon>
       Отмена
     </button>
-  </div>
+  </mat-dialog-actions>
 </div>
+
