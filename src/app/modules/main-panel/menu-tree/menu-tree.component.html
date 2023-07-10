@@ -9,15 +9,12 @@
     <mat-tree-node *matTreeNodeDef="let node"
                    matTreeNodePadding
                    [ngClass]="{'nodSelected': menuTreeService.selectedNodeSubscription.getValue()===node}"
-                   [@simpleFade]="node.level?1:0"
-    >
+                   [@simpleFade]="node.level?1:0">
       <!-- use a disabled button to provide padding for tree leaf -->
       <button mat-icon-button disabled style="width: 1em"></button>
       <button mat-icon-button (click)="onTreeClick(node)" appHighlightHover>
-        <mat-icon class="mat-icon-button" [svgIcon]=getIcon(node)></mat-icon>
-<!--        {{'MenuTree.'+node.name|translate}}-->
-<!--        {{node.name}}-->
-        <span [innerHTML]="node.name| highlight:searchValue"></span>
+        <mat-icon [svgIcon]=getIcon(node)></mat-icon>
+        <span [innerHTML]="'MenuTree.'+node.name|translate| highlight:searchValue"></span>
       </button>
     </mat-tree-node>
 
@@ -30,12 +27,10 @@
     >
       <button mat-icon-button
               matTreeNodeToggle
-              [attr.aria-label]="'Toggle ' + node.name"
               (click)="onTreeClick(node)">
-        <mat-icon class="mat-icon-rtl-mirror">{{treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'}}</mat-icon>
-        <mat-icon class="mat-icon-rtl-mirror" [svgIcon]="treeControl.isExpanded(node)?icons.FOLDER_OPENED:icons.FOLDER"></mat-icon>
+        <mat-icon>{{getNodeIcon(node)}}</mat-icon>
+        <mat-icon [svgIcon]="treeControl.isExpanded(node)?icons.FOLDER_OPENED:icons.FOLDER"></mat-icon>
         <span [innerHTML]="node.name| highlight:searchValue"></span>
-<!--        {{node.name}}-->
       </button>
     </mat-tree-node>
   </mat-tree>

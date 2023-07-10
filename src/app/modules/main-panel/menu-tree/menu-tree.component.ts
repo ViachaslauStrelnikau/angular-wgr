@@ -41,11 +41,11 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
   private _transformer = (node: MenuNode, level: number) => {
     let txt = node.text;
     // to work search with translate properly we need to translate node ones
-    if (!node.children && !node.translated) {
-      txt = this.translatePipe.transform('MenuTree.' + node.text);
-      node.text = txt;
-      node.translated = true;
-    }
+    // if (!node.children && !node.translated) {
+    //   txt = this.translatePipe.transform('MenuTree.' + node.text);
+    //   node.text = txt;
+    //   node.translated = true;
+    // }
     const flatNode: FlatNode = new FlatNode(
       !!node.children,
       txt,
@@ -53,6 +53,8 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
       node.iconCls,
       node.id
     );
+    if (flatNode.expandable && node.children)
+      flatNode.childrenCount = node.children.length
     // if there is pre-select node
     if (this.preselectNodeByData) {
       if (flatNode.nodeData?.routeId === this.preselectNodeByData.routeId &&
@@ -220,6 +222,13 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
     }
 
     return filteredData;
+  }
+
+  getNodeIcon(node: FlatNode) {
+    if (node.childrenCount === 0)
+      return ''
+
+    return this.treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'
   }
 
   // pass mat input string to recursive function and return data

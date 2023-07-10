@@ -5,8 +5,10 @@ export class FlatNode{
   expandable: boolean;
   name: string;
   level: number;
+
   iconCls: string;
   id: string;
+  childrenCount:number=0;
   nodeData?:NodeData;
 
   constructor(expandable: boolean, name: string, level: number, iconCls: string, id: string) {
