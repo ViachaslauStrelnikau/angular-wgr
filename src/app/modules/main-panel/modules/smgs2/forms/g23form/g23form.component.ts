@@ -22,6 +22,7 @@ import {NsiManagement} from "../../../../../../commons/components/components/nsi
 import {environment} from "../../../../../../../environments/environment";
 import * as moment from "moment";
 import {FormControlMaxValuesModel} from "../../../../../../model/form-control/form-control-max-values.model";
+import {CdkDragDrop, moveItemInArray} from "@angular/cdk/drag-drop";
 
 @Component({
   selector: 'app-g23form',
@@ -52,7 +53,7 @@ export class G23formComponent implements OnInit {
               private spinner: SpinnerService,
               private http: HttpClient
   ) {
-    // console.log(this.data)
+    console.log('initData',this.data)
   }
 
   ngOnInit(): void {
@@ -70,10 +71,19 @@ export class G23formComponent implements OnInit {
       "nDog": 20
     });
 
+
+  this.buildFormData();
+
+  }
+
+  private buildFormData(){
+    if(this.form)
+      this.form.removeControl('platels');
+
     this.form = new FormGroup({
       platels: new FormArray([])
     })
-
+    // console.log(this.data);
     for (let i = 0; i < this.data.length; i++) {
       // если есть свойство select выбираем эту вкладку как текущую и удаляем свойство
       if (this.data[i].select) {
@@ -232,6 +242,50 @@ export class G23formComponent implements OnInit {
     // console.log(this.data);
     this.dialogRef.close(this.form.value['platels']);
   }
+
+  onEntered() {
+    // @ts-ignore
+    // console.log('onEntered', document.querySelector('.mat-tab-body-wrapper'))
+    // @ts-ignore
+    // document.querySelector('.mat-tab-body-wrapper').classList.add('cdk-drop-list-entered');
+  }
+
+  onExited() {
+    // console.log('onExited', document.querySelector('.mat-tab-body-wrapper'))
+    // @ts-ignore
+    // document.querySelector('.mat-tab-body-wrapper').classList.remove('cdk-drop-list-entered');
+  }
+
+  onDrop(event: CdkDragDrop<string[]>) {
+    const previousIndex = parseInt(event.previousContainer.id.replace('list-', ''), 10);
+    const newIndex = parseInt(event.container.id.replace('list-', ''), 10);
+    // console.log(previousIndex, newIndex, this.data[previousIndex].sort, this.data[newIndex].sort)
+
+    if (!Number.isNaN(previousIndex) && !Number.isNaN(newIndex) &&
+      previousIndex !== undefined && newIndex !== undefined && previousIndex !== newIndex) {
+      this.data[previousIndex].sort = newIndex;
+      this.data[newIndex].sort = previousIndex;
+      // @ts-ignore
+      moveItemInArray(this.form.value['platels'], previousIndex, newIndex);
+      moveItemInArray(this.data, previousIndex, newIndex);
+      this.data=[...this.data]
+      // console.log('moved',this.data,previousIndex,newIndex);
+      // this.buildFormData();
+    }
+
+
+  }
+
+  getAllListSubTabConnections(index: number) {
+    const connections = [];
+    // @ts-ignore
+    for (let i = 0; i < this.data.length; i++) {
+      // if (i !== index) {
+        connections.push('list-' + i);
+      // }
+    }
+    return connections;
+  }
 }
 
 export function openg23formDialog(dialog: MatDialog, data: CimSmgsPlatel[]) {
@@ -239,7 +293,6 @@ export function openg23formDialog(dialog: MatDialog, data: CimSmgsPlatel[]) {
     width: '600px',
     height: '93%',
     disableClose: true,
-    panelClass:'modal-panel',
     data: data
   });
   return dialogRef.afterClosed()

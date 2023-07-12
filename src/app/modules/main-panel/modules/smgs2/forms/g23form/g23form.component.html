@@ -1,10 +1,29 @@
 <div class="container">
   <mat-toolbar color="primary" class="header-general">!Уплата провозных пошлин</mat-toolbar>
   <form [formGroup]="form" class="form-general">
-    <mat-tab-group formArrayName="platels" class="tabs"
+    <mat-tab-group formArrayName="platels" class="tabs drag-drop-list"
                    [selectedIndex]="selectedTab"
                    (selectedTabChange)="tabChanged($event)">
-      <mat-tab class="form-tab" *ngFor="let perevoz of data; let idx = index" [label]="(idx+1).toString()" [formGroupName]="idx">
+      <mat-tab class="form-tab" *ngFor="let perevoz of data; let idx = index" [formGroupName]="idx">
+
+        <ng-template mat-tab-label>
+          <div
+            cdkDropList
+            cdkDropListOrientation="horizontal"
+            [id]="'list-'+idx"
+            [cdkDropListConnectedTo]="getAllListSubTabConnections(idx)"
+            (cdkDropListDropped)="onDrop($event)"
+            (cdkDropListEntered)="onEntered()"
+            (cdkDropListExited)="onExited()"
+          >
+
+            <div cdkDrag cdkDragHandle cdkDragBoundary="item drag-drop-item">
+              <mat-icon>drag_indicator</mat-icon>
+              <mat-label>{{((perevoz&&perevoz.sort?perevoz.sort:0)+1).toString()}}</mat-label>
+            </div>
+          </div>
+
+        </ng-template>
 
         <!--  Букв. код администрации-->
         <div>
@@ -12,14 +31,16 @@
             <mat-label>!Код</mat-label>
             <input type="text" name="codDir" role="textbox" matInput autocomplete="off"
                    formControlName="codDir" #codDir>
-            <mat-hint align="end" *ngIf="codDir.value.length>0">{{codDir.value.length}}/{{fieldMaxLength['codDir']}}</mat-hint>
+            <mat-hint align="end" *ngIf="codDir.value.length>0">{{codDir.value.length}}
+              /{{fieldMaxLength['codDir']}}</mat-hint>
           </mat-form-field>
 
           <mat-form-field style="width: 60%;margin-left: 5%">
             <mat-label>!Администрация</mat-label>
             <input type="text" name="dorR" role="textbox" matInput autocomplete="off"
                    formControlName="dorR" #dorR>
-            <mat-hint align="end" *ngIf="dorR.value.length>0">{{dorR.value.length}}/{{fieldMaxLength['dorR']}}</mat-hint>
+            <mat-hint align="end" *ngIf="dorR.value.length>0">{{dorR.value.length}}
+              /{{fieldMaxLength['dorR']}}</mat-hint>
           </mat-form-field>
           <button mat-raised-button color="primary" class="nsi-button"
                   (click)="selectManagement()">
@@ -33,14 +54,16 @@
             <mat-label>!Номер</mat-label>
             <input type="text" name="codPer" role="textbox" matInput autocomplete="off"
                    formControlName="codPer" #codPer>
-            <mat-hint align="end" *ngIf="codPer.value.length>0">{{codPer.value.length}}/{{fieldMaxLength['codPer']}}</mat-hint>
+            <mat-hint align="end" *ngIf="codPer.value.length>0">{{codPer.value.length}}
+              /{{fieldMaxLength['codPer']}}</mat-hint>
           </mat-form-field>
 
           <mat-form-field style="width: 60%;margin-left: 5%">
             <mat-label>!Перевозчик</mat-label>
             <input type="text" name="namePer" role="textbox" matInput autocomplete="off"
                    formControlName="namePer" #namePer>
-            <mat-hint align="end" *ngIf="namePer.value.length>0">{{namePer.value.length}}/{{fieldMaxLength['namePer']}}</mat-hint>
+            <mat-hint align="end" *ngIf="namePer.value.length>0">{{namePer.value.length}}
+              /{{fieldMaxLength['namePer']}}</mat-hint>
           </mat-form-field>
           <button mat-raised-button color="primary" class="nsi-button"
                   (click)="selectCarrier()">
@@ -54,7 +77,8 @@
             <mat-label>!Наименование плательщика</mat-label>
             <input type="text" name="platR" role="textbox" matInput autocomplete="off"
                    formControlName="platR" #platR>
-            <mat-hint align="end" *ngIf="platR.value.length>0">{{platR.value.length}}/{{fieldMaxLength['platR']}}</mat-hint>
+            <mat-hint align="end" *ngIf="platR.value.length>0">{{platR.value.length}}
+              /{{fieldMaxLength['platR']}}</mat-hint>
           </mat-form-field>
           <button mat-raised-button color="primary" class="nsi-button"
                   (click)="selectPayer()">
@@ -67,7 +91,8 @@
           <textarea matInput role="textbox" name="primR" rows="5" autocomplete="off" style="width: 100%;"
                     formControlName="primR" #primR
           ></textarea>
-          <mat-hint align="end" *ngIf="primR.value.length>0">{{primR.value.length}}/{{fieldMaxLength['primR']}}</mat-hint>
+          <mat-hint align="end" *ngIf="primR.value.length>0">{{primR.value.length}}
+            /{{fieldMaxLength['primR']}}</mat-hint>
         </mat-form-field>
 
         <!--  Код плательщика-->
@@ -75,7 +100,8 @@
           <mat-label>!Код плательщика</mat-label>
           <input type="text" name="kplat" role="textbox" matInput autocomplete="off"
                  formControlName="kplat" #kplat>
-          <mat-hint align="end" *ngIf="kplat.value.length>0">{{kplat.value.length}}/{{fieldMaxLength['kplat']}}</mat-hint>
+          <mat-hint align="end" *ngIf="kplat.value.length>0">{{kplat.value.length}}
+            /{{fieldMaxLength['kplat']}}</mat-hint>
         </mat-form-field>
 
         <!--  Подкод плательщика-->
@@ -83,7 +109,8 @@
           <mat-label>!Подкод плательщика</mat-label>
           <input type="text" name="kplat1" role="textbox" matInput autocomplete="off"
                  formControlName="kplat1" #kplat1>
-          <mat-hint align="end" *ngIf="kplat1.value.length>0">{{kplat1.value.length}}/{{fieldMaxLength['kplat1']}}</mat-hint>
+          <mat-hint align="end" *ngIf="kplat1.value.length>0">{{kplat1.value.length}}
+            /{{fieldMaxLength['kplat1']}}</mat-hint>
         </mat-form-field>
 
         <!--  Подкод плательщика-->
@@ -91,7 +118,8 @@
           <mat-label>!Подкод плательщика</mat-label>
           <input type="text" name="kplat3" role="textbox" matInput autocomplete="off"
                  formControlName="kplat3" #kplat3>
-          <mat-hint align="end" *ngIf="kplat3.value.length>0">{{kplat3.value.length}}/{{fieldMaxLength['kplat3']}}</mat-hint>
+          <mat-hint align="end" *ngIf="kplat3.value.length>0">{{kplat3.value.length}}
+            /{{fieldMaxLength['kplat3']}}</mat-hint>
         </mat-form-field>
 
         <!--  Примечание-->
@@ -109,7 +137,8 @@
             <mat-label>!Номер договара</mat-label>
             <input type="text" name="nDog" role="textbox" matInput autocomplete="off"
                    formControlName="nDog" #nDog>
-            <mat-hint align="end" *ngIf="nDog.value.length>0">{{nDog.value.length}}/{{fieldMaxLength['nDog']}}</mat-hint>
+            <mat-hint align="end" *ngIf="nDog.value.length>0">{{nDog.value.length}}
+              /{{fieldMaxLength['nDog']}}</mat-hint>
           </mat-form-field>
 
           <mat-form-field style="width: 30%;margin-left: 5%">

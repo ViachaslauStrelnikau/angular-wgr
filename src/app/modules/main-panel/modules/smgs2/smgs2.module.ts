@@ -26,6 +26,7 @@ import {VgctgrDangrDetailsComponent} from "./forms/vgctgr-form/vgctgr-dangr-deta
 import {VgctgrGrDetailsComponent} from "./forms/vgctgr-form/vgctgr-gr-details/vgctgr-gr-details.component";
 import {VgctgrTreeComponent} from "./forms/vgctgr-form/vgctgr-tree/vgctgr-tree.component";
 import {Smgs2FormComponent} from "./smgs2-form/smgs2-form.component";
+import {DragDropModule} from "@angular/cdk/drag-drop";
 
 
 @NgModule({
@@ -59,7 +60,8 @@ import {Smgs2FormComponent} from "./smgs2-form/smgs2-form.component";
     MaterialModule,
     ReactiveFormsModule,
     DialogModule,
-    FormsModule
+    FormsModule,
+    DragDropModule
   ]
 })
 export class Smgs2Module { }
