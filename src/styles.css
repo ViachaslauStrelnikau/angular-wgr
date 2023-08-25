@@ -18,10 +18,37 @@ body {
 }
 
 .form-general {
-  margin-top: 5px;
-  height: calc(100% - 50px);
-  position: relative;
+  /*margin-top: 5px;*/
+  /*height: calc(100% - 50px);*/
+  /*position: relative;*/
+  height: 100%;
+  display: flex;
+  flex-direction: column;
   overflow: auto;
+}
+
+
+.dialog-container{
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/*настройка листьев деревьев*/
+.mat-tree-node{
+  width: 100%;
+}
+.nodeTxt{
+  font-family: Roboto,Helvetica Neue,sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  word-wrap: break-word;
+  text-align: start;
+}
+
+/*разрешаем диалогам занимать весь экран*/
+.mat-mdc-dialog-content{
+  max-height: 100vh !important;
 }
 
 /*оптимизации для экранов мобильных телефонов*/

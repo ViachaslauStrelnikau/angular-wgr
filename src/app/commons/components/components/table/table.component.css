@@ -6,15 +6,18 @@ table th:hover .resize-handle {
   opacity: 1;
   transition: .3s ease-in-out;
 }
+/*цвет выбранной строки*/
 .selected{
-  background-color: darkgray;
+  background-color: darkgray!important;
 }
+/*Шрифт заголовка*/
 .header-text{
   color: black;
   flex: 1;
   text-align: center;
   font:bold 14px tahoma, arial, verdana, sans-serif;
 }
+/*шрифт таблицы*/
 .table-text{
   font:normal 14px tahoma, arial, verdana, sans-serif;
 }
@@ -27,16 +30,22 @@ table th:hover .resize-handle {
 .zebra{
   background-color: rgba(211, 211, 211, 0.16);
 }
-.mat-row:hover .mat-cell {
+/*цвет строки когда над ней проходит курсор*/
+.mat-mdc-row:hover .mat-mdc-cell {
   background-color: rgba(169, 169, 169, 0.34);
   cursor: pointer;
 }
-.mat-header-cell {
+/*настройка ячеек заголовка*/
+.mat-mdc-header-cell {
   border-right: 1px solid darkgray;
+  border-top: 1px solid darkgray;
+  border-bottom: 1px solid darkgray;
 }
-.mat-cell {
+/*настройка ячеек таблицы*/
+.mat-mdc-cell {
   text-align: center;
   border-right: 1px solid lightgrey;
+  /*border-bottom: 1px solid lightgrey;*/
 }
 
 .resize-handle {
@@ -66,7 +75,8 @@ table th:hover .resize-handle {
 }
 
 .full-width-table {
-  width: 100%;
+  width:max-content;
+  /*width: 100%;*/
 }
 
 .mat-divider {
@@ -78,6 +88,7 @@ table th:hover .resize-handle {
   width: 100%;
   display: flex;
   flex-direction: column;
+  overflow-y: hidden;
 }
 
 .user-table-container {
@@ -114,7 +125,6 @@ table th:hover .resize-handle {
 }
 .header-menu-btn{
   margin-left: auto;
-
 }
 
 .top-bar {
@@ -130,17 +140,18 @@ table th:hover .resize-handle {
 }
 
 /*управление страницами*/
-.mat-paginator {
+mat-paginator {
   height: 50px; /* Set the desired height */
   display: flex;
-  align-items: center; /* Vertically center the content */
+  align-items: center!important; /* Vertically center the content */
   justify-content: center;
+  background-color: darkgray;
 }
 
-:host >>> .mat-paginator-container{
-  min-height: 50px;
-  height: 50px;
-}
+/*:host >> .mat-paginator-container{*/
+/*  min-height: 50px;*/
+/*  height: 50px;*/
+/*}*/
 .menu-label{
   padding-left: 10px;
 }

@@ -1,22 +1,24 @@
-<app-nsi-component-container
-  [title]="'!Справочник опасных грузов'">
+<div class="dialog-container">
+  <mat-toolbar color="primary" class="header-general">!Справочник опасных грузов</mat-toolbar>
   <mat-toolbar>
     <app-search-field
       [searchString]="params.query"
       (search)="onSearch($event)"
     ></app-search-field>
   </mat-toolbar>
-  <app-table
-    [columns]="columns"
-    [url]="url"
-    [selModel]="selModel"
-    totalProperty="total"
-    fetchMethod="post"
-    [params]="params"
-    (dblclickTable)="dblclick($event)"
-  ></app-table>
+  <mat-dialog-content>
+    <app-table
+      [columns]="columns"
+      [url]="url"
+      [selModel]="selModel"
+      totalProperty="total"
+      fetchMethod="post"
+      [params]="params"
+      (dblclickTable)="dblclick($event)"
+    ></app-table>
+  </mat-dialog-content>
   <!--  Кнопки управления диалогом-->
-  <div mat-dialog-actions style="float: right;">
+  <mat-dialog-actions>
     <button mat-raised-button (click)="select()"
             [disabled]="selectedRecords.length===0">
       <mat-icon [svgIcon]="'select'"></mat-icon>
@@ -26,6 +28,6 @@
       <mat-icon [svgIcon]="'exit'"></mat-icon>
       !Отмена
     </button>
-  </div>
-</app-nsi-component-container>
+  </mat-dialog-actions>
+</div>
 

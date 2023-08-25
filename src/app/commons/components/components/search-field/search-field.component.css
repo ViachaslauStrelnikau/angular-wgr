@@ -1,0 +1,6 @@
+:host >>> .small-input .mat-mdc-text-field-wrapper {
+
+  padding-bottom: -10px !important;
+  padding-top: 1px!important;
+  height: 40px!important;
+}

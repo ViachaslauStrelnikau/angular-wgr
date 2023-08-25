@@ -1,7 +1,7 @@
-<div class="container">
+<div class="dialog-container">
   <mat-toolbar color="primary" class="header-general">!Отправитель</mat-toolbar>
   <!--  Форма отправителя-->
-  <form action="" [formGroup]="form" class="form-general">
+  <mat-dialog-content [formGroup]="form">
     <div class="name">
       <!--  Наименование-->
       <mat-form-field>
@@ -95,9 +95,9 @@
         <mat-hint align="end" *ngIf="g_2inn.value.length>0">{{g_2inn.value.length}}/{{fieldMaxLength['g_2inn']}}</mat-hint>
       </mat-form-field>
     </div>
-  </form>
+  </mat-dialog-content>
 
-  <div mat-dialog-actions style="display: flex;justify-content: space-between;">
+  <mat-dialog-actions style="display: flex;justify-content: space-between;">
     <div style=" justify-content: flex-start;">
       <button mat-raised-button
               (click)="clearForm()">
@@ -115,5 +115,5 @@
         !Закрыть
       </button>
     </div>
-  </div>
+  </mat-dialog-actions>
 </div>

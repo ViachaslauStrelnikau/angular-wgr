@@ -17,7 +17,7 @@ import {NsiFieldOpts} from "../../../../../../../commons/components/components/n
   templateUrl: './g24-details.component.html',
   styleUrls: ['./g24-details.component.css'],
   providers: [
-    {provide: DateAdapter, useClass: MomentDateAdapter, deps: [MAT_DATE_LOCALE]},
+    {provide: DateAdapter, useClass: MomentDateAdapter, deps: []},
     {
       provide: MAT_DATE_FORMATS, useValue: {
         parse: {

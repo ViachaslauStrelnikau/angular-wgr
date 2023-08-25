@@ -33,3 +33,7 @@
   width: 100%;
   overflow: auto;
 }
+.lang-combo-container{
+  margin-left: auto;
+  width:200px
+}

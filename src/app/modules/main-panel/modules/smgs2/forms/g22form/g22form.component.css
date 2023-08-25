@@ -1,7 +1,10 @@
-.container{
-  height: calc(100% - 53px);
-  padding: 3px;
-  position: relative;
+/*.container{*/
+/*  height: 100%;*/
+/*  display: flex;*/
+/*  flex-direction: column;*/
+/*}*/
+mat-dialog-content{
+  flex-grow: 1;
 }
 .tabs{
   height: calc(100% - 50px);

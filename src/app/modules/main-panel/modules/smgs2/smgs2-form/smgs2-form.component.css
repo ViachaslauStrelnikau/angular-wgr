@@ -24,15 +24,21 @@ mat-form-field textarea {
 /*  font-family: Roboto, "Helvetica Neue", sans-serif;*/
 /*}*/
 
-:host >>> .small-button-withwrap .mat-button-wrapper {
+
+/*настройка маленьких кнопок*/
+:host >>>  .small-button-withwrap{
   display: flex !important;
   position: relative;
   line-height: normal;
   justify-content: center !important;
+  font-family: Roboto,Helvetica Neue,sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 2px;
 }
 
-:host >>> .small-button-20px .mat-button-wrapper {
-  height: 20px;
+:host >>> .small-button-20px {
+  height: 20px !important;
   display: flex !important;
   position: relative;
   white-space: nowrap;
@@ -40,32 +46,33 @@ mat-form-field textarea {
   justify-content: center !important;
 }
 
-:host >>> .small-input-bottom-padding .mat-form-field-wrapper {
-  padding-bottom: 1em !important;
-  padding-top: 0;
-  height: 40px;
-  font-size: 15px;
+:host >>> .small-input-bottom-padding .mat-mdc-text-field-wrapper {
+  padding-bottom: 1px !important;
+  padding-top: 1px!important;
+  height: 20px!important;
+  font-size: 12px;
 }
 
-:host >>> .small-textarea-bottom-padding .mat-form-field-wrapper {
-  padding-bottom: 1em !important;
-  padding-top: 0;
-  font-size: 15px;
-}
+/*:host >>> .small-textarea-bottom-padding .mat-form-field-wrapper {*/
+/*  padding-bottom: 1em !important;*/
+/*  padding-top: 0;*/
+/*  font-size: 15px;*/
+/*}*/
 
-:host >>> .mat-form-field-infix {
-  padding: 0;
-}
+/*:host >>> mat-mdc-form-field-infix {*/
+/*  padding: 0;*/
+/*}*/
 
-:host >>> .small-textarea-bottom-padding.small-thin-field .mat-form-field-infix {
-  border-top: 0;
-}
+/*:host >>> .small-textarea-bottom-padding.small-thin-field .mat-form-field-infix {*/
+/*  border-top: 0;*/
+/*}*/
 
-:host >>> .mat-form-field-appearance-legacy .mat-form-field-underline {
-  padding-bottom: 5px;
-  background-color: transparent;
-}
+/*:host >>> .mat-form-field-appearance-legacy .mat-form-field-underline {*/
+/*  padding-bottom: 5px;*/
+/*  !*background-color: transparent;*!*/
+/*}*/
 
+/*строка меню*/
 :host >>> .bottom-toolbar .mat-toolbar-single-row {
   position: relative !important;
   width: 100%;
@@ -73,10 +80,25 @@ mat-form-field textarea {
   overflow: hidden;
 }
 
+/*button {*/
+/*  white-space: pre-wrap !important;*/
+/*}*/
+
+/*шрифт в инпутах*/
 .outlined-input {
-  border: 1px solid rgba(211, 211, 211, 0.9) !important;
+  font:normal 11pt tahoma, arial, verdana, sans-serif;
+}
+/*Отступы в инпутах*/
+:host >>>.mat-mdc-text-field-wrapper{
+  padding: 3px!important;
+  background-color: transparent !important;
+}
+:host >>>.mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix{
+  padding: 0px!important;
+  min-height:0 !important;
 }
 
-button {
-  white-space: pre-wrap !important;
+/*цвет границ в инпутах*/
+:host >>> .mdc-notched-outline > * {
+  border-color: lightgray !important;
 }

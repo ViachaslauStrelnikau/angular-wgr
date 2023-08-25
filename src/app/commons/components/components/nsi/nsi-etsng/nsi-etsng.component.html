@@ -1,5 +1,5 @@
-<app-nsi-component-container
-  [title]="'!Справочник кодов ЕТСНГ'">
+<div class="dialog-container">
+  <mat-toolbar color="primary" class="header-general">!Справочник кодов ЕТСНГ</mat-toolbar>
   <mat-toolbar class="toolbar">
     <app-search-field style="justify-content: flex-start"
                       [searchString]="params.query"
@@ -10,18 +10,19 @@
       <mat-radio-button value="false">!ЕТСНГ</mat-radio-button>
     </mat-radio-group>
   </mat-toolbar>
-  <app-table
-    [columns]="columns"
-    [url]="url"
-    totalProperty="total"
-    fetchMethod="post"
-    [params]="params"
-    [selModel]="selModel"
-    (dblclickTable)="dblclick($event)"
-
-  ></app-table>
+  <mat-dialog-content>
+    <app-table
+      [columns]="columns"
+      [url]="url"
+      totalProperty="total"
+      fetchMethod="post"
+      [params]="params"
+      [selModel]="selModel"
+      (dblclickTable)="dblclick($event)"
+    ></app-table>
+  </mat-dialog-content>
   <!--  Кнопки управления диалогом-->
-  <div mat-dialog-actions style="float: right;">
+  <mat-dialog-actions style="float: right;">
     <button mat-raised-button (click)="select()"
             [disabled]="selModel.selected.length===0">
       <mat-icon [svgIcon]="'select'"></mat-icon>
@@ -31,5 +32,5 @@
       <mat-icon [svgIcon]="'exit'"></mat-icon>
       !Отмена
     </button>
-  </div>
-</app-nsi-component-container>
+  </mat-dialog-actions>
+</div>

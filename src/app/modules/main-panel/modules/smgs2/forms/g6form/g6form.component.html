@@ -1,6 +1,6 @@
-<div class="container">
+<div class="dialog-container">
   <mat-toolbar color="primary" class="header-general">!Станции</mat-toolbar>
-  <form [formGroup]="form" class="form-general">
+  <mat-dialog-content [formGroup]="form">
     <mat-tab-group formArrayName="cimSmgsDocses13" class="tabs"
                    [selectedIndex]="selectedTab"
                    (selectedTabChange)="tabChanged($event)"
@@ -56,9 +56,9 @@
         !Удалить
       </button>
     </div>
-  </form>
+  </mat-dialog-content>
   <!--  Кнопки управления диалогом-->
-  <div mat-dialog-actions style="float: right;">
+  <mat-dialog-actions  style="float: right;">
     <button mat-raised-button (click)="save()" [disabled]="form.invalid">
       <mat-icon [svgIcon]="'save'"></mat-icon>
       Ok
@@ -67,5 +67,5 @@
       <mat-icon [svgIcon]="'exit'"></mat-icon>
       Отмена
     </button>
-  </div>
+  </mat-dialog-actions>
 </div>

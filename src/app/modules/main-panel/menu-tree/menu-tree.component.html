@@ -1,4 +1,4 @@
-<div class="tree-cintainer">
+<div class="tree-container">
 <!--  строка поиска-->
   <mat-form-field class="sticky-search">
     <input matInput minlength="2" (keyup)="searchValueChanged($event)" placeholder="{{'search'|translate}}" #input>
@@ -9,28 +9,30 @@
     <mat-tree-node *matTreeNodeDef="let node"
                    matTreeNodePadding
                    [ngClass]="{'nodSelected': menuTreeService.selectedNodeSubscription.getValue()===node}"
-                   [@simpleFade]="node.level?1:0">
+                   [@simpleFade]="node.level?1:0" >
       <!-- use a disabled button to provide padding for tree leaf -->
       <button mat-icon-button disabled style="width: 1em"></button>
-      <button mat-icon-button (click)="onTreeClick(node)" appHighlightHover>
+      <button mat-icon-button
+              (click)="onTreeClick(node)"
+              class="mat-tree-node">
         <mat-icon [svgIcon]=getIcon(node)></mat-icon>
-        <span [innerHTML]="'MenuTree.'+node.name|translate| highlight:searchValue"></span>
+        <span [innerHTML]="'MenuTree.'+node.name|translate| highlight:searchValue" class="nodeTxt"></span>
       </button>
     </mat-tree-node>
 
     <!-- This is the tree node template for expandable nodes -->
     <mat-tree-node *matTreeNodeDef="let node;when: hasChild"
                    matTreeNodePadding
-                   appHighlightHover
                    [ngClass]="{'mat-menu-item-highlighted': menuTreeService.selectedNodeSubscription.getValue()===node}"
                    [@simpleFade]="node.level?1:0"
     >
       <button mat-icon-button
               matTreeNodeToggle
+              class="mat-tree-node"
               (click)="onTreeClick(node)">
         <mat-icon>{{getNodeIcon(node)}}</mat-icon>
         <mat-icon [svgIcon]="treeControl.isExpanded(node)?icons.FOLDER_OPENED:icons.FOLDER"></mat-icon>
-        <span [innerHTML]="node.name| highlight:searchValue"></span>
+        <span [innerHTML]="node.name| highlight:searchValue" class="nodeTxt"></span>
       </button>
     </mat-tree-node>
   </mat-tree>

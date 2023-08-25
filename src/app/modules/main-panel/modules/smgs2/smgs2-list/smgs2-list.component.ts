@@ -14,8 +14,14 @@ export class Smgs2List implements OnInit {
   columns:Column[]=[
     {name: 'hid', dataIndex: 'hid', width: 10,dataType:'number'},
     {name: 'un', dataIndex: 'un', width: 30},
-    {name: 'vags', dataIndex: 'vags', width: 20},
-    {name: 'konts', dataIndex: 'konts', width: 20},
+    {name: 'numClaim', dataIndex: 'numClaim', width: 30},
+    {name: 'vagsCount', dataIndex: 'vagsCount', width: 10},
+    {name: 'vags', dataIndex: 'vags', width: 30},
+    {name: 'contsCount', dataIndex: 'contsCount', width: 10},
+    {name: 'konts', dataIndex: 'konts', width: 30},
+    {name: 'npoezd', dataIndex: 'npoezd', width: 30},
+    {name: 'messCount', dataIndex: 'messCount', width: 10},
+    {name: 'gng', dataIndex: 'gng', width: 30},
     {name: 'dattr', dataIndex: 'dattr', width: 30}
   ];
   buttons:Button[]=[

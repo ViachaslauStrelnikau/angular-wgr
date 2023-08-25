@@ -29,7 +29,7 @@ import {CdkDragDrop, moveItemInArray} from "@angular/cdk/drag-drop";
   templateUrl: './g23form.component.html',
   styleUrls: ['./g23form.component.css'],
   providers: [
-    {provide: DateAdapter, useClass: MomentDateAdapter, deps: [MAT_DATE_LOCALE]},
+    {provide: DateAdapter, useClass: MomentDateAdapter, deps: []},
     {
       provide: MAT_DATE_FORMATS, useValue: {
         parse: {

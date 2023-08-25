@@ -2,3 +2,6 @@
   display: flex;
   justify-content: space-between;
 }
+mat-dialog-content{
+  flex-grow: 1;
+}

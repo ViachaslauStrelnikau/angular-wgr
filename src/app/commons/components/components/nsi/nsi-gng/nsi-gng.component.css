@@ -2,3 +2,24 @@
   display: flex;
   justify-content: space-between;
 }
+
+/*настрока пунктов списка выбора языка */
+.select-lang-option {
+  width: 95px;
+  font-size: 14px;
+  margin-left: 40px;
+  padding: 0;
+}
+.serach-feild{
+  float: left
+}
+
+.lang-toggle{
+  display: flex;
+  float: right;
+  margin-right: 15px
+}
+
+.lang-toggler-not-first{
+  margin-left: 15px
+}

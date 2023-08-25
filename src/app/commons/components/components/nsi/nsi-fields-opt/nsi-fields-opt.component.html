@@ -1,21 +1,22 @@
-<app-nsi-component-container
-  [title]="'!Справочник видов документов'">
+<div class="dialog-container">
+  <mat-toolbar color="primary" class="header-general">!Справочник видов документов</mat-toolbar>
   <mat-toolbar>
     <app-search-field
       [searchString]="params.query"
       (search)="onSearch($event)"
     ></app-search-field>
   </mat-toolbar>
-  <app-table
-    [columns]="columns"
-    [url]="url"
-    totalProperty="total"
-    fetchMethod="post"
-    [params]="params"
-    [selModel]="selModel"
-    (dblclickTable)="dblclick($event)"
-
-  ></app-table>
+  <mat-dialog-content>
+    <app-table
+      [columns]="columns"
+      [url]="url"
+      totalProperty="total"
+      fetchMethod="post"
+      [params]="params"
+      [selModel]="selModel"
+      (dblclickTable)="dblclick($event)"
+    ></app-table>
+  </mat-dialog-content>
   <!--  Кнопки управления диалогом-->
   <div mat-dialog-actions style="float: right;">
     <button mat-raised-button (click)="select()"
@@ -28,4 +29,4 @@
       !Отмена
     </button>
   </div>
-</app-nsi-component-container>
+</div>

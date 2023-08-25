@@ -1,4 +1,4 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {Component, Inject, Input, OnInit} from '@angular/core';
 import {FormControl, FormGroup, Validators} from "@angular/forms";
 import {Smgs2Service} from "./smgs2.service";
 import {
@@ -41,6 +41,7 @@ import {ActivatedRoute, Params} from "@angular/router";
 import {Icons} from "../../../../../commons/icons";
 import {CanComponentDeactivate} from "../../../../../service/can-deactivate/can-component-deactivate";
 import {Observable} from "rxjs";
+import {MAT_FORM_FIELD_DEFAULT_OPTIONS} from "@angular/material/form-field";
 
 
 @Component({
@@ -49,7 +50,7 @@ import {Observable} from "rxjs";
   styleUrls: ['./smgs2-form.component.css'],
   providers: [
     {provide: ErrorStateMatcher, useClass: ShowOnDirtyErrorStateMatcher},
-    {provide: DateAdapter, useClass: MomentDateAdapter, deps: [MAT_DATE_LOCALE]},
+    {provide: DateAdapter, useClass: MomentDateAdapter, deps: []},
     {
       provide: MAT_DATE_FORMATS, useValue: {
         parse: {
@@ -59,7 +60,8 @@ import {Observable} from "rxjs";
           dateInput: 'DD.MM.YYYY'
         }
       }
-    }
+    },
+    {provide: MAT_FORM_FIELD_DEFAULT_OPTIONS, useValue: {appearance: 'outline', subscriptSizing: 'fixed'}}
   ]
 })
 export class Smgs2FormComponent implements OnInit, CanComponentDeactivate {
@@ -86,7 +88,7 @@ export class Smgs2FormComponent implements OnInit, CanComponentDeactivate {
     {text: '!Закрыть', iconCls: Icons.DELETE, handler: this.exit.bind(this), class: 'medium-button'}
   ]
 
-  constructor(private smgs2Service: Smgs2Service, public dialog: MatDialog, private route: ActivatedRoute) {
+  constructor(private smgs2Service: Smgs2Service, public dialog: MatDialog, private route: ActivatedRoute,@Inject(MAT_DATE_LOCALE) private _locale: string) {
   }
 
   ngOnInit(): void {

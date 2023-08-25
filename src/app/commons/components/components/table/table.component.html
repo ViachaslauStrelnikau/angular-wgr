@@ -3,7 +3,7 @@
   <aside class="top-bar" *ngIf="title">
     <mat-label id="pageTitle" class="page-title">{{title}}</mat-label>
   </aside>
-  <mat-divider></mat-divider>
+<!--  <mat-divider></mat-divider>-->
   <!--  если нет управления страницами, то не таблица занимает все место выделнное под нее-->
   <div [ngClass]="{'user-table-container':showPaginator,'user-table-container-wout-paggination':!showPaginator}">
     <table mat-table class="full-width-table" matSort matSortDisableClear aria-label="Elements">
@@ -40,7 +40,7 @@
 
 
       <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true" class="header" [hidden]="!showHeader"></tr>
-      <tr mat-row [style]="rowCls"
+      <tr mat-row [style]="rowCls" class="row"
           *matRowDef="let row;columns: displayedColumns;"
           [ngClass]="{
           selected:selModel.isSelected(row),
