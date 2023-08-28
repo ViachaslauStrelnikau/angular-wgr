@@ -1,13 +1,8 @@
 <div class="user-table-component-container">
-  <!--  Заголовок таблицы-->
-  <aside class="top-bar" *ngIf="title">
-    <mat-label id="pageTitle" class="page-title">{{title}}</mat-label>
-  </aside>
-<!--  <mat-divider></mat-divider>-->
   <!--  если нет управления страницами, то не таблица занимает все место выделнное под нее-->
-  <div [ngClass]="{'user-table-container':showPaginator,'user-table-container-wout-paggination':!showPaginator}">
-    <table mat-table class="full-width-table" matSort matSortDisableClear aria-label="Elements">
+  <div class="user-table-container">
 
+    <table mat-table class="full-width-table" matSort matSortDisableClear>
       <ng-container *ngFor="let column of columns; let i = index"
                     [matColumnDef]=column.dataIndex
                     (click)="onHeaderClick($event)">
@@ -55,12 +50,13 @@
           {{noDataMsg}}
         </td>
       </tr>
+
     </table>
   </div>
   <!--  скрытая кнопка для вывода меню столбцов-->
   <app-column-sorter
     #paggingSorter
-    style="width: 100%;align-items: center;display: flex; justify-content: center;height: 0"
+    class="sorter"
     [columns]="columns"
     [invisible]="true"
     (columnsHideShowSort)="onColumnHideShowSort($event)">
@@ -74,9 +70,11 @@
     [pageSize]="pageSize"
     [pageSizeOptions]="paginatorOptions"
     showFirstLastButtons="true"
-    aria-label="Select page">
+  >
   </mat-paginator>
 </div>
+
+<!--Колесо загрузки-->
 <div class="spinner-div" *ngIf="dataSource.loading">
   <mat-progress-spinner class="spinner" mode="indeterminate"></mat-progress-spinner>
 </div>

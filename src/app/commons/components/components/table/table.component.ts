@@ -78,9 +78,9 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   //Параметры запроса для получения данных
   @Input()
   params = {}
-  //Заголовок таблицы
-  @Input()
-  title = ''
+  // //Заголовок таблицы
+  // @Input()
+  // title = ''
 
   // Показывать заголовок колонок таблицы
   @Input()
@@ -99,7 +99,7 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   @Input()
   showNoDataMsg: boolean | undefined
   @Input()
-  noDataMsg = ' No data';
+  noDataMsg = 'No data';
 
   // // Строка выбрана
   // @Output()
@@ -121,6 +121,17 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
 
   constructor(private renderer: Renderer2, public http: HttpClient, public dialog: MatDialog) {
     this.dataSource = new TableDataSource(this);
+  }
+  ngOnInit(): void {
+    // инициализируем набор столбцов для отобраджения
+    this.initDisplayedColumns();
+
+    // Если данные предоставляет пользователь, значит переходим в офлайн режим
+    if (this.data) {
+      this.dataSource.data = this.data;
+      this.dataSource.offline = true;
+      this.dataSource.loading = false;
+    }
   }
 
   /**
@@ -149,6 +160,24 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
       this.columns = [...(<Column[]>changes['columns'].currentValue)];
       this.initDisplayedColumns();
     }
+  }
+
+  ngAfterViewInit(): void {
+    this.dataSource.sort = this.sort;
+    if (this.paginator)
+      this.paginator._intl.itemsPerPageLabel = '';
+    this.dataSource.paginator = this.paginator;
+    this.table.dataSource = this.dataSource;
+    this.setTableResize(this.matTableRef.nativeElement.clientWidth);
+
+    // this.table.renderRows();
+    this.dataSource.load();
+  }
+
+
+  ngAfterViewChecked() {
+    if (!this.columnWidthInited && this.setColumnsWidth())
+      this.columnWidthInited = true;
   }
 
   /**
@@ -211,31 +240,13 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
     // this.selectedRowsEmmiter.next(this.selModel.selected);
   }
 
-  ngAfterViewInit(): void {
-    this.dataSource.sort = this.sort;
-    if (this.paginator)
-      this.paginator._intl.itemsPerPageLabel = '';
-    this.dataSource.paginator = this.paginator;
-    this.table.dataSource = this.dataSource;
 
-    this.setTableResize(this.matTableRef.nativeElement.clientWidth);
-
-    this.initDisplayedColumns();
-    this.table.renderRows();
-    this.dataSource.load();
-  }
 
   onHeaderClick(event: MouseEvent) {
     console.log('onHeaderClick', event);
   }
 
-  ngOnInit(): void {
-    if (this.data) {
-      this.dataSource.data = this.data;
-      this.dataSource.offline = true;
-      this.dataSource.loading = false;
-    }
-  }
+
 
   initDisplayedColumns() {
     this.displayedColumns = [];
@@ -260,10 +271,11 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
     this.columns.forEach((column) => {
       totWidth += column.width;
     });
+    console.log('tableWidth:',tableWidth,'totWidth:',totWidth)
     const scale = (tableWidth - 5) / totWidth;
     this.columns.forEach((column) => {
       column.width *= scale;
-      this.setColumnWidth(column);
+      // this.setColumnWidth(column);
     });
   }
 
@@ -344,15 +356,11 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
     return true;
   }
 
-  @HostListener('window:resize', ['$event'])
+  // @HostListener('window:resize', ['$event'])
   onResize(event: MouseEvent) {
     this.setTableResize(this.matTableRef.nativeElement.clientWidth);
   }
 
-  ngAfterViewChecked() {
-    if (!this.columnWidthInited && this.setColumnsWidth())
-      this.columnWidthInited = true;
-  }
 
   onColumnHideShowSort(columns: Column[]) {
     this.columns = columns;
