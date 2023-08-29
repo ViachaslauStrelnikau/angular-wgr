@@ -12,17 +12,17 @@ import {Column} from "../../../../../commons/components/components/table/model/c
 export class Smgs2List implements OnInit {
   params:{"search.routeId": number,"search.type": number,"task": string,"tableName": string,"search.docViewType": string}
   columns:Column[]=[
-    {name: 'hid', dataIndex: 'hid', width: 10,dataType:'number'},
-    {name: 'un', dataIndex: 'un', width: 30},
-    {name: 'numClaim', dataIndex: 'numClaim', width: 30},
-    {name: 'vagsCount', dataIndex: 'vagsCount', width: 10},
-    {name: 'vags', dataIndex: 'vags', width: 30},
-    {name: 'contsCount', dataIndex: 'contsCount', width: 10},
-    {name: 'konts', dataIndex: 'konts', width: 30},
-    {name: 'npoezd', dataIndex: 'npoezd', width: 30},
-    {name: 'messCount', dataIndex: 'messCount', width: 10},
-    {name: 'gng', dataIndex: 'gng', width: 30},
-    {name: 'dattr', dataIndex: 'dattr', width: 30}
+    {name: 'hid', dataIndex: 'hid', width: 100,dataType:'number'},
+    {name: 'un', dataIndex: 'un', width: 100},
+    {name: 'numClaim', dataIndex: 'numClaim', width: 100},
+    {name: 'vagsCount', dataIndex: 'vagsCount', width: 100},
+    {name: 'vags', dataIndex: 'vags', width: 200},
+    {name: 'contsCount', dataIndex: 'contsCount', width: 100},
+    {name: 'konts', dataIndex: 'konts', width: 100},
+    {name: 'npoezd', dataIndex: 'npoezd', width: 100},
+    {name: 'messCount', dataIndex: 'messCount', width: 100},
+    {name: 'gng', dataIndex: 'gng', width: 200},
+    {name: 'dattr', dataIndex: 'dattr', width: 200}
   ];
   buttons:Button[]=[
     {text:'search',iconCls:Icons.SEARCH},

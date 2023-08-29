@@ -24,11 +24,6 @@
   /*border: 1px green solid;*/
 }
 
-/*table th {*/
-/*  position: relative;*/
-/*}*/
-
-
 /*цвет выбранной строки*/
 .selected{
   background-color: darkgray!important;
@@ -36,23 +31,26 @@
 /*Шрифт заголовка*/
 .header-text{
   color: black;
-  flex: 1;
-  text-align: center;
+  /*flex: 1;*/
+  margin-left: auto;
+  margin-right: auto;
+  /*text-align: center;*/
   font:bold 14px tahoma, arial, verdana, sans-serif;
 }
-/*шрифт таблицы*/
-.table-text{
-  font:normal 14px tahoma, arial, verdana, sans-serif;
+/*Цвет заголовка*/
+.header{
+  background-color: lightgrey;
 }
-
-/*отступ текста в таблице, чтобы лучше влазил в мобильную весрию*/
-:host >>> th.mat-header-cell{
-  padding-left: 5px!important;
-  padding-right: 5px!important;
+/*расположение элементов в заголовке*/
+.header-cell{
+  display: flex;
+  flex-direction: column;
+  /*justify-content: space-between;*/
+  /*align-items: center;*/
 }
-/*Цвет зебры строк таблицы*/
-.zebra{
-  background-color: rgba(211, 211, 211, 0.16);
+/*расположение кнопкм меню*/
+.header-menu-btn{
+  margin-left: auto;
 }
 
 /*настройка ячеек заголовка*/
@@ -60,12 +58,6 @@
   border-right: 1px solid darkgray;
   border-top: 1px solid darkgray;
   border-bottom: 1px solid darkgray;
-}
-/*настройка ячеек таблицы*/
-.mat-mdc-cell {
-  text-align: center;
-  border-right: 1px solid lightgrey;
-  /*border-bottom: 1px solid lightgrey;*/
 }
 
 
@@ -90,6 +82,30 @@ table th:hover .resize-handle {
   transition: .3s ease-in-out;
 }
 
+
+/*шрифт таблицы*/
+.table-text{
+  font:normal 14px tahoma, arial, verdana, sans-serif;
+  word-break: break-word !important;
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+  white-space: unset !important;
+  padding-left: 2px !important;
+  padding-right: 2px !important;
+}
+
+/*Цвет зебры строк таблицы*/
+.zebra{
+  background-color: rgba(211, 211, 211, 0.16);
+}
+
+/*настройка ячеек таблицы*/
+.mat-mdc-cell {
+  text-align: center;
+  border-right: 1px solid lightgrey;
+  /*border-bottom: 1px solid lightgrey;*/
+}
+
 /*Настройка колеса загрузки данных*/
 .spinner-div{
   display: inline-block;
@@ -102,39 +118,10 @@ table th:hover .resize-handle {
 .spinner{
   margin:20% auto;
 }
-
-
-
-/*.user-table-container-wout-paggination {*/
-/*  height: 100%;*/
-/*  !*overflow: auto;*!*/
-/*  !*border: 1px green solid;*!*/
-/*}*/
-
-
-.header{
-  background-color: lightgrey;
+/*разрешение узких столбцов*/
+:host >>> .mdc-data-table__table{
+  min-width: 20px;
 }
-.header-cell{
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.header-menu-btn{
-  margin-left: auto;
-}
-
-/*.top-bar {*/
-/*  height: 3em;*/
-/*  background-color: lightgrey;*/
-/*  !*color: white;*!*/
-/*  display: flex;*/
-/*  align-items: center;*/
-/*  padding-left: 5em;*/
-/*}*/
-/*.page-title{*/
-/*  margin: auto;*/
-/*}*/
 
 .sorter{
   width: 100%;
@@ -144,14 +131,6 @@ table th:hover .resize-handle {
   height: 0
 }
 
-
-/*.mat-paginator  {*/
-/*  background-color: lightgrey;*/
-/*  bottom: 0;*/
-/*  position: sticky;*/
-/*  z-index: 10;*/
-/*  width: 100%;*/
-/*}*/
 /*управление страницами*/
 mat-paginator {
   height: 50px; /* Set the desired height */
@@ -162,13 +141,6 @@ mat-paginator {
   background-color: darkgray;
 }
 
-/*:host >> .mat-paginator-container{*/
-/*  min-height: 50px;*/
-/*  height: 50px;*/
-/*}*/
-/*.menu-label{*/
-/*  padding-left: 10px;*/
-/*}*/
 /*-----------анимация--------------------*/
 mat-table {
   opacity: 0;

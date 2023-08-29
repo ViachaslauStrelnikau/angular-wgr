@@ -9,14 +9,14 @@ import {CimSmgsCarlist} from "../../../../../model/docs/cimsmgs-carlist.model";
 })
 export class VagonFormTableComponent implements OnInit {
   columns: Column[] = [
-    {dataIndex: 'nvag', width: 49},
-    {dataIndex: 'rod', width: 18},
-    {dataIndex: 'klientName', width: 18},
-    {dataIndex: 'vagOtm', width: 15},
-    {dataIndex: 'grPod', width: 19},
-    {dataIndex: 'kolOs', width: 15},
-    {dataIndex: 'taraVag', width: 28},
-    {dataIndex: 'cicternType', width:18}
+    {dataIndex: 'nvag', width: 126},
+    {dataIndex: 'rod', width: 36},
+    {dataIndex: 'klientName', width: 101},
+    {dataIndex: 'vagOtm', width: 47},
+    {dataIndex: 'grPod', width: 58},
+    {dataIndex: 'kolOs', width: 47},
+    {dataIndex: 'taraVag', width: 88},
+    {dataIndex: 'cicternType', width:47}
   ];
   @Input()
   data:CimSmgsCarlist[]=[];

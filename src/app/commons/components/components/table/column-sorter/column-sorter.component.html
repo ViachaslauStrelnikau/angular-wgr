@@ -4,7 +4,6 @@
             'menu-button':!invisible,
             'menu-button-hide':invisible
           }"
-
 >menu
 </mat-icon>
 <mat-menu #columnMenu="matMenu">
@@ -20,7 +19,7 @@
          cdkDrag
          class="item drag-drop-item"
     >
-      <div class="drop-placeholder" *cdkDragPlaceholder> </div>
+      <div class="drop-placeholder" *cdkDragPlaceholder></div>
       <mat-icon class="drag">drag_indicator</mat-icon>
       <mat-checkbox
         [checked]="!!!column.hidden">

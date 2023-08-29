@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import {MatPaginator} from '@angular/material/paginator';
 import {MatSort} from '@angular/material/sort';
-import {MatRowDef, MatTable} from '@angular/material/table';
+import {MatRow, MatRowDef, MatTable} from '@angular/material/table';
 import {TableDataSource, TableItem} from './table-datasource';
 import {HttpClient} from "@angular/common/http";
 import {Column} from "./model/column.model";
@@ -22,6 +22,7 @@ import {animate, style, transition, trigger} from "@angular/animations";
 import {CdkDragDrop, moveItemInArray} from "@angular/cdk/drag-drop";
 import {MatMenuTrigger} from "@angular/material/menu";
 import {ColumnSorterComponent} from "./column-sorter/column-sorter.component";
+import {DatePipe} from "@angular/common";
 
 @Component({
   selector: 'app-table',
@@ -37,15 +38,20 @@ import {ColumnSorterComponent} from "./column-sorter/column-sorter.component";
   ]
 })
 export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterViewChecked {
-  @ViewChild(MatPaginator) paginator!: MatPaginator;
-  @ViewChild(MatSort) sort!: MatSort;
-  @ViewChild(MatTable) table!: MatTable<TableItem>;
-  @ViewChild(MatTable, {read: ElementRef}) private matTableRef!: ElementRef;
+  @ViewChild(MatPaginator)
+  paginator!: MatPaginator;
+  @ViewChild(MatSort)
+  sort!: MatSort;
+  @ViewChild(MatTable)
+  table!: MatTable<TableItem>;
+  @ViewChild(MatTable, {read: ElementRef})
+  private matTableRef!: ElementRef;
   @ViewChild(MatMenuTrigger)
   settingMenu!: MatMenuTrigger
-
   @ViewChild('paggingSorter')
   paggingSorter!: ColumnSorterComponent;
+  @ViewChild('tableContainer')
+  private tableContainer!: ElementRef;
 
   // выбранные записи
   @Input()
@@ -119,7 +125,7 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   resizableMouseup!: (() => void);
   private columnWidthInited = false;
 
-  constructor(private renderer: Renderer2, public http: HttpClient, public dialog: MatDialog) {
+  constructor(private renderer: Renderer2, public http: HttpClient, public dialog: MatDialog,private mainEl: ElementRef) {
     this.dataSource = new TableDataSource(this);
   }
   ngOnInit(): void {
@@ -168,7 +174,7 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
       this.paginator._intl.itemsPerPageLabel = '';
     this.dataSource.paginator = this.paginator;
     this.table.dataSource = this.dataSource;
-    this.setTableResize(this.matTableRef.nativeElement.clientWidth);
+    this.setTableSize();
 
     // this.table.renderRows();
     this.dataSource.load();
@@ -234,19 +240,8 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
       }
     } else {
       this.selModel.setSelection(row);
-      // this.selectedRows = [row];
     }
-
-    // this.selectedRowsEmmiter.next(this.selModel.selected);
   }
-
-
-
-  onHeaderClick(event: MouseEvent) {
-    console.log('onHeaderClick', event);
-  }
-
-
 
   initDisplayedColumns() {
     this.displayedColumns = [];
@@ -257,13 +252,29 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   }
 
   setColumnsWidth(): boolean {
-    let result = true;
-    for (const column of this.columns) {
-      let subRes = this.setColumnWidth(column);
-      if (!subRes)
-        result = false;
-    }
-    return result;
+    // let result = true;
+    // for (const column of this.columns) {
+    //   let subRes = this.setColumnWidth(column);
+    //   if (!subRes)
+    //     result = false;
+    // }
+    // return result;
+    return  true;
+  }
+
+  setTableSize(){
+    //
+    // let totalWidth = 50;
+    // this.columns.forEach((column) => {
+    //
+    //   totalWidth += column.width;
+    //
+    // });
+    // console.log('setTableSize',totalWidth)
+    // // @ts-ignore
+    // this.table.width=totalWidth;
+    // // @ts-ignore
+    // this.renderer.setStyle(this.tableContainer.nativeElement,'width',(totalWidth+'px'))
   }
 
   setTableResize(tableWidth: number) {
@@ -306,6 +317,7 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   }
 
   mouseMove(index: number) {
+    console.log('mouseMove')
     this.resizableMousemove = this.renderer.listen('document', 'mousemove', (event) => {
       if (this.pressed && event.buttons) {
         const dx = (this.isResizingRight) ? (event.pageX - this.startX) : (-event.pageX + this.startX);
@@ -326,6 +338,7 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   }
 
   setColumnWidthChanges(index: number, width: number) {
+    console.log('setColumnWidthChanges')
     const orgWidth = this.columns[index].width;
     const dx = width - orgWidth;
     if (dx !== 0) {
@@ -341,6 +354,7 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   }
 
   setColumnWidth(column: Column): boolean {
+    console.log('setColumnWidth')
     // const className = 'mat-column-' + column.dataIndex;
     // const columnEls = Array.from(document.getElementsByClassName(className));
     // // console.log('setColumnWidth',columnEls.length,'mat-column-' + column.dataIndex)
@@ -358,6 +372,7 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
 
   // @HostListener('window:resize', ['$event'])
   onResize(event: MouseEvent) {
+    console.log('onResize')
     this.setTableResize(this.matTableRef.nativeElement.clientWidth);
   }
 
@@ -375,13 +390,12 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
     this.paggingSorter.getMenu().openMenu();
   }
 
-  onHideShowColumn(column: Column, event: Event) {
-    event.stopPropagation();
-    event.preventDefault()
-    column.hidden = !column.hidden;
-    this.initDisplayedColumns();
-
-  }
+  // onHideShowColumn(column: Column, event: Event) {
+  //   event.stopPropagation();
+  //   event.preventDefault()
+  //   column.hidden = !column.hidden;
+  //   this.initDisplayedColumns();
+  // }
 
   drop(event: CdkDragDrop<Column | any>) {
     console.log('drop', event)
@@ -389,4 +403,25 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
     this.initDisplayedColumns();
   }
 
+
+  /**
+   * Определяет значение ячейки таблицы
+   * @param column колонка
+   * @param row ряд
+   */
+  calculateCellValue(column: Column, row:MatRow) {
+    // @ts-ignore
+    let value=row[column.dataIndex];
+
+    if(!value||value.length===0||value=='null')
+      return '';
+
+    if(column.dateFormat&&column.dateFormat.length>0)
+      return new DatePipe(column.dateFormat).transform(value);
+
+    if(column.pipe)
+      return  column.pipe.transform(value,row)
+
+    return value;
+  }
 }
