@@ -207,7 +207,8 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
    * @param event
    */
   onRowClick(row: MatRowDef<any>, event: MouseEvent) {
-
+    event.stopPropagation();
+    event.preventDefault();
     // если ничего не выбрано. выбираем
     if (this.selModel.selected.length == 0) {
       this.selModel.setSelection(row);
@@ -438,8 +439,14 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
    * @param flex относительный размер
    */
   calculateFlexWidth(flex:number){
+    console.log('calculateFlexWidth')
     // общая ширина таблицы
-    let totalWidth=this.mainEl.nativeElement.offsetWidth,
+    let
+      tableTotalWidth=this.mainEl.nativeElement.querySelector('.user-table-container').scrollWidth,
+      tableWidth=this.mainEl.nativeElement.querySelector('.user-table-container').clientWidth,
+      scrollWidth=tableTotalWidth-tableWidth,
+
+      totalWidth=tableTotalWidth-scrollWidth,
       totalFlex=0;
 
     for (const column of this.columns) {
