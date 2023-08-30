@@ -7,8 +7,8 @@
                     [matColumnDef]=column.dataIndex
       >
         <th mat-header-cell *matHeaderCellDef
-            [style.width]="column.width+'px !important'"
-            [style.min-width]="column.width+'px !important'"
+            [style.width]=getColumnWidth4template(column)
+            [style.min-width]=getColumnWidth4template(column)
             [style.padding-left]="'0 !important'"
             [style.padding-right]="'0 !important'"
         >

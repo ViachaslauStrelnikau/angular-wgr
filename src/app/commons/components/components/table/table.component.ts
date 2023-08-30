@@ -424,4 +424,33 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
 
     return value;
   }
+
+  getColumnWidth4template(column: Column) {
+    // console.log('getColumnWidth4template')
+    if(!column.flex)
+      return column.width+"px !important";
+    else
+      return this.calculateFlexWidth(column.flex)+"px !important";
+  }
+
+  /**
+   * Высчитывает ширину динамического элемента таблицы
+   * @param flex относительный размер
+   */
+  calculateFlexWidth(flex:number){
+    // общая ширина таблицы
+    let totalWidth=this.mainEl.nativeElement.offsetWidth,
+      totalFlex=0;
+
+    for (const column of this.columns) {
+        // вычитаем известные значения ширин
+        if(!column.flex)
+          totalWidth=-column.width;
+        else
+          totalFlex+=column.flex;
+    }
+
+    return (totalWidth/totalFlex)*flex;
+
+  }
 }

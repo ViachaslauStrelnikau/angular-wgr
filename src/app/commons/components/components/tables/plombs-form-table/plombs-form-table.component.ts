@@ -9,8 +9,8 @@ import {CimSmgsPlomb} from "../../../../../model/docs/cimsmgs-plomb.model";
 })
 export class PlombsFormTableComponent {
   columns: Column[] = [
-    {dataIndex: 'znak', width: 49},
-    {dataIndex: 'kpl', width: 16}
+    {dataIndex: 'znak', width: 57},
+    {dataIndex: 'kpl', width: 186}
   ];
   @Input()
   data:CimSmgsPlomb[]=[];

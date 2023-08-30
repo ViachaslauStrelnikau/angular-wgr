@@ -9,12 +9,12 @@ import {CimSmgsPerevoz} from "../../../../../model/docs/cimSmgsPerevoz";
 })
 export class PerevozFormTableComponent{
   columns: Column[] = [
-    {dataIndex: 'namPer', width: 16},
-    {dataIndex: 'codePer', width: 16},
-    {dataIndex: 'stBeg', width: 25},
-    {dataIndex: 'stEnd', width: 25},
-    {dataIndex: 'codStBeg', width: 16},
-    {dataIndex: 'codStEnd', width: 16}
+    {dataIndex: 'namPer', width: 16,flex:3},
+    {dataIndex: 'codePer', width: 16,flex:2},
+    {dataIndex: 'stBeg', width: 25,flex:5},
+    {dataIndex: 'stEnd', width: 25,flex:5},
+    {dataIndex: 'codStBeg', width: 16,flex:2},
+    {dataIndex: 'codStEnd', width: 16,flex:2}
   ];
   @Input()
   data:CimSmgsPerevoz[]=[];

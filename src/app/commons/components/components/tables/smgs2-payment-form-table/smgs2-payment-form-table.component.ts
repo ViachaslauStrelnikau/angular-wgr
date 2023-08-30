@@ -9,7 +9,7 @@ import {Smgs2PaymentPipe} from "../../../../../pipes/pipes/smgs2-payment/smgs2-p
 })
 export class Smgs2PaymentFormTableComponent {
   columns: Column[] = [
-    {dataIndex: 'codDir', width: 49, pipe: new Smgs2PaymentPipe()}
+    {dataIndex: 'codDir', width: 49,flex:1, pipe: new Smgs2PaymentPipe()}
   ];
   @Input()
   data: CimSmgsPlatel[] = [];

@@ -11,10 +11,10 @@ import {Smgs2CargoG15Pipe} from "../../../../../pipes/pipes/smgs2-cargo-g15/smgs
 export class Smgs2CargoFormTableComponent implements OnInit {
 
   columns: Column[] = [
-    {dataIndex: 'nzgr', width: 49, pipe: new Smgs2CargoG15Pipe()},
-    {dataIndex: 'kypk', width: 16,columnCls:'text-align: center;font-weight:500;'},
-    {dataIndex: 'upak', width: 16,columnCls:'text-align: center;font-weight:500;'},
-    {dataIndex: 'massa', width: 15,columnCls:'text-align: center;font-weight:500;'}
+    {dataIndex: 'nzgr', width: 553, pipe: new Smgs2CargoG15Pipe()},
+    {dataIndex: 'kypk', width: 117,columnCls:'text-align: center;font-weight:500;'},
+    {dataIndex: 'upak', width: 117,columnCls:'text-align: center;font-weight:500;'},
+    {dataIndex: 'massa', width: 100,columnCls:'text-align: center;font-weight:500;'}
   ];
   @Input()
   data:CimSmgsGruz[]=[];

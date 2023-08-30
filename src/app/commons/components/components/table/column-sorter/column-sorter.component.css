@@ -4,6 +4,7 @@
 .menu-button:hover{
   color: black;
   cursor: pointer;
+  transition: .3s ease-in-out;
   /*border: 1px solid rgba(128, 128, 128, 0.53);*/
   /*border-radius: 2px;*/
 }

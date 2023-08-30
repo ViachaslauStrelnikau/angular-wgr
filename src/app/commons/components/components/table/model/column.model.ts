@@ -7,6 +7,7 @@ export interface Column {
   name?: string,
   dataIndex: string,
   width: number,
+  flex?:number,
   dateFormat?: string,
   dataType?: string,
   columnCls?:string,

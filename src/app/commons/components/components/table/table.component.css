@@ -74,7 +74,7 @@
 }
 /*Иземенение размера столбца*/
 .resize-handle:hover {
-  width: 10px;
+  width: 6px;
 }
 
 table th:hover .resize-handle {
