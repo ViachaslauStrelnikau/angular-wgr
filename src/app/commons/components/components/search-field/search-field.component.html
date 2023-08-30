@@ -1,12 +1,28 @@
-<mat-form-field class="small-input" appearance="fill">
-  <input matInput type="text" autocomplete="off"
-         [(ngModel)]="searchString">
-</mat-form-field>
-<button mat-raised-button style="margin-left: 20px"
-        *ngIf="searchString&&searchString.length>0"
-        (click)="onClear()"
->
-  <mat-icon [svgIcon]="'delete'"    style="height: 24px"></mat-icon>
-</button>
-<button mat-raised-button style="margin-left: 10px" (click)="onSearch()">!Ок</button>
+<div class="search-container">
+  <mat-form-field appearance="fill"
+                  class="search-field"
+                  [style.width]="width+'px'"
+  >
+    <input matInput
+           type="text"
+           autocomplete="off"
+           [(ngModel)]="searchString">
+  </mat-form-field>
+  <!--  Кнопка отмены поиска-->
+  <button mat-raised-button
+          class="clear-search-button"
+          *ngIf="searchString&&searchString.length>0"
+          (click)="onClear()">
+    <mat-icon
+      [svgIcon]="'delete'"
+      class="clear-search-icon"
+    ></mat-icon>
+  </button>
+  <!--  кнопка поиска-->
+  <button mat-raised-button
+          class="search-button"
+          (click)="onSearch()"
+  >!Ок
+  </button>
 
+</div>

@@ -17,8 +17,8 @@ export class NsiMassesComponent {
   url = '/Nsi_mass_view.do'
   params = {"page": 1, "start": 0, "limit": 50, query: ""}
   columns: Column[] = [
-    {name: 'headerCode', dataIndex: 'massName', width: 20},
-    {name: 'headerName', dataIndex: 'massNo', width: 20}
+    {name: 'headerCode', dataIndex: 'massName', width: 20, flex: 1},
+    {name: 'headerName', dataIndex: 'massNo', width: 20, flex: 1}
   ];
   selModel = new SelectionModel<NsiMass>(false, [], true)
 
@@ -45,7 +45,7 @@ export function openNsiMassesSelectDialog(dialog: MatDialog, data: string | unde
   let dialogRef = dialog.open(PlombsFormComponent, {
     width: '800px',
     height: '80%',
-    panelClass:'modal-panel',
+    panelClass: 'modal-panel',
     disableClose: true,
     data: data
   });

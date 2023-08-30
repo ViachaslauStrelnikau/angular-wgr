@@ -439,7 +439,7 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
    * @param flex относительный размер
    */
   calculateFlexWidth(flex:number){
-    console.log('calculateFlexWidth')
+    // console.log('calculateFlexWidth')
     // общая ширина таблицы
     let
       tableTotalWidth=this.mainEl.nativeElement.querySelector('.user-table-container').scrollWidth,

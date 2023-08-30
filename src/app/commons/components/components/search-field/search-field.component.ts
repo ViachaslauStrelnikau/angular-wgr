@@ -11,7 +11,8 @@ export class SearchFieldComponent{
   search: EventEmitter<string> = new EventEmitter<string>();
   @Input()
   searchString = '';
-
+  @Input()
+  width=300;
 
   constructor() {
   }

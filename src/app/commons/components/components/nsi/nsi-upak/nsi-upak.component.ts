@@ -13,9 +13,9 @@ export class NsiUpakComponent {
   url = '/Nsi_upak_view.do'
   params = {"page": 1, "start": 0, "limit": 50, query: ""}
   columns: Column[] = [
-    {name: 'kodOon', dataIndex: 'kodOon', width: 20},
-    {name: 'nzypRu', dataIndex: 'nzypRu', width: 20},
-    {name: 'nzypDe', dataIndex: 'nzypDe', width: 20}
+    {name: 'kodOon', dataIndex: 'kodOon', width: 20,flex:1},
+    {name: 'nzypRu', dataIndex: 'nzypRu', width: 20,flex:1},
+    {name: 'nzypDe', dataIndex: 'nzypDe', width: 20,flex:1}
   ];
   selModel= new SelectionModel<NsiUpak>(false,[],true)
 

@@ -20,25 +20,24 @@ export class NsiGngComponent {
 
   private columnsSetUp() {
     this.columns = [
-      {name: 'headerCode', dataIndex: 'code', width: 20},
-      {name: 'headerName', dataIndex: 'name', width: 20},
+      {name: 'headerCode', dataIndex: 'code', width: 20, flex:1},
+      {name: 'headerName', dataIndex: 'name', width: 20, flex:1},
     ]
     switch (this.selectedLang) {
       case 'pl':
-        this.columns.push({name: 'headerNamePl', dataIndex: 'namePl', width: 20}, {
-          name: 'headerUwagi',
-          dataIndex: 'uwagi',
-          width: 20
-        });
+        this.columns.push(
+          {name: 'headerNamePl', dataIndex: 'namePl', width: 20, flex:1},
+          {name: 'headerUwagi', dataIndex: 'uwagi', width: 20, flex:1}
+        );
         break;
       case 'de':
-        this.columns.push({name: 'headerNameDe', dataIndex: 'nameDe', width: 20});
+        this.columns.push({name: 'headerNameDe', dataIndex: 'nameDe', width: 20, flex:1});
         break;
       case 'en':
-        this.columns.push({name: 'headerNameEn', dataIndex: 'nameEn', width: 20});
+        this.columns.push({name: 'headerNameEn', dataIndex: 'nameEn', width: 20, flex:1});
         break;
       case 'cz':
-        this.columns.push({name: 'headerNameCz', dataIndex: 'nameCz', width: 20});
+        this.columns.push({name: 'headerNameCz', dataIndex: 'nameCz', width: 20, flex:1});
         break;
     }
   }
@@ -84,7 +83,7 @@ export class NsiGngComponent {
 
 export function openNsiGngSelectDialog(dialog: MatDialog, data: string | undefined) {
   let dialogRef = dialog.open(NsiGngComponent, {
-    width: '80%',
+    width: '70%',
     height: '90%',
     panelClass:'modal-panel',
     disableClose: true,

@@ -79,10 +79,12 @@ export class G22formComponent implements OnInit {
   selectCarrier() {
     let currForm = (<FormArray>this.form.controls['perevozs']).at(this.selectedTab);
     openNsiCarrierSelectDialog(this.dialog, '').subscribe((carrier: NsiCarrier) => {
-      currForm.patchValue({
-        'namPer': carrier.carrNameShort,
-        'codePer': carrier.carrNo
-      })
+      if(carrier) {
+        currForm.patchValue({
+          'namPer': carrier.carrNameShort,
+          'codePer': carrier.carrNo
+        })
+      }
     });
   }
 
@@ -92,9 +94,11 @@ export class G22formComponent implements OnInit {
   selectSta1() {
     let currForm = (<FormArray>this.form.controls['perevozs']).at(this.selectedTab);
     openNsiStaSelectDialog(this.dialog, currForm.get('stBeg')?.value).subscribe((station: NsiSta) => {
-      currForm.patchValue({
-        'stBeg': station.staName
-      })
+      if(station) {
+        currForm.patchValue({
+          'stBeg': station.staName
+        })
+      }
     });
   }
 
@@ -104,9 +108,11 @@ export class G22formComponent implements OnInit {
   selectSta2() {
     let currForm = (<FormArray>this.form.controls['perevozs']).at(this.selectedTab);
     openNsiStaSelectDialog(this.dialog, currForm.get('stEnd')?.value).subscribe((station: NsiSta) => {
-      currForm.patchValue({
-        'stEnd': station.staName
-      })
+      if(station) {
+        currForm.patchValue({
+          'stEnd': station.staName
+        })
+      }
     });
   }
 

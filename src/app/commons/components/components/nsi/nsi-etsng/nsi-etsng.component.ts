@@ -14,8 +14,8 @@ export class NsiEtsngComponent {
   url = '/Nsi_etsng_view.do'
   params = {"page": 1, "start": 0, "limit": 50, query: "", flag: true}
   columns: Column[] = [
-    {name: 'headerCode', dataIndex: 'code', width: 20},
-    {name: 'headerName', dataIndex: 'name', width: 20}
+    {name: 'headerCode', dataIndex: 'code', width: 20, flex: 1},
+    {name: 'headerName', dataIndex: 'name', width: 20, flex: 2}
   ];
   selModel = new SelectionModel<NsiEtsng>(false, [], true);
 
@@ -46,7 +46,7 @@ export function openNsiEtsngSelectDialog(dialog: MatDialog, data: string | undef
   let dialogRef = dialog.open(NsiEtsngComponent, {
     width: '600px',
     height: '90%',
-    panelClass:'modal-panel',
+    panelClass: 'modal-panel',
     disableClose: true,
     data: data ? data : ''
   });

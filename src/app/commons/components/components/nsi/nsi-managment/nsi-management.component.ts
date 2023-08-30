@@ -13,11 +13,11 @@ export class NsiManagementComponent {
   url = '/Nsi_management_view.do'
   params = {"page": 1, "start": 0, "limit": 50, query: ""}
   columns: Column[] = [
-    {name: 'headerCode', dataIndex: 'managNo', width: 20},
-    {name: 'headerZhD', dataIndex: 'mnamerus', width: 20},
-    {name: 'headerZhD', dataIndex: 'mnamelat', width: 20},
-    {name: 'headerCountry', dataIndex: 'countryname', width: 20},
-    {name: 'managName', dataIndex: 'managName', width: 20}
+    {name: 'headerCode', dataIndex: 'managNo', width: 20, flex:1},
+    {name: 'headerZhD', dataIndex: 'mnamerus', width: 20, flex:1},
+    {name: 'headerZhD', dataIndex: 'mnamelat', width: 20, flex:1},
+    {name: 'headerCountry', dataIndex: 'countryname', width: 20, flex:1},
+    {name: 'managName', dataIndex: 'managName', width: 20, flex:1}
   ];
   selModel = new SelectionModel<NsiManagement>(false, [], true)
 
@@ -45,7 +45,7 @@ export function openNsiManagmentSelectDialog(dialog:MatDialog, data:string|undef
     height: '90%',
     panelClass:'modal-panel',
     disableClose: true,
-    data: data
+    data: data?data:''
   });
   return dialogRef.afterClosed();
 }

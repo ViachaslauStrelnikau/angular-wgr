@@ -13,10 +13,10 @@ export class NsiCarrierComponent {
   url = '/Carrier_list.do'
   params = {"page": 1, "start": 0, "limit": 50, query: ""}
   columns: Column[] = [
-    {name: 'headerSt', dataIndex: 'countryNo', width: 20},
-    {name: 'headerCar', dataIndex: 'carrNo', width: 20},
-    {name: 'headerCarShort', dataIndex: 'carrNameShort', width: 20},
-    {name: 'headerCarName', dataIndex: 'carrName', width: 20}
+    {name: 'headerSt', dataIndex: 'countryNo', width: 20, flex:1},
+    {name: 'headerCar', dataIndex: 'carrNo', width: 20, flex:1},
+    {name: 'headerCarShort', dataIndex: 'carrNameShort', width: 20, flex:1},
+    {name: 'headerCarName', dataIndex: 'carrName', width: 20, flex:1}
   ];
   selModel= new SelectionModel<NsiCarrier>(false,[],true);
 

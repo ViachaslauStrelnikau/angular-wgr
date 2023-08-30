@@ -16,11 +16,11 @@ export class NsiFieldsOptComponent {
   readonly icons = Icons;
 
   columns: Column[] = [
-    {name: 'headerCoedEdi', dataIndex: 'nsiFNn', width: 20},
-    {name: 'headerCustCode', dataIndex: 'nsiFNcas', width: 20},
-    {name: 'headerName1', dataIndex: 'nsiFDesc', width: 20},
-    {name: 'headerName2', dataIndex: 'nsiFDsc2', width: 20},
-    {name: 'headerName3', dataIndex: 'nsiFDsc3', width: 20}
+    {name: 'headerCoedEdi', dataIndex: 'nsiFNn', width: 20,flex:1},
+    {name: 'headerCustCode', dataIndex: 'nsiFNcas', width: 20,flex:1},
+    {name: 'headerName1', dataIndex: 'nsiFDesc', width: 20,flex:1},
+    {name: 'headerName2', dataIndex: 'nsiFDsc2', width: 20,flex:1},
+    {name: 'headerName3', dataIndex: 'nsiFDsc3', width: 20,flex:1}
   ];
   selModel = new SelectionModel<NsiFieldOpts>(false, [], true)
 
@@ -44,7 +44,7 @@ export class NsiFieldsOptComponent {
 
 export function openNsiDieldOptSelectDialog(dialog: MatDialog, data: string | undefined) {
   let dialogRef = dialog.open(NsiFieldsOptComponent, {
-    width: '80%',
+    width: '60%',
     height: '90%',
     panelClass:'modal-panel',
     disableClose: true,

@@ -14,13 +14,13 @@ export class NsiStaComponent {
   url = '/Sta_list.do'
   params = {"page": 1, "start": 0, "limit": 50, query: ""}
   columns: Column[] = [
-    {name: 'headerStn', dataIndex: 'staName', width: 20},
-    {name: 'headerStn1', dataIndex: 'staNameCh', width: 20},
-    {name: 'headerStn2', dataIndex: 'staNameEn', width: 20},
-    {name: 'headerCode', dataIndex: 'staNo', width: 20},
-    {name: 'headerZhD', dataIndex: 'mnamerus', width: 20},
-    {name: 'headerCodeAdm', dataIndex: 'managno', width: 20},
-    {name: 'headerCountry', dataIndex: 'countryname', width: 20}
+    {name: 'headerStn', dataIndex: 'staName', width: 20, flex:1},
+    {name: 'headerStn1', dataIndex: 'staNameCh', width: 20, flex:1},
+    {name: 'headerStn2', dataIndex: 'staNameEn', width: 20, flex:1},
+    {name: 'headerCode', dataIndex: 'staNo', width: 20, flex:1},
+    {name: 'headerZhD', dataIndex: 'mnamerus', width: 20, flex:1},
+    {name: 'headerCodeAdm', dataIndex: 'managno', width: 20, flex:1},
+    {name: 'headerCountry', dataIndex: 'countryname', width: 20, flex:1}
   ];
   selModel = new SelectionModel<NsiSta>(false, [], true);
 

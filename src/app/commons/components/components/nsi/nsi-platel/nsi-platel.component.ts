@@ -13,13 +13,13 @@ export class NsiPlatelComponent {
   url = '/NsiPlatel_list.do'
   params = {"page": 1, "start": 0, "limit": 50, query: ""}
   columns: Column[] = [
-    {name: 'headerCodeAdm', dataIndex: 'dorR', width: 20},
-    {name: 'headerName', dataIndex: 'plat', width: 20},
-    {name: 'headerName', dataIndex: 'platR', width: 20},
-    {name: 'headerPayerMeth', dataIndex: 'primR', width: 20},
-    {name: 'headerPayerCode', dataIndex: 'kplat', width: 20},
-    {name: 'headerPayerCode', dataIndex: 'kplat1', width: 20},
-    {name: 'headerPayerCode', dataIndex: 'kplat2', width: 20}
+    {name: 'headerCodeAdm', dataIndex: 'dorR', width: 20,flex:1},
+    {name: 'headerName', dataIndex: 'plat', width: 20,flex:1},
+    {name: 'headerName', dataIndex: 'platR', width: 20,flex:1},
+    {name: 'headerPayerMeth', dataIndex: 'primR', width: 20,flex:1},
+    {name: 'headerPayerCode', dataIndex: 'kplat', width: 20,flex:1},
+    {name: 'headerPayerCode', dataIndex: 'kplat1', width: 20,flex:1},
+    {name: 'headerPayerCode', dataIndex: 'kplat2', width: 20,flex:1}
   ];
   selModel = new SelectionModel<NsiPlatel>(false, [], true)
 
@@ -48,7 +48,7 @@ export function openNsiPlatelSelectDialog(dialog: MatDialog, data: string | unde
     height: '90%',
     panelClass:'modal-panel',
     disableClose: true,
-    data: data
+    data: data?data:''
   });
   return dialogRef.afterClosed();
 }

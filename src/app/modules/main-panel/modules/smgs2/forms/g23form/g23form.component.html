@@ -19,7 +19,7 @@
 
             <div cdkDrag cdkDragHandle cdkDragBoundary="item drag-drop-item">
               <mat-icon>drag_indicator</mat-icon>
-              <mat-label>{{((perevoz&&perevoz.sort?perevoz.sort:0)+1).toString()}}</mat-label>
+              <mat-label>{{((perevoz && perevoz.sort ? perevoz.sort : 0) + 1).toString()}}</mat-label>
             </div>
           </div>
 
@@ -132,7 +132,7 @@
         </mat-form-field>
 
         <!--  Номер и дата договаора-->
-        <div>
+        <div style="  display: flex;align-items: center;">
           <mat-form-field style="width: 65%">
             <mat-label>!Номер договара</mat-label>
             <input type="text" name="nDog" role="textbox" matInput autocomplete="off"
@@ -168,7 +168,7 @@
     </div>
   </mat-dialog-content>
   <!--  Кнопки управления диалогом-->
-  <mat-dialog-actions  style="float: right;">
+  <mat-dialog-actions style="float: right;">
     <button mat-raised-button (click)="save()" [disabled]="form.invalid">
       <mat-icon [svgIcon]="'save'"></mat-icon>
       Ok
