@@ -442,11 +442,12 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
     // console.log('calculateFlexWidth')
     // общая ширина таблицы
     let
-      tableTotalWidth=this.mainEl.nativeElement.querySelector('.user-table-container').scrollWidth,
-      tableWidth=this.mainEl.nativeElement.querySelector('.user-table-container').clientWidth,
-      scrollWidth=tableTotalWidth-tableWidth,
-
-      totalWidth=tableTotalWidth-scrollWidth,
+      // tableTotalWidth=this.mainEl.nativeElement.querySelector('.user-table-container').scrollWidth,
+      // tableWidth=this.mainEl.nativeElement.querySelector('.user-table-container').clientWidth,
+      // scrollWidth=tableTotalWidth-tableWidth,
+      //
+      // totalWidth=tableTotalWidth-scrollWidth,
+      totalWidth=this.mainEl.nativeElement.querySelector('.user-table-container').clientWidth,
       totalFlex=0;
 
     for (const column of this.columns) {

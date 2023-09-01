@@ -4,7 +4,7 @@
     <mat-tab-group formArrayName="platels" class="tabs drag-drop-list"
                    [selectedIndex]="selectedTab"
                    (selectedTabChange)="tabChanged($event)">
-      <mat-tab class="form-tab" *ngFor="let perevoz of data; let idx = index" [formGroupName]="idx">
+      <mat-tab class="form-tab" *ngFor="let perevoz of data; let idx = index; trackBy: trackByIndexFn" [formGroupName]="idx">
 
         <ng-template mat-tab-label>
           <div
@@ -13,13 +13,10 @@
             [id]="'list-'+idx"
             [cdkDropListConnectedTo]="getAllListSubTabConnections(idx)"
             (cdkDropListDropped)="onDrop($event)"
-            (cdkDropListEntered)="onEntered()"
-            (cdkDropListExited)="onExited()"
           >
-
             <div cdkDrag cdkDragHandle cdkDragBoundary="item drag-drop-item">
               <mat-icon>drag_indicator</mat-icon>
-              <mat-label>{{((perevoz && perevoz.sort ? perevoz.sort : 0) + 1).toString()}}</mat-label>
+              <mat-label>{{ idx+1}}</mat-label>
             </div>
           </div>
 

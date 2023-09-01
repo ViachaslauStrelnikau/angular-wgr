@@ -77,8 +77,8 @@ export class G23formComponent implements OnInit {
   }
 
   private buildFormData(){
-    if(this.form)
-      this.form.removeControl('platels');
+    // if(this.form)
+    //   this.form.removeControl('platels');
 
     this.form = new FormGroup({
       platels: new FormArray([])
@@ -243,37 +243,14 @@ export class G23formComponent implements OnInit {
     this.dialogRef.close(this.form.value['platels']);
   }
 
-  onEntered() {
-    // @ts-ignore
-    // console.log('onEntered', document.querySelector('.mat-tab-body-wrapper'))
-    // @ts-ignore
-    // document.querySelector('.mat-tab-body-wrapper').classList.add('cdk-drop-list-entered');
-  }
-
-  onExited() {
-    // console.log('onExited', document.querySelector('.mat-tab-body-wrapper'))
-    // @ts-ignore
-    // document.querySelector('.mat-tab-body-wrapper').classList.remove('cdk-drop-list-entered');
-  }
-
   onDrop(event: CdkDragDrop<string[]>) {
+
     const previousIndex = parseInt(event.previousContainer.id.replace('list-', ''), 10);
     const newIndex = parseInt(event.container.id.replace('list-', ''), 10);
-    // console.log(previousIndex, newIndex, this.data[previousIndex].sort, this.data[newIndex].sort)
-
-    if (!Number.isNaN(previousIndex) && !Number.isNaN(newIndex) &&
-      previousIndex !== undefined && newIndex !== undefined && previousIndex !== newIndex) {
-      this.data[previousIndex].sort = newIndex;
-      this.data[newIndex].sort = previousIndex;
-      // @ts-ignore
-      moveItemInArray(this.form.value['platels'], previousIndex, newIndex);
-      moveItemInArray(this.data, previousIndex, newIndex);
-      this.data=[...this.data]
-      // console.log('moved',this.data,previousIndex,newIndex);
-      // this.buildFormData();
-    }
-
-
+    this.data[previousIndex].sort = newIndex;
+    this.data[newIndex].sort = previousIndex;
+    moveItemInArray(this.data, previousIndex, newIndex);
+    this.buildFormData()
   }
 
   getAllListSubTabConnections(index: number) {
@@ -285,6 +262,10 @@ export class G23formComponent implements OnInit {
       // }
     }
     return connections;
+  }
+  trackByIndexFn(index: any, item: any) {
+    // console.log(index)
+    return index
   }
 }
 
