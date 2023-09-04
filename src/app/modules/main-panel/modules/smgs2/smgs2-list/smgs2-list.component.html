@@ -1,13 +1,13 @@
 <div role="banner">
   <app-toolbar
     [buttons]="buttons"
-    prefix="docsList"
+    translatePrefix="docsList."
   ></app-toolbar>
 </div>
 <app-table class="content"
            url="/Smgs_list.do"
            [columns]="columns"
            [params]="params"
-           prefix="smgs2"
+           translatePrefix="smgs2-list."
            (dblclickTable)="smgs2DblClick($event)"
 ></app-table>

@@ -53,6 +53,10 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   @ViewChild('tableContainer')
   private tableContainer!: ElementRef;
 
+  // Префикс перевод. Принимает значение <Имя Объекта>.
+  @Input()
+  translatePrefix:string=''
+
   // выбранные записи
   @Input()
   selModel = new SelectionModel<any>(true, [], true);

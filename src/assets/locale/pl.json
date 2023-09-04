@@ -77,12 +77,39 @@
     "dbcebrest": "Статус вагонов в Бресте",
     "waitkont": "Przybycie kontenerów"
   },
-  "smgs2": {
+  "smgs2-list": {
     "hid": "Hid",
     "un": "Użytkownik",
     "vags": "Wagony",
     "konts": "Kontenery",
-    "dattr": "Utworzono"
+    "dattr": "Utworzono",
+    "numClaim": "Numer SMGS",
+    "vagsCount": "Liczba wagonów",
+    "contsCount": "Liczba kont-ów",
+    "npoezd": "№ pociągu",
+    "messCount": "Wiadomości",
+    "gng": "NHM"
+  },
+  "smgs2-form": {
+    "labelDocSort": "Numer sekwencji:",
+    "labelDocSummary": "Podsumowanie:",
+    "labelVagKontGruz": "Wagon/ kontener / ładunek",
+    "lblDopList": "Dodatkowy list",
+    "lblDopListSm": "Dodatk. list",
+    "labelSender": "Nadawca",
+    "labelCarrier": "Przewoźnik",
+    "trainNum": "№ pociągu:",
+    "btnElPerCHeck":"Sprawdź zgodność e-przesyłki",
+    "btnCopyFromTplDoc": "Skopiuj z szablonu lub dokumentu",
+    "btnChange": "Zmień",
+    "btnVed": "List",
+    "btnVag": "Wagon",
+    "btnCont": "Kontener",
+    "btnSave": "Zapisz",
+    "btnSaveExit": "Zapisz i wyjdź",
+    "btnSavePrint": "Zapisz i wydrukuj PDF",
+    "btnSavePrintFirst": "Zapisz i wyświetl podgląd",
+    "btnClose": "Zamknij"
   },
   "docsList": {
     "search": "Szukaj",

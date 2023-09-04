@@ -12,6 +12,9 @@ export class ToolbarComponent implements OnInit {
 
   @Input()
   alignRight:boolean=false;
+
+  @Input()
+  translatePrefix:string=''
   constructor() { }
 
   ngOnInit(): void {

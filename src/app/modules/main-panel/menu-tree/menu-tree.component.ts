@@ -40,12 +40,7 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
 
   private _transformer = (node: MenuNode, level: number) => {
     let txt = node.text;
-    // to work search with translate properly we need to translate node ones
-    // if (!node.children && !node.translated) {
-    //   txt = this.translatePipe.transform('MenuTree.' + node.text);
-    //   node.text = txt;
-    //   node.translated = true;
-    // }
+
     const flatNode: FlatNode = new FlatNode(
       !!node.children,
       txt,
@@ -127,8 +122,7 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
               private authService: AuthService,
               private router: Router,
               private activatedRoute: ActivatedRoute,
-              private spinner: SpinnerService,
-              private translatePipe: TranslatePipe
+              private spinner: SpinnerService
   ) {
   }
 

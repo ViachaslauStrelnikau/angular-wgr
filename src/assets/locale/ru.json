@@ -80,13 +80,42 @@
     "dbcebrest": "Статус вагонов в Бресте",
     "waitkont": "Прибытие контейнеров"
   },
-  "smgs2": {
+  "smgs2-list": {
     "hid": "Hid",
     "un": "Пользователь",
     "vags": "Вагоны",
     "konts": "Контейнеры",
-    "dattr": "Создано"
+    "dattr": "Создано",
+    "numClaim": "Номер СМГС",
+    "vagsCount": "Кол-во вагонов",
+    "contsCount": "Кол-во конт-ров",
+    "npoezd": "№ поезда",
+    "messCount": "Сообщения",
+    "gng": "ГНГ"
   },
+
+  "smgs2-form": {
+    "labelDocSort": "Порядковый номер:",
+    "labelDocSummary": "Сводная:",
+    "labelVagKontGruz": "Вагон/Контейнер/Груз",
+    "lblDopList": "Доп. лист",
+    "lblDopListSm": "Доп. лист",
+    "labelSender": "Отправитель",
+    "labelCarrier": "Перевозчик",
+    "trainNum": "Номер поезда:",
+    "btnElPerCHeck":"Проверить на соответствие электронной перевозке",
+    "btnCopyFromTplDoc": "Копия из шаблона или документа",
+    "btnChange": "Изменить",
+    "btnVed": "Ведомость",
+    "btnVag": "Вагонаая",
+    "btnCont": "Контейнерная",
+    "btnSave": "Сохранить",
+    "btnSaveExit": "Сохр-ть и Выйти",
+    "btnSavePrint": "Сохр-ть и Печать PDF",
+    "btnSavePrintFirst": "Сохр-ть и предпросмотр",
+    "btnClose": "Закрыть"
+  },
+
   "docsList": {
     "search": "Поиск",
     "preview": "Предпросмотр",

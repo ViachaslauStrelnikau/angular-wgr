@@ -30,6 +30,7 @@ import {DragDropModule} from "@angular/cdk/drag-drop";
 import {G23formItemComponent} from "./forms/g23form/g23form-item/g23form-item.component";
 import {G22formItemComponent} from "./forms/g22form/g22form-item/g22form-item.component";
 import {G6formItemComponent} from "./forms/g6form/g6form-item/g6form-item.component";
+import {TranslateModule, TranslatePipe} from "@ngx-translate/core";
 
 
 @NgModule({
@@ -67,7 +68,9 @@ import {G6formItemComponent} from "./forms/g6form/g6form-item/g6form-item.compon
     ReactiveFormsModule,
     DialogModule,
     FormsModule,
-    DragDropModule
-  ]
+    DragDropModule,
+    TranslateModule
+  ],
+  providers:[TranslatePipe]
 })
 export class Smgs2Module { }

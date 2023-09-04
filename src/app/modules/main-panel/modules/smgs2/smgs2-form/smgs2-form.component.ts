@@ -42,6 +42,7 @@ import {Icons} from "../../../../../commons/icons";
 import {CanComponentDeactivate} from "../../../../../service/can-deactivate/can-component-deactivate";
 import {Observable} from "rxjs";
 import {MAT_FORM_FIELD_DEFAULT_OPTIONS} from "@angular/material/form-field";
+import {TranslatePipe} from "@ngx-translate/core";
 
 
 @Component({
@@ -67,28 +68,35 @@ import {MAT_FORM_FIELD_DEFAULT_OPTIONS} from "@angular/material/form-field";
 export class Smgs2FormComponent implements OnInit, CanComponentDeactivate {
 
   form!: FormGroup;
+  translatePrefix: string = 'smgs2-form.'
   @Input()
   dataObj: CimSmgs = new CimSmgs()
   buttons: Button[] = [
     {
-      text: '!Ведомость', iconCls: Icons.DOCUMENT, class: 'medium-button', menu: [
-        {text: '!Вагонная', iconCls: Icons.WAGON, class: 'medium-button'},
-        {text: '!Контейнерная', iconCls: Icons.CONTAINER, class: 'medium-button'}
+      text: 'btnVed', iconCls: Icons.DOCUMENT, class: 'medium-button', menu: [
+        {text: 'btnVag', iconCls: Icons.WAGON, class: 'medium-button'},
+        {text: 'btnCont', iconCls: Icons.CONTAINER, class: 'medium-button'}
       ]
     },
-    {text: '!Сохранить', iconCls: Icons.SAVE, handler: this.saveSmgs.bind(this), class: 'medium-button'},
-    {text: '!Сохранить и выйти', iconCls: Icons.SAVE, handler: this.saveExit.bind(this), class: 'medium-button'},
-    {text: '!Сохранить и печать', iconCls: Icons.SAVE_PDF, handler: this.saveSmgs.bind(this), class: 'medium-button'},
+    {text: 'btnSave', iconCls: Icons.SAVE, handler: this.saveSmgs.bind(this), class: 'medium-button'},
+    {text: 'btnSaveExit', iconCls: Icons.SAVE, handler: this.saveExit.bind(this), class: 'medium-button'},
+    {text: 'btnSavePrint', iconCls: Icons.SAVE_PDF, handler: this.saveSmgs.bind(this), class: 'medium-button'},
     {
-      text: '!Сохранить и предпросморт',
+      text: 'btnSavePrintFirst',
       iconCls: Icons.SAVE_PDF,
       handler: this.saveAndPreview.bind(this),
       class: 'medium-button'
     },
-    {text: '!Закрыть', iconCls: Icons.DELETE, handler: this.exit.bind(this), class: 'medium-button'}
+    {text: 'btnClose', iconCls: Icons.DELETE, handler: this.exit.bind(this), class: 'medium-button'}
   ]
 
-  constructor(private smgs2Service: Smgs2Service, public dialog: MatDialog, private route: ActivatedRoute,@Inject(MAT_DATE_LOCALE) private _locale: string) {
+  constructor(
+    private smgs2Service: Smgs2Service,
+    public dialog: MatDialog,
+    private route: ActivatedRoute,
+    @Inject(MAT_DATE_LOCALE) private _locale: string,
+    private translate:TranslatePipe
+    ) {
   }
 
   ngOnInit(): void {
@@ -643,5 +651,9 @@ export class Smgs2FormComponent implements OnInit, CanComponentDeactivate {
 
   canDeactivate(): Observable<boolean> | Promise<boolean> | boolean {
     return confirm('Do you want to discard the changes?');
+  }
+
+  getTranslation(name: string) {
+    return this.translate.transform(this.translatePrefix+name)
   }
 }

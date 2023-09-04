@@ -29,8 +29,8 @@ export class Smgs2List implements OnInit {
     {text:'preview',iconCls:Icons.PREVIEW},
     {text:'pdf',iconCls:Icons.PDF},
     {text:'create',iconCls:Icons.PLUS,menu:[
-        {text:'create_vagon',iconCls:Icons.DOCUMENT,handler:this.createVag.bind(this)},
-        {text:'create_cont',iconCls:Icons.DOCUMENT}
+        {text:'create_vagon',iconCls:Icons.WAGON,handler:this.createVag.bind(this)},
+        {text:'create_cont',iconCls:Icons.CONTAINER,handler:this.createCont.bind(this)}
       ]
     }
   ];
@@ -61,6 +61,10 @@ export class Smgs2List implements OnInit {
   }
 
   createVag(){
+
+  }
+
+  createCont(){
 
   }
 

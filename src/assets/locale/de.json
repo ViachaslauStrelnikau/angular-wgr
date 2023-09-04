@@ -80,12 +80,39 @@
     "dbcebrest": "Статус вагонов в Бресте",
     "waitkont": "Container arrival"
   },
-  "smgs2": {
+  "smgs2-list": {
     "hid": "Hid",
     "un": "User",
     "vags": "Wagons",
     "konts": "Containers",
-    "dattr": "Created"
+    "dattr": "Created",
+    "numClaim": "Numer SMGS",
+    "vagsCount": "Wagon count",
+    "contsCount": "Container count",
+    "npoezd": "train №",
+    "messCount": "Messages",
+    "gng": "NHM"
+  },
+  "smgs2-form": {
+    "labelDocSort": "Serial number:",
+    "labelDocSummary": "Consolidated",
+    "labelVagKontGruz": "Car/Container/Cargo",
+    "lblDopList": "Extra List",
+    "lblDopListSm": "Extra List",
+    "labelSender": "Sender",
+    "labelCarrier": "Carrier",
+    "trainNum": "Train №:",
+    "btnElPerCHeck":"Check for compliance e-carriage",
+    "btnCopyFromTplDoc": "Copy from template or document",
+    "btnChange": "Change",
+    "btnVed": "List",
+    "btnVag": "Wagon",
+    "btnCont": "Container",
+    "btnSave": "Save",
+    "btnSaveExit": "Save&Exit",
+    "btnSavePrint": "Save&Print PDF",
+    "btnSavePrintFirst": "Save&Preview PDF",
+    "btnClose": "Close"
   },
   "docsList": {
     "search": "Search",

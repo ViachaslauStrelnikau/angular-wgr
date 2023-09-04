@@ -2,29 +2,29 @@
   <img src="./assets/images/png/smgs2.png" class="blank">
   <!--Сводная -->
   <mat-checkbox name="smgs.kind" labelPosition="before" style="left: 10px;top: 3px;position: absolute"
-                formControlName="kind">!Сводная
+                formControlName="kind">{{getTranslation('labelDocSummary')}}
   </mat-checkbox>
 
   <!-- Порядковый номер сверху-->
-  <mat-label style="left: 140px;top: 14px;width:200px;font-size:11pt;position: absolute">!Порядковый номер:</mat-label>
+  <mat-label style="left: 145px;top: 14px;width:150px;font-size:11pt;position: absolute;text-align: right">{{getTranslation('labelDocSort')}}</mat-label>
   <mat-form-field style="left: 300px;top: 3px;padding:0;width:65px;font-size:11pt;position: absolute" appearance="outline">
     <input style="padding-bottom:5px" matInput type="number" name="smgs.sort" min="0" max="999"
            formControlName="sort"/>
   </mat-form-field>
 
   <!-- номер  поезда сверху-->
-  <mat-label style="left: 380px;top: 14px;width:100px;font-size:11pt;position: absolute">!№ поезда:</mat-label>
-  <mat-form-field style="left: 470px;top: 3px;width:190px;font-size:11pt;position: absolute;" appearance="outline" >
+  <mat-label style="left: 376px;top: 14px;width:110px;font-size:11pt;position: absolute;text-align: right">{{getTranslation('trainNum')}}</mat-label>
+  <mat-form-field style="left: 490px;top: 3px;width:170px;font-size:11pt;position: absolute;" appearance="outline" >
     <input matInput type="text" style="padding-bottom:5px" name="smgs.npoezd" autocomplete="off" min="0"
            formControlName="npoezd">
   </mat-form-field>
 
   <button id="checkET" mat-raised-button class="small-button-withwrap" style="left: 675px;top: 3px;width:225px; position: absolute;"
-          (click)="checkSmgsEcarriege()">!Проверить на соответствие электронной перевозке
+          (click)="checkSmgsEcarriege()">{{getTranslation('btnElPerCHeck')}}
   </button>
 
   <button id="copyFromTemplate" mat-raised-button class="small-button-withwrap" style="left: 675px;top: 39px;width:225px;position: absolute;"
-          (click)="templateCopy()">!Копия из шаблона или документа
+          (click)="templateCopy()">{{getTranslation('btnCopyFromTplDoc')}}
   </button>
 
   <!-- перевозчкик левый верхний угол -->
@@ -34,11 +34,11 @@
   <!--  1.Отправиетель-->
   <!--Доп. лист -->
   <mat-checkbox name="smgs.g1c" labelPosition="after" style="left: 350px;top: 70px;font-size: 11pt;position: absolute"
-                formControlName="g1c">!Доп. лист
+                formControlName="g1c">{{getTranslation('lblDopList')}}
   </mat-checkbox>
   <!--Кнопка Изменить отправителя-->
   <button id="g1.change" mat-raised-button class="small-button-20px" style="left: 190px;top: 82px;position: absolute;"
-          (click)="g1change()">!Изменить
+          (click)="g1change()">{{getTranslation('btnChange')}}
   </button>
   <!--    G1-->
   <mat-form-field style="left: 73px;top: 108px;width: 543px;position: absolute" class="small-textarea-bottom-padding">
@@ -98,11 +98,11 @@
   <!--4.Получатель-->
   <!--Доп. лист -->
   <mat-checkbox name="smgs.g4c" labelPosition="after" style="left: 350px;top: 202px;font-size: 11pt;position: absolute"
-                formControlName="g4c">!Доп. лист
+                formControlName="g4c">{{getTranslation('lblDopList')}}
   </mat-checkbox>
   <!--Кнопка Изменить получателя-->
   <button id="g4.change" mat-raised-button class="small-button-20px" style="left: 190px;top: 213px;position: absolute;"
-          (click)="g4change()">!Изменить
+          (click)="g4change()">{{getTranslation('btnChange')}}
   </button>
   <!--    G4-->
   <mat-form-field style="left: 73px;top: 240px;width: 543px;position: absolute" class="small-textarea-bottom-padding">
@@ -133,7 +133,7 @@
            formControlName="g101r">
   </mat-form-field>
   <button id="g5.change" mat-raised-button class="small-button-20px" style="left: 420px;top: 375px;position: absolute"
-          (click)="g5change()">!Изменить</button>
+          (click)="g5change()">{{getTranslation('btnChange')}}</button>
   <!--g102r Жел дор-->
   <mat-form-field style="left: 540px;top: 375px;width: 74px;position: absolute" class="small-input-bottom-padding">
     <input matInput type="text" role="textbox" size="1" name="smgs.g102r" autocomplete="off" class="outlined-input"
@@ -147,7 +147,7 @@
 
   <!--  6. Пограничные станции переходов-->
   <button id="g6.change" mat-raised-button class="small-button-20px" style="left: 250px;top: 431px;position: absolute;"
-          (click)="g6change()">!Изменить
+          (click)="g6change()">{{getTranslation('btnChange')}}
   </button>
   <mat-form-field style="left: 4px;top: 455px;width: 375px;position: absolute" class="small-textarea-bottom-padding">
   <textarea matInput readonly role="textbox" name="disp.g6" style="height: 169px" class="outlined-input"
@@ -170,10 +170,10 @@
   <!--  15 Наименование груза-->
   <!--Доп. лист -->
   <mat-checkbox name="smgs.g15c" labelPosition="after" style="left: 400px;top: 628px;font-size: 11pt;position: absolute"
-                formControlName="g15c">!Доп. лист
+                formControlName="g15c">{{getTranslation('lblDopListSm')}}
   </mat-checkbox>
-  <button id="g15.change" mat-raised-button class="small-button-20px" style="left: 190px;top: 637px;position: absolute;"
-          (click)="g15change()">!Вагон/конетйнер/груз
+  <button id="g15.change" mat-raised-button class="small-button-20px" style="left: 200px;top: 637px;position: absolute;"
+          (click)="g15change()">{{getTranslation('labelVagKontGruz')}}
   </button>
   <div style="left: 4px;top: 660px;width: 901px;height: 310px; position: absolute;background-color: white;border: 1px solid rgba(211, 211, 211, 0.9)"
        class="small-textarea-bottom-padding">
@@ -223,11 +223,11 @@
   <!--  19 g2012 Пломбы-->
   <!--Доп. лист -->
   <mat-checkbox name="smgs.g19c" labelPosition="after"  style="left: 1068px;top: 624px;position: absolute" formControlName="g19c">
-    <span style="margin-left: -12px">    !Доп. лист</span>
+    <span style="margin-left: -12px">{{getTranslation('lblDopListSm')}}</span>
 
   </mat-checkbox>
   <button id="g19.change" mat-raised-button class="small-button-20px" style="left: 998px;top: 635px;width: 75px;position: absolute;"
-          (click)="plombsChange()">Изменить
+          (click)="plombsChange()">{{getTranslation('btnChange')}}
   </button>
 
   <div style="left: 909px;top: 693px;width: 260px;height: 204px;position: absolute;background-color: white">
@@ -242,8 +242,8 @@
   <!-- 20 g22 Погружено-->
   <mat-radio-group name="smgs.g22" style="left: 902px;top: 905px;position: absolute;font-size: 10pt;width: 300px"
                    formControlName="g22">
-    <mat-radio-button value="1" checked style="margin-right: 10px">Отправитель</mat-radio-button>
-    <mat-radio-button value="2">Перевозчик</mat-radio-button>
+    <mat-radio-button value="1" checked style="margin-right: 10px">{{getTranslation('labelSender')}}</mat-radio-button>
+    <mat-radio-button value="2">{{getTranslation('labelCarrier')}}</mat-radio-button>
   </mat-radio-group>
 
   <!--  21. gs_48 Способ определения массы-->
@@ -257,7 +257,7 @@
   </button>
   <!--  22. Перевозчики-->
   <button id="g22.change" mat-raised-button class="small-button-20px" style="left: 730px;top: 1021px;position: absolute;"
-          (click)="g22change()">!Изменить
+          (click)="g22change()">{{getTranslation('btnChange')}}
   </button>
 
   <button id="g22.auto" mat-raised-button class="small-button-20px" style="left: 980px;top: 1021px;position: absolute;"
@@ -275,10 +275,10 @@
   <!--  23. Уплата провозных пошлин-->
   <!--Доп. лист -->
   <mat-checkbox name="smgs.g7c" labelPosition="after" style="left: 370px;top: 1068px;font-size: 11pt;position: absolute"
-                formControlName="g7c">!Доп. лист
+                formControlName="g7c">{{getTranslation('lblDopList')}}
   </mat-checkbox>
   <button id="g23.change" mat-raised-button class="small-button-20px" style="left: 250px;top: 1076px;position: absolute;"
-          (click)="g23change()">!Изменить
+          (click)="g23change()">{{getTranslation('btnChange')}}
   </button>
   <div style="left: 4px;top: 1100px;width: 552px;height: 172px;background-color:white;position: absolute">
     <app-smgs2-payment-form-table
@@ -292,11 +292,11 @@
 
   <!--  24. Документы, приложенные отправителем-->
   <!--Доп. лист -->
-  <mat-checkbox name="smgs.g9c" labelPosition="after" style="left: 438px;top: 1273px;font-size: 11pt;position: absolute"
-                formControlName="g9c">!Доп. лист
+  <mat-checkbox name="smgs.g9c" labelPosition="after" style="left: 408px;top: 1273px;font-size: 11pt;position: absolute"
+                formControlName="g9c">{{getTranslation('lblDopList')}}
   </mat-checkbox>
   <button id="g24.change" mat-raised-button class="small-button-20px" style="left: 320px;top: 1282px;position: absolute;"
-          (click)="g24change()">!Изменить
+          (click)="g24change()">{{getTranslation('btnChange')}}
   </button>
   <mat-form-field style="left: 4px;top: 1306px;width: 550px;position: absolute" class="small-textarea-bottom-padding small-thin-field">
     <textarea matInput role="textbox" name="disp.g24" readonly autocomplete="off" style="height: 163px" class="outlined-input"
@@ -337,4 +337,5 @@
 <app-toolbar class="bottom-toolbar"
              [buttons]="buttons"
              [alignRight]="true"
+             [translatePrefix]="translatePrefix"
 ></app-toolbar>

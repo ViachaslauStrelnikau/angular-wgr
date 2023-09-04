@@ -20,6 +20,9 @@ export class ColumnSorterComponent implements OnInit {
   @Input()
   invisible=false;
 
+  // Префикс перевод. Принимает значение <Имя Объекта>.
+  @Input()
+  translatePrefix:string=''
 
   @ViewChild(MatMenuTrigger)
   settingMenu!: MatMenuTrigger

@@ -24,7 +24,7 @@
       <mat-checkbox
         [checked]="!!!column.hidden">
       </mat-checkbox>
-      <mat-label class="menu-label">{{column.name}}</mat-label>
+      <mat-label class="menu-label">{{translatePrefix+column.name|translate}}</mat-label>
     </div>
   </div>
 </mat-menu>
