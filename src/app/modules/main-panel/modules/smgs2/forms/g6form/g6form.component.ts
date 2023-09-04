@@ -3,11 +3,8 @@ import {FormArray, FormControl, FormGroup, Validators} from "@angular/forms";
 import {MatTabChangeEvent} from "@angular/material/tabs";
 import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog";
 import {CimSmgsDocs} from "../../../../../../model/docs/cimsmgs-docs";
-import {
-  openNsiStaSelectDialog
-} from "../../../../../../commons/components/components/nsi/nsi-sta/nsi-sta.component";
-import {NsiSta} from "../../../../../../commons/components/components/nsi/model/nsi-sta.model";
 import {FormControlMaxValuesModel} from "../../../../../../model/form-control/form-control-max-values.model";
+import {CdkDragDrop, moveItemInArray} from "@angular/cdk/drag-drop";
 
 @Component({
   selector: 'app-g6form',
@@ -17,7 +14,9 @@ import {FormControlMaxValuesModel} from "../../../../../../model/form-control/fo
 export class G6formComponent implements OnInit {
 
   form!: FormGroup;
-  fieldMaxLength!: FormControlMaxValuesModel
+  fieldMaxLength = new FormControlMaxValuesModel(
+    {'text': 500, 'text2': 240, 'text3': 240, 'text4': 3}
+  );
 
   selectedTab = 0;
 
@@ -28,7 +27,10 @@ export class G6formComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.fieldMaxLength = new FormControlMaxValuesModel({'text': 500, 'text2': 240, 'text3': 240, 'text4': 3});
+    this.buildFormData();
+  }
+
+  private buildFormData() {
     this.form = new FormGroup({
       cimSmgsDocses13: new FormArray([])
     })
@@ -66,26 +68,36 @@ export class G6formComponent implements OnInit {
     this.selectedTab = tabChangeEvent.index;
   }
 
-
-  selectSta() {
-    let currForm = (<FormArray>this.form.controls['cimSmgsDocses13']).at(this.selectedTab);
-    openNsiStaSelectDialog(this.dialog, currForm.get('text')?.value).subscribe(
-      (value: NsiSta) => {
-        // console.log('g2change',value)
-        if (value) {
-          currForm.patchValue({
-            text: value.staNo,
-            text2: value.staName,
-            text3: value.mnamerus,
-            text4: value.managno,
-          })
-        }
-      }
-    )
-  }
-
   save() {
     this.dialogRef.close(this.form.value['cimSmgsDocses13']);
+  }
+
+  onDrop(event: CdkDragDrop<string[]>) {
+
+    const previousIndex = parseInt(event.previousContainer.id.replace('list-', ''), 10);
+    const newIndex = parseInt(event.container.id.replace('list-', ''), 10);
+    this.data[previousIndex].sort = newIndex;
+    this.data[newIndex].sort = previousIndex;
+    moveItemInArray(this.data, previousIndex, newIndex);
+    this.buildFormData()
+  }
+
+
+  getTabsList() {
+    const tabs = [];
+    for (let i = 0; i < this.data.length; i++) {
+      tabs.push('list-' + i);
+    }
+    return tabs;
+  }
+
+  trackByIndexFn(index: any, item: any) {
+    // console.log(index)
+    return index
+  }
+
+  getFormControl(idx: number): FormGroup {
+    return <FormGroup>(<FormArray>this.form?.get('cimSmgsDocses13'))?.at(idx);
   }
 }
 
@@ -94,7 +106,7 @@ export function openG6formDialog(dialog: MatDialog, data: CimSmgsDocs[]) {
     width: '600px',
     height: '70%',
     disableClose: true,
-    panelClass:'modal-panel',
+    panelClass: 'modal-panel',
     data: data
   });
   return dialogRef.afterClosed();

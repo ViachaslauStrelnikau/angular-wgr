@@ -3,15 +3,8 @@ import {FormArray, FormControl, FormGroup, Validators} from "@angular/forms";
 import {MatTabChangeEvent} from "@angular/material/tabs";
 import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog";
 import {CimSmgsPerevoz} from "../../../../../../model/docs/cimSmgsPerevoz";
-import {
-  openNsiCarrierSelectDialog
-} from "../../../../../../commons/components/components/nsi/nsi-carrier/nsi-carrier.component";
-import {NsiCarrier} from "../../../../../../commons/components/components/nsi/model/nsi-carrier.model";
-import {
-  openNsiStaSelectDialog
-} from "../../../../../../commons/components/components/nsi/nsi-sta/nsi-sta.component";
-import {NsiSta} from "../../../../../../commons/components/components/nsi/model/nsi-sta.model";
 import {FormControlMaxValuesModel} from "../../../../../../model/form-control/form-control-max-values.model";
+import {CdkDragDrop, moveItemInArray} from "@angular/cdk/drag-drop";
 
 @Component({
   selector: 'app-g22form',
@@ -21,28 +14,29 @@ import {FormControlMaxValuesModel} from "../../../../../../model/form-control/fo
 export class G22formComponent implements OnInit {
 
   form!: FormGroup
-  fieldMaxLength!: FormControlMaxValuesModel
+  fieldMaxLength = new FormControlMaxValuesModel({
+    'admStBeg': 2,
+    'admStEnd': 2,
+    'codStBeg': 6,
+    'codStEnd': 6,
+    'codePer': 4,
+    'namPer': 80,
+    'stBeg': 48,
+    'stEnd': 48
+  });
 
   selectedTab = 0;
 
   constructor(@Inject(MAT_DIALOG_DATA) public data: CimSmgsPerevoz[],
-              private dialogRef: MatDialogRef<G22formComponent>,
-              private dialog: MatDialog
+              private dialogRef: MatDialogRef<G22formComponent>
   ) {
   }
 
   ngOnInit(): void {
-    this.fieldMaxLength = new FormControlMaxValuesModel({
-      'admStBeg': 2,
-      'admStEnd': 2,
-      'codStBeg': 6,
-      'codStEnd': 6,
-      'codePer': 4,
-      'namPer': 80,
-      'stBeg': 48,
-      'stEnd': 48
-    });
+    this.buildFormData();
+  }
 
+  private buildFormData() {
     this.form = new FormGroup({
       perevozs: new FormArray([])
     })
@@ -73,48 +67,6 @@ export class G22formComponent implements OnInit {
     })
   }
 
-  /**
-   * Выбор перевозчика
-   */
-  selectCarrier() {
-    let currForm = (<FormArray>this.form.controls['perevozs']).at(this.selectedTab);
-    openNsiCarrierSelectDialog(this.dialog, '').subscribe((carrier: NsiCarrier) => {
-      if(carrier) {
-        currForm.patchValue({
-          'namPer': carrier.carrNameShort,
-          'codePer': carrier.carrNo
-        })
-      }
-    });
-  }
-
-  /**
-   * Выбор станция отправления
-   */
-  selectSta1() {
-    let currForm = (<FormArray>this.form.controls['perevozs']).at(this.selectedTab);
-    openNsiStaSelectDialog(this.dialog, currForm.get('stBeg')?.value).subscribe((station: NsiSta) => {
-      if(station) {
-        currForm.patchValue({
-          'stBeg': station.staName
-        })
-      }
-    });
-  }
-
-  /**
-   * Выбор станции назначения
-   */
-  selectSta2() {
-    let currForm = (<FormArray>this.form.controls['perevozs']).at(this.selectedTab);
-    openNsiStaSelectDialog(this.dialog, currForm.get('stEnd')?.value).subscribe((station: NsiSta) => {
-      if(station) {
-        currForm.patchValue({
-          'stEnd': station.staName
-        })
-      }
-    });
-  }
 
   tabChanged(tabChangeEvent: MatTabChangeEvent): void {
     this.selectedTab = tabChangeEvent.index;
@@ -134,6 +86,33 @@ export class G22formComponent implements OnInit {
     // console.log('save', this.form.value);
     // console.log(this.data);
     this.dialogRef.close(this.form.value['perevozs']);
+  }
+
+  onDrop(event: CdkDragDrop<string[]>) {
+
+    const previousIndex = parseInt(event.previousContainer.id.replace('list-', ''), 10);
+    const newIndex = parseInt(event.container.id.replace('list-', ''), 10);
+    this.data[previousIndex].sort = newIndex;
+    this.data[newIndex].sort = previousIndex;
+    moveItemInArray(this.data, previousIndex, newIndex);
+    this.buildFormData()
+  }
+
+  getTabsList() {
+    const tabs = [];
+    for (let i = 0; i < this.data.length; i++) {
+      tabs.push('list-' + i);
+    }
+    return tabs;
+  }
+
+  trackByIndexFn(index: any, item: any) {
+    // console.log(index)
+    return index
+  }
+
+  getFormControl(idx: number): FormGroup {
+    return <FormGroup>(<FormArray>this.form?.get('perevozs'))?.at(idx);
   }
 }
 

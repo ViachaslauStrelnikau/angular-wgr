@@ -27,6 +27,9 @@ import {VgctgrGrDetailsComponent} from "./forms/vgctgr-form/vgctgr-gr-details/vg
 import {VgctgrTreeComponent} from "./forms/vgctgr-form/vgctgr-tree/vgctgr-tree.component";
 import {Smgs2FormComponent} from "./smgs2-form/smgs2-form.component";
 import {DragDropModule} from "@angular/cdk/drag-drop";
+import {G23formItemComponent} from "./forms/g23form/g23form-item/g23form-item.component";
+import {G22formItemComponent} from "./forms/g22form/g22form-item/g22form-item.component";
+import {G6formItemComponent} from "./forms/g6form/g6form-item/g6form-item.component";
 
 
 @NgModule({
@@ -35,8 +38,11 @@ import {DragDropModule} from "@angular/cdk/drag-drop";
     G1formComponent,
     G4formComponent,
     G6formComponent,
+    G6formItemComponent,
     G22formComponent,
+    G22formItemComponent,
     G23formComponent,
+    G23formItemComponent,
     G24formComponent,
     PlombsFormComponent,
     VgctgrFormComponent,

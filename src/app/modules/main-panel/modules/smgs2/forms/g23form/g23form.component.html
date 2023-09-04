@@ -1,158 +1,38 @@
 <div class="dialog-container">
   <mat-toolbar color="primary" class="header-general">!Уплата провозных пошлин</mat-toolbar>
   <mat-dialog-content [formGroup]="form">
-    <mat-tab-group formArrayName="platels" class="tabs drag-drop-list"
+    <mat-tab-group formArrayName="platels"
+                   class="tabs drag-drop-list"
                    [selectedIndex]="selectedTab"
                    (selectedTabChange)="tabChanged($event)">
-      <mat-tab class="form-tab" *ngFor="let perevoz of data; let idx = index; trackBy: trackByIndexFn" [formGroupName]="idx">
-
+      <mat-tab class="form-tab" *ngFor="let dataItem of data; let idx = index; trackBy: trackByIndexFn"
+               [formGroupName]="idx">
+<!--ярлылк таба-->
         <ng-template mat-tab-label>
           <div
             cdkDropList
             cdkDropListOrientation="horizontal"
             [id]="'list-'+idx"
-            [cdkDropListConnectedTo]="getAllListSubTabConnections(idx)"
+            [cdkDropListConnectedTo]="getTabsList()"
             (cdkDropListDropped)="onDrop($event)"
           >
             <div cdkDrag cdkDragHandle cdkDragBoundary="item drag-drop-item">
               <mat-icon>drag_indicator</mat-icon>
-              <mat-label>{{ idx+1}}</mat-label>
+              <mat-label>{{ idx + 1}}</mat-label>
             </div>
           </div>
-
         </ng-template>
 
-        <!--  Букв. код администрации-->
-        <div>
-          <mat-form-field style="width: 20%">
-            <mat-label>!Код</mat-label>
-            <input type="text" name="codDir" role="textbox" matInput autocomplete="off"
-                   formControlName="codDir" #codDir>
-            <mat-hint align="end" *ngIf="codDir.value.length>0">{{codDir.value.length}}
-              /{{fieldMaxLength['codDir']}}</mat-hint>
-          </mat-form-field>
-
-          <mat-form-field style="width: 60%;margin-left: 5%">
-            <mat-label>!Администрация</mat-label>
-            <input type="text" name="dorR" role="textbox" matInput autocomplete="off"
-                   formControlName="dorR" #dorR>
-            <mat-hint align="end" *ngIf="dorR.value.length>0">{{dorR.value.length}}
-              /{{fieldMaxLength['dorR']}}</mat-hint>
-          </mat-form-field>
-          <button mat-raised-button color="primary" class="nsi-button"
-                  (click)="selectManagement()">
-            ...
-          </button>
-        </div>
-
-        <!--  Перевозчик-->
-        <div>
-          <mat-form-field style="width: 20%">
-            <mat-label>!Номер</mat-label>
-            <input type="text" name="codPer" role="textbox" matInput autocomplete="off"
-                   formControlName="codPer" #codPer>
-            <mat-hint align="end" *ngIf="codPer.value.length>0">{{codPer.value.length}}
-              /{{fieldMaxLength['codPer']}}</mat-hint>
-          </mat-form-field>
-
-          <mat-form-field style="width: 60%;margin-left: 5%">
-            <mat-label>!Перевозчик</mat-label>
-            <input type="text" name="namePer" role="textbox" matInput autocomplete="off"
-                   formControlName="namePer" #namePer>
-            <mat-hint align="end" *ngIf="namePer.value.length>0">{{namePer.value.length}}
-              /{{fieldMaxLength['namePer']}}</mat-hint>
-          </mat-form-field>
-          <button mat-raised-button color="primary" class="nsi-button"
-                  (click)="selectCarrier()">
-            ...
-          </button>
-        </div>
-
-        <!--  Наименование плательщика-->
-        <div style="width: 100%">
-          <mat-form-field style="width: 85%">
-            <mat-label>!Наименование плательщика</mat-label>
-            <input type="text" name="platR" role="textbox" matInput autocomplete="off"
-                   formControlName="platR" #platR>
-            <mat-hint align="end" *ngIf="platR.value.length>0">{{platR.value.length}}
-              /{{fieldMaxLength['platR']}}</mat-hint>
-          </mat-form-field>
-          <button mat-raised-button color="primary" class="nsi-button"
-                  (click)="selectPayer()">
-            ...
-          </button>
-        </div>
-        <!--  Способ оплаты (через что)-->
-        <mat-form-field style="width: 100%;">
-          <mat-label>!Способ оплаты (через что)</mat-label>
-          <textarea matInput role="textbox" name="primR" rows="5" autocomplete="off" style="width: 100%;"
-                    formControlName="primR" #primR
-          ></textarea>
-          <mat-hint align="end" *ngIf="primR.value.length>0">{{primR.value.length}}
-            /{{fieldMaxLength['primR']}}</mat-hint>
-        </mat-form-field>
-
-        <!--  Код плательщика-->
-        <mat-form-field style="width: 100%">
-          <mat-label>!Код плательщика</mat-label>
-          <input type="text" name="kplat" role="textbox" matInput autocomplete="off"
-                 formControlName="kplat" #kplat>
-          <mat-hint align="end" *ngIf="kplat.value.length>0">{{kplat.value.length}}
-            /{{fieldMaxLength['kplat']}}</mat-hint>
-        </mat-form-field>
-
-        <!--  Подкод плательщика-->
-        <mat-form-field style="width: 100%">
-          <mat-label>!Подкод плательщика</mat-label>
-          <input type="text" name="kplat1" role="textbox" matInput autocomplete="off"
-                 formControlName="kplat1" #kplat1>
-          <mat-hint align="end" *ngIf="kplat1.value.length>0">{{kplat1.value.length}}
-            /{{fieldMaxLength['kplat1']}}</mat-hint>
-        </mat-form-field>
-
-        <!--  Подкод плательщика-->
-        <mat-form-field style="width: 100%">
-          <mat-label>!Подкод плательщика</mat-label>
-          <input type="text" name="kplat3" role="textbox" matInput autocomplete="off"
-                 formControlName="kplat3" #kplat3>
-          <mat-hint align="end" *ngIf="kplat3.value.length>0">{{kplat3.value.length}}
-            /{{fieldMaxLength['kplat3']}}</mat-hint>
-        </mat-form-field>
-
-        <!--  Примечание-->
-        <mat-form-field style="width: 100%;">
-          <mat-label>!Примечание</mat-label>
-          <textarea matInput role="textbox" name="prim" rows="5" autocomplete="off" style="width: 100%;"
-                    formControlName="prim" #prim
-          ></textarea>
-          <mat-hint align="end" *ngIf="prim.value.length>0">{{prim.value.length}}/{{fieldMaxLength['prim']}}</mat-hint>
-        </mat-form-field>
-
-        <!--  Номер и дата договаора-->
-        <div style="  display: flex;align-items: center;">
-          <mat-form-field style="width: 65%">
-            <mat-label>!Номер договара</mat-label>
-            <input type="text" name="nDog" role="textbox" matInput autocomplete="off"
-                   formControlName="nDog" #nDog>
-            <mat-hint align="end" *ngIf="nDog.value.length>0">{{nDog.value.length}}
-              /{{fieldMaxLength['nDog']}}</mat-hint>
-          </mat-form-field>
-
-          <mat-form-field style="width: 30%;margin-left: 5%">
-            <input matInput
-                   [matDatepicker]="picker"
-                   (dateChange)="pickerChange()"
-                   name="datDog"
-                   role="textbox"
-                   formControlName="datDog" #datDog>
-            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
-            <mat-datepicker #picker></mat-datepicker>
-          </mat-form-field>
-
-        </div>
-
+<!--        Форма таба -->
+        <app-g23form-item
+          [form]="getFormControl(idx)"
+          [data]="dataItem"
+          [fieldMaxLength]="fieldMaxLength"
+        >
+        </app-g23form-item>
       </mat-tab>
     </mat-tab-group>
+<!--    Кнопки управления табами-->
     <div class="tab-controls">
       <button mat-raised-button (click)="add()">
         <mat-icon [svgIcon]="'add'"></mat-icon>
@@ -168,7 +48,7 @@
   <mat-dialog-actions style="float: right;">
     <button mat-raised-button (click)="save()" [disabled]="form.invalid">
       <mat-icon [svgIcon]="'save'"></mat-icon>
-      Ok
+      !Ok
     </button>
     <button mat-raised-button [mat-dialog-close]>
       <mat-icon [svgIcon]="'exit'"></mat-icon>

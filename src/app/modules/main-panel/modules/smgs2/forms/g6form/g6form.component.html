@@ -1,51 +1,38 @@
 <div class="dialog-container">
-  <mat-toolbar color="primary" class="header-general">!Станции</mat-toolbar>
+  <mat-toolbar color="primary" class="header-general">!Уплата провозных пошлин</mat-toolbar>
   <mat-dialog-content [formGroup]="form">
-    <mat-tab-group formArrayName="cimSmgsDocses13" class="tabs"
+    <mat-tab-group formArrayName="cimSmgsDocses13"
+                   class="tabs drag-drop-list"
                    [selectedIndex]="selectedTab"
-                   (selectedTabChange)="tabChanged($event)"
-    >
-      <mat-tab class="form-tab" *ngFor="let g6 of data; let idx = index" [label]="(idx+1).toString()" [formGroupName]="idx">
-        <!--  Код станции-->
-        <mat-form-field style="width: 100%;margin-top: 15px">
-          <mat-label>!Код станции-</mat-label>
-          <input type="text" name="text" role="textbox" matInput autocomplete="off"
-                 formControlName="text" #text>
-          <mat-hint align="end" *ngIf="text.value.length>0">{{text.value.length}}/{{fieldMaxLength['text']}}</mat-hint>
-        </mat-form-field>
+                   (selectedTabChange)="tabChanged($event)">
+      <mat-tab class="form-tab" *ngFor="let dataItem of data; let idx = index; trackBy: trackByIndexFn"
+               [formGroupName]="idx">
+        <!--ярлылк таба-->
+        <ng-template mat-tab-label>
+          <div
+            cdkDropList
+            cdkDropListOrientation="horizontal"
+            [id]="'list-'+idx"
+            [cdkDropListConnectedTo]="getTabsList()"
+            (cdkDropListDropped)="onDrop($event)"
+          >
+            <div cdkDrag cdkDragHandle cdkDragBoundary="item drag-drop-item">
+              <mat-icon>drag_indicator</mat-icon>
+              <mat-label>{{ idx + 1}}</mat-label>
+            </div>
+          </div>
+        </ng-template>
+        <!--        Форма таба -->
+        <app-g6form-item
+          [form]="getFormControl(idx)"
+          [data]="dataItem"
+          [fieldMaxLength]="fieldMaxLength"
+        ></app-g6form-item>
 
-        <!--  Наименование-->
-        <div class="name">
-          <mat-form-field style="width: 100%">
-            <mat-label>!Наименование</mat-label>
-            <textarea matInput role="textbox" name="text2" rows="5" autocomplete="off" style="width: 100%;"
-                      formControlName="text2" #text2
-            ></textarea>
-            <mat-hint align="end" *ngIf="text2.value.length>0">{{text2.value.length}}/{{fieldMaxLength['text2']}}</mat-hint>
-          </mat-form-field>
-          <button mat-raised-button color="primary" class="nsi-button"
-                  (click)="selectSta()">
-            ...
-          </button>
-        </div>
-
-        <!--  Дорога-->
-        <mat-form-field style="width: 100%">
-          <mat-label>!Дорога</mat-label>
-          <input type="text" name="text3" role="textbox" matInput autocomplete="off"
-                 formControlName="text3" #text3>
-          <mat-hint align="end" *ngIf="text3.value.length>0">{{text3.value.length}}/{{fieldMaxLength['text3']}}</mat-hint>
-        </mat-form-field>
-
-        <!--  Код администрации-->
-        <mat-form-field style="width: 100%">
-          <mat-label>!Код администрации</mat-label>
-          <input type="text" name="text4" role="textbox" matInput autocomplete="off"
-                 formControlName="text4" #text4>
-          <mat-hint align="end" *ngIf="text4.value.length>0">{{text4.value.length}}/{{fieldMaxLength['text4']}}</mat-hint>
-        </mat-form-field>
       </mat-tab>
     </mat-tab-group>
+
+    <!--    Кнопки управления табами-->
     <div class="tab-controls">
       <button mat-raised-button (click)="add()">
         <mat-icon [svgIcon]="'add'"></mat-icon>
@@ -58,7 +45,7 @@
     </div>
   </mat-dialog-content>
   <!--  Кнопки управления диалогом-->
-  <mat-dialog-actions  style="float: right;">
+  <mat-dialog-actions style="float: right;">
     <button mat-raised-button (click)="save()" [disabled]="form.invalid">
       <mat-icon [svgIcon]="'save'"></mat-icon>
       Ok
