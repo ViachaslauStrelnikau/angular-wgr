@@ -1,5 +1,5 @@
 <div class="dialog-container">
-  <mat-toolbar color="primary" class="header-general">!Перевозчики</mat-toolbar>
+  <mat-toolbar color="primary" class="header-general">{{translatePrefix+'titleG22'|translate}}</mat-toolbar>
   <mat-dialog-content [formGroup]="form">
     <mat-tab-group formArrayName="perevozs"
                    class="tabs drag-drop-list"
@@ -29,20 +29,22 @@
           [fieldMaxLength]="fieldMaxLength"
           [data]="dataItem"
           [form]="getFormControl(idx)"
+          [translatePrefix]="translatePrefix"
         >
 
         </app-g22form-item>
 
       </mat-tab>
     </mat-tab-group>
+    <!--    Кнопки управления табами-->
     <div class="tab-controls">
       <button mat-raised-button (click)="add()">
         <mat-icon [svgIcon]="'add'"></mat-icon>
-        !Добавить
+        {{translatePrefix+'addBtn'|translate}}
       </button>
       <button mat-raised-button (click)="delete()">
         <mat-icon [svgIcon]="'delete'"></mat-icon>
-        !Удалить
+        {{translatePrefix+'delBtn'|translate}}
       </button>
     </div>
   </mat-dialog-content>
@@ -50,11 +52,11 @@
   <mat-dialog-actions style="float: right;">
     <button mat-raised-button (click)="save()" [disabled]="form.invalid">
       <mat-icon [svgIcon]="'save'"></mat-icon>
-      !Ok
+      {{translatePrefix+'saveBtn'|translate}}
     </button>
     <button mat-raised-button [mat-dialog-close]>
       <mat-icon [svgIcon]="'exit'"></mat-icon>
-      !Отмена
+      {{translatePrefix+'closeBtn'|translate}}
     </button>
   </mat-dialog-actions>
 </div>

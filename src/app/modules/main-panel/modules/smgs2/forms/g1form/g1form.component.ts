@@ -1,4 +1,4 @@
-import {Component, Inject, OnInit} from '@angular/core';
+import {Component, Inject, Input, OnInit} from '@angular/core';
 import {FormControl, FormGroup, Validators} from "@angular/forms";
 
 import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog";
@@ -22,6 +22,9 @@ export class G1formComponent implements OnInit {
 
   form!: FormGroup
   fieldMaxLength!:FormControlMaxValuesModel
+
+  // Префикс перевод. Принимает значение <Имя Объекта>.
+  translatePrefix:string='smgs2-g14form.'
 
   constructor(@Inject(MAT_DIALOG_DATA) public data: Smgs2G1Model,
               private dialogRef: MatDialogRef<G1formComponent>,

@@ -35,6 +35,10 @@ export class G23formItemComponent {
   @Input()
   fieldMaxLength!: FormControlMaxValuesModel
 
+  // Префикс перевод. Принимает значение <Имя Объекта>.
+  @Input()
+  translatePrefix:string='smgs2-g23form.'
+
 
   constructor(private dialog: MatDialog,
               private spinner: SpinnerService,

@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, Input, OnDestroy, OnInit} from '@angular/core';
 import {G24FormService} from "../g24-form.service";
 import {Subscription} from "rxjs";
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from "@angular/material/core";
@@ -31,6 +31,11 @@ import {NsiFieldOpts} from "../../../../../../../commons/components/components/n
   ]
 })
 export class G24DetailsComponent implements OnInit, OnDestroy {
+
+  // Префикс перевод. Принимает значение <Имя Объекта>.
+  @Input()
+  translatePrefix:string='smgs2-g24form.'
+
   doc: CimSmgsDocs = new CimSmgsDocs();
   docSub: Subscription | undefined;
   date: Moment | undefined

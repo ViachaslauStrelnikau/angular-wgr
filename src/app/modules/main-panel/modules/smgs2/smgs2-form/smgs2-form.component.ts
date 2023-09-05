@@ -107,7 +107,7 @@ export class Smgs2FormComponent implements OnInit, CanComponentDeactivate {
         this.smgs2Service.getSmgs().subscribe(
           {
             next: value => {
-              console.log(value['doc'])
+              // console.log(value['doc'])
               this.dataObj = value.doc;
               this.dataObj.type = 12;
               this.dataObj.docType1 = 7;

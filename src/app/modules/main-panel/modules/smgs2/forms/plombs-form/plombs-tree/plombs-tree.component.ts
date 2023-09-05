@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, Input, OnDestroy, OnInit} from '@angular/core';
 import {MatTreeFlatDataSource, MatTreeFlattener} from '@angular/material/tree';
 import {FlatTreeControl} from '@angular/cdk/tree';
 import {PlombFormService} from "../plomb-form.service";
@@ -30,6 +30,8 @@ export interface PlombFlatTreeNode {
   styleUrls: ['./plombs-tree.component.css']
 })
 export class PlombsTreeComponent implements OnDestroy, OnInit {
+  @Input()
+  translatePrefix:string='plombs-form.'
 
   /** Map from nested node to flattened node. This helps us to keep the same object for selection */
   nestedNodeMap = new Map<CimSmgsCarlist | CimSmgsKonlist | CimSmgsPlomb, PlombFlatTreeNode>();

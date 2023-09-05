@@ -1,4 +1,4 @@
-import {Component, Inject, OnInit} from '@angular/core';
+import {Component, Inject, Input, OnInit} from '@angular/core';
 import {FormArray, FormControl, FormGroup, Validators} from "@angular/forms";
 import {MatTabChangeEvent} from "@angular/material/tabs";
 import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog";
@@ -29,6 +29,9 @@ import {CdkDragDrop, moveItemInArray} from "@angular/cdk/drag-drop";
   ]
 })
 export class G23formComponent implements OnInit {
+  // Префикс перевод. Принимает значение <Имя Объекта>.
+  @Input()
+  translatePrefix:string='smgs2-g23form.'
   form!: FormGroup
   selectedTab = 0;
   fieldMaxLength = new FormControlMaxValuesModel({

@@ -1,7 +1,7 @@
 <div class="details">
   <!--  № Вагона-->
   <mat-form-field class="field">
-    <mat-label>!№ Вагона</mat-label>
+    <mat-label>{{translateName('nvagLbl')|translate}}</mat-label>
     <input matInput type="text"
            [(ngModel)]="value.nvag"
            (focusout)="focusOutEvent($event)"
@@ -13,17 +13,17 @@
 
   <!--  Вагон предоставлен-->
   <mat-form-field class="field" appearance="fill">
-    <mat-label>!Вагон предоставлен</mat-label>
+    <mat-label>{{translateName('vagGivenLbl')|translate}}</mat-label>
     <mat-select matNativeControl
                 [(ngModel)]="value.vagOtm">
-      <mat-option value="П">Перевозчиком</mat-option>
-      <mat-option value="О">Отправителем</mat-option>
+      <mat-option value="П">{{translateName('byCarrierLbl')|translate}}</mat-option>
+      <mat-option value="О">{{translateName('bySenderLbl')|translate}}</mat-option>
     </mat-select>
   </mat-form-field>
 
   <!--  Грузоподъемность, тн-->
   <mat-form-field class="field">
-    <mat-label>!Грузоподъемность, тн</mat-label>
+    <mat-label>{{translateName('grPodVagLbl')|translate}}</mat-label>
     <input matInput type="number" min="0" max="99999"
            [(ngModel)]="value.grPod"
            #grPod
@@ -33,7 +33,7 @@
 
   <!--  Тара-->
   <mat-form-field class="field">
-    <mat-label>!Тара, тн</mat-label>
+    <mat-label>{{translateName('taraVagLbl')|translate}}</mat-label>
     <input matInput type="number" min="0" max="99"
            [(ngModel)]="value.taraVag"
            #taraVag
@@ -43,7 +43,7 @@
 
   <!--  Оси-->
   <mat-form-field class="field">
-    <mat-label>!Количество осей</mat-label>
+    <mat-label>{{translateName('kolOsLbl')|translate}}</mat-label>
     <input matInput type="number" min="0" max="99"
            [(ngModel)]="value.kolOs"
            #kolOs
@@ -53,7 +53,7 @@
 
   <!--  Владелец вагона-->
   <mat-form-field class="field">
-    <mat-label>!Владелец вагона</mat-label>
+    <mat-label>{{translateName('vagOwnLbl')|translate}}</mat-label>
     <input matInput type="text"
            [(ngModel)]="value.klientName"
            maxlength="124"
@@ -64,7 +64,7 @@
 
   <!--  род-->
   <mat-form-field class="field">
-    <mat-label>!Род вагона</mat-label>
+    <mat-label>{{translateName("rodLbl")|translate}}</mat-label>
     <input matInput type="text"
            [(ngModel)]="value.rod"
            maxlength="20"
@@ -75,7 +75,7 @@
 
   <!--  Владелец вагона после перегрузки-->
   <mat-form-field class="field">
-    <mat-label>!Владелец вагона после перегрузки</mat-label>
+    <mat-label>{{translateName('vagOwnAfter')|translate}}</mat-label>
     <input matInput type="text"
            [(ngModel)]="value.klientName2"
            maxlength="124"

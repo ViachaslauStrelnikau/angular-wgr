@@ -7,6 +7,9 @@ import {
   openNsiCargoDanSelectDialog
 } from "../../../../../../../commons/components/components/nsi/nsi-cargo-dan/nsi-cargo-dan.component";
 import {NsiCargoDan} from "../../../../../../../commons/components/components/nsi/model/nsi-cargo-dan.model";
+import {
+  AbstractBaseComponent
+} from "../../../../../../../commons/components/components/abstract-base-component/abstract-base-component";
 
 
 @Component({
@@ -14,9 +17,10 @@ import {NsiCargoDan} from "../../../../../../../commons/components/components/ns
   templateUrl: './vgctgr-dangr-details.component.html',
   styleUrls: ['./vgctgr-dangr-details.component.css']
 })
-export class VgctgrDangrDetailsComponent implements OnInit, OnDestroy {
+export class VgctgrDangrDetailsComponent extends AbstractBaseComponent implements OnInit, OnDestroy {
 
   constructor(public ctvggrService: VgctgrService, private dialog: MatDialog) {
+    super();
   }
 
   value: CimSmgsDanGruz = new CimSmgsDanGruz();

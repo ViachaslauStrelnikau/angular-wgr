@@ -1,5 +1,5 @@
 import {Component, Input} from '@angular/core';
-import {FormArray, FormGroup} from "@angular/forms";
+import {FormGroup} from "@angular/forms";
 import {FormControlMaxValuesModel} from "../../../../../../../model/form-control/form-control-max-values.model";
 import {CimSmgsPerevoz} from "../../../../../../../model/docs/cimSmgsPerevoz";
 import {
@@ -24,6 +24,10 @@ export class G22formItemComponent {
 
   @Input()
   fieldMaxLength!: FormControlMaxValuesModel
+
+  // Префикс перевод. Принимает значение <Имя Объекта>.
+  @Input()
+  translatePrefix:string='smgs2-g22form.'
 
 
   constructor( private dialog: MatDialog) {

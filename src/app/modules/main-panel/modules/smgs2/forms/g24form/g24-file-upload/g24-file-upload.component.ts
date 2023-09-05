@@ -1,4 +1,4 @@
-import {Component, Inject, OnInit} from '@angular/core';
+import {Component, Inject, Input, OnInit} from '@angular/core';
 import {MAT_DIALOG_DATA, MatDialog} from "@angular/material/dialog";
 import {CimSmgsDocs} from "../../../../../../../model/docs/cimsmgs-docs";
 import {
@@ -15,6 +15,10 @@ import {NsiFieldOpts} from "../../../../../../../commons/components/components/n
   styleUrls: ['./g24-file-upload.component.css']
 })
 export class G24FileUploadComponent implements OnInit {
+
+  // Префикс перевод. Принимает значение <Имя Объекта>.
+  translatePrefix:string='smgs2-g24form.'
+
   doc: CimSmgsDocs = new CimSmgsDocs();
 
   constructor(

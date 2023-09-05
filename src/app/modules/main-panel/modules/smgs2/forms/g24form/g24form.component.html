@@ -1,12 +1,14 @@
 <div class="container">
-  <mat-toolbar color="primary" class="header-general">!Документы приложенные отправителем</mat-toolbar>
+  <mat-toolbar color="primary" class="header-general">{{translatePrefix+'titleG24'|translate}}</mat-toolbar>
   <mat-sidenav-container class="sidenav-container">
     <mat-sidenav class="sidenav"
                  mode='side'
                  opened>
       <!--    <mat-toolbar>!Документы приложенные отправителем</mat-toolbar>-->
       <mat-nav-list class="tree">
-        <app-g24-tree></app-g24-tree>
+        <app-g24-tree
+        [translatePrefix]="translatePrefix"
+        ></app-g24-tree>
       </mat-nav-list>
 
     </mat-sidenav>
@@ -16,10 +18,13 @@
                 (click)="importDocsFromXls()"
         >
           <mat-icon [svgIcon]="'excel'"></mat-icon>
-          !Импорт из Excel</button>
+          {{translatePrefix+'importXlsBtn'|translate}}
+        </button>
       </mat-toolbar>
       <div class="content">
-        <app-g24-details *ngIf="g24Service.getSelection().length>0&&g24Service.getSelection()[0].type==='CimSmgsDocs'">
+        <app-g24-details *ngIf="g24Service.getSelection().length>0&&g24Service.getSelection()[0].type==='CimSmgsDocs'"
+        [translatePrefix]="translatePrefix"
+        >
         </app-g24-details>
       </div>
     </mat-sidenav-content>
@@ -30,22 +35,24 @@
     <button mat-raised-button
             *ngIf="g24Service.getSelection().length>0"
             (click)="addDoc()">
-      +!Документ
+      {{translatePrefix+'addDocBtn'|translate}}
     </button>
 
     <button mat-raised-button
             *ngIf="g24Service.getSelection().length>0&&g24Service.getSelection()[0].type==='CimSmgsDocs'"
             (click)="deleteDoc()">
-      !Удалить
+      {{translatePrefix+'delBtn'|translate}}
     </button>
   </div>
   <!--  Кнопки управления диалогом-->
   <div mat-dialog-actions style="float: right;">
     <button mat-raised-button (click)="save()">
       <mat-icon [svgIcon]="'save'"></mat-icon>
-      Ok</button>
+      {{translatePrefix+'saveBtn'|translate}}
+    </button>
     <button mat-raised-button [mat-dialog-close]>
       <mat-icon [svgIcon]="'exit'"></mat-icon>
-      Отмена</button>
+      {{translatePrefix+'closeBtn'|translate}}
+    </button>
   </div>
 </div>

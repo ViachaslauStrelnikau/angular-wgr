@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, Input, OnDestroy, OnInit} from '@angular/core';
 import {PlombFormService} from "../plomb-form.service";
 import {Subscription} from "rxjs";
 import {CimSmgsPlomb} from "../../../../../../../model/docs/cimsmgs-plomb.model";
@@ -9,6 +9,8 @@ import {CimSmgsPlomb} from "../../../../../../../model/docs/cimsmgs-plomb.model"
   styleUrls: ['./plomb-details.component.css']
 })
 export class PlombDetailsComponent implements OnInit, OnDestroy {
+  @Input()
+  translatePrefix:string='plombs-form.'
 
   constructor(public plombService: PlombFormService) {
   }

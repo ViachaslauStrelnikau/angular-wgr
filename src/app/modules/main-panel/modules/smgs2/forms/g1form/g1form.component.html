@@ -1,11 +1,11 @@
 <div class="dialog-container">
-  <mat-toolbar color="primary" class="header-general">!Отправитель</mat-toolbar>
+  <mat-toolbar color="primary" class="header-general">{{translatePrefix+'titleG1'|translate}}</mat-toolbar>
   <!--  Форма отправителя-->
   <mat-dialog-content [formGroup]="form">
     <div class="name">
       <!--  Наименование-->
       <mat-form-field>
-        <mat-label>!Наименование</mat-label>
+        <mat-label>{{translatePrefix+'nameLbl'|translate}}</mat-label>
         <textarea matInput role="textbox" name="smgs.g1r" rows="5" autocomplete="off" style="width: 100%;"
                   formControlName="g1r" #g1r
         ></textarea>
@@ -24,7 +24,7 @@
     </div>
     <!--  Код отправителя-->
     <mat-form-field>
-      <mat-label>!Код отправителя</mat-label>
+      <mat-label>{{translatePrefix+'sendersCodeLbl'|translate}}</mat-label>
       <input type="text" matInput role="textbox" name="smgs.g2_" autocomplete="off" style="width: 100%;"
              formControlName="g2_" #g2_/>
       <mat-hint align="end" *ngIf="g2_.value.length>0">{{g2_.value.length}}/{{fieldMaxLength['g2_']}}</mat-hint>
@@ -33,14 +33,14 @@
     <!--  Страна-->
     <div>
       <mat-form-field style="width: 20%">
-        <mat-label>!Код</mat-label>
+        <mat-label>{{translatePrefix+'codeLbl'|translate}}</mat-label>
         <input type="text" matInput role="textbox" name="smgs.g15_1" autocomplete="off"
                formControlName="g15_1" #g15_1/>
         <mat-hint align="end" *ngIf="g15_1.value.length>0">{{g15_1.value.length}}/{{fieldMaxLength['g15_1']}}</mat-hint>
       </mat-form-field>
       <!--    Страна-->
       <mat-form-field style="margin-left:10px;width: 60%">
-        <mat-label>!Страна</mat-label>
+        <mat-label>{{translatePrefix+'countryLbl'|translate}}</mat-label>
         <input type="text" matInput role="textbox" name="smgs.g16r" autocomplete="off"
                formControlName="g16r" #g16r/>
         <mat-hint align="end" *ngIf="g16r.value.length>0">{{g16r.value.length}}/{{fieldMaxLength['g16r']}}</mat-hint>
@@ -49,7 +49,7 @@
 
     <!--  Город-->
     <mat-form-field>
-      <mat-label>!Город</mat-label>
+      <mat-label>{{translatePrefix+'cityLbl'|translate}}</mat-label>
       <input type="text" matInput role="textbox" name="smgs.g18r_1" autocomplete="off" style="width: 100%;"
              formControlName="g18r_1" #g18r_1/>
       <mat-hint align="end" *ngIf="g18r_1.value.length>0">{{g18r_1.value.length}}/{{fieldMaxLength['g18r_1']}}</mat-hint>
@@ -57,7 +57,7 @@
 
     <!--  Адрес-->
     <mat-form-field>
-      <mat-label>!Адрес</mat-label>
+      <mat-label>{{translatePrefix+'addressLbl'|translate}}</mat-label>
       <textarea matInput role="textbox" name="smgs.g19r" rows="5" autocomplete="off" style="width: 100%;"
                 formControlName="g19r" #g19r></textarea>
       <mat-hint align="end" *ngIf="g19r.value.length>0">{{g19r.value.length}}/{{fieldMaxLength['g19r']}}</mat-hint>
@@ -65,7 +65,7 @@
 
     <!--  Индекс-->
     <mat-form-field>
-      <mat-label>!Индекс</mat-label>
+      <mat-label>{{translatePrefix+'indexLbl'|translate}}</mat-label>
       <input type="text" matInput role="textbox" name="smgs.g17_1" autocomplete="off" style="width: 100%;"
              formControlName="g17_1" #g17_1/>
       <mat-hint align="end" *ngIf="g17_1.value.length>0">{{g17_1.value.length}}/{{fieldMaxLength['g17_1']}}</mat-hint>
@@ -73,7 +73,7 @@
 
     <!--  Доп. инфо-->
     <mat-form-field>
-      <mat-label>!Доп. инфо</mat-label>
+      <mat-label>{{translatePrefix+'addInfo'|translate}}</mat-label>
       <textarea matInput role="textbox" name="smgs.g1_dop_info" rows="5" autocomplete="off" style="width: 100%;"
                 formControlName="g1_dop_info" #g1_dop_info></textarea>
       <mat-hint align="end" *ngIf="g1_dop_info.value.length>0">{{g1_dop_info.value.length}}/{{fieldMaxLength['g1_dop_info']}}</mat-hint>
@@ -82,14 +82,14 @@
     <!--  Код ОКПО-->
     <div>
       <mat-form-field style="width: 40%">
-        <mat-label>!Код ОКПО</mat-label>
+        <mat-label>{{translatePrefix+'OKPOlbl'|translate}}</mat-label>
         <input type="text" matInput role="textbox" name="smgs.g2" autocomplete="off"
                formControlName="g2" #g2/>
         <mat-hint align="end" *ngIf="g2.value.length>0">{{g2.value.length}}/{{fieldMaxLength['g2']}}</mat-hint>
       </mat-form-field>
       <!--    Код ИИН-->
       <mat-form-field style="margin-left:10px;width: 40%">
-        <mat-label>!Код ИИН</mat-label>
+        <mat-label>{{translatePrefix+'INNLbl'|translate}}</mat-label>
         <input type="text" matInput role="textbox" name="smgs.g_2inn" autocomplete="off"
                formControlName="g_2inn" #g_2inn/>
         <mat-hint align="end" *ngIf="g_2inn.value.length>0">{{g_2inn.value.length}}/{{fieldMaxLength['g_2inn']}}</mat-hint>
@@ -102,17 +102,17 @@
       <button mat-raised-button
               (click)="clearForm()">
         <mat-icon [svgIcon]="'erase'"></mat-icon>
-        !Очистить
+        {{translatePrefix+'clearBtn'|translate}}
       </button>
     </div>
     <div style=" justify-content: flex-end;">
       <button mat-raised-button (click)="save()" [disabled]="form.invalid">
         <mat-icon [svgIcon]="'save'"></mat-icon>
-        !Сохранить
+        {{translatePrefix+'saveBtn'|translate}}
       </button>
       <button mat-raised-button [mat-dialog-close]>
         <mat-icon [svgIcon]="'exit'"></mat-icon>
-        !Закрыть
+        {{translatePrefix+'closeBtn'|translate}}
       </button>
     </div>
   </mat-dialog-actions>

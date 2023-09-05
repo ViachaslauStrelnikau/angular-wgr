@@ -15,16 +15,20 @@ import {
   openNsiUpakSelectDialog
 } from "../../../../../../../commons/components/components/nsi/nsi-upak/nsi-upak.component";
 import {NsiUpak} from "../../../../../../../commons/components/components/nsi/model/nsi-upak.model";
+import {
+  AbstractBaseComponent
+} from "../../../../../../../commons/components/components/abstract-base-component/abstract-base-component";
 
 @Component({
   selector: 'app-vgctgr-gr-details',
   templateUrl: './vgctgr-gr-details.component.html',
   styleUrls: ['./vgctgr-gr-details.component.css']
 })
-export class VgctgrGrDetailsComponent implements OnInit, OnDestroy {
+export class VgctgrGrDetailsComponent extends AbstractBaseComponent implements OnInit, OnDestroy {
 
   constructor(public ctvggrService: VgctgrService,
               private dialog: MatDialog) {
+    super();
   }
 
   value: CimSmgsGruz = new CimSmgsGruz();

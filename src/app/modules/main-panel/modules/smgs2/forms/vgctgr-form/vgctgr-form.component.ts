@@ -3,14 +3,18 @@ import {VgctgrService} from "./vgctgr.service";
 import {Smgs2Service} from "../../smgs2-form/smgs2.service";
 import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog";
 import {CimSmgsCarlist} from "../../../../../../model/docs/cimsmgs-carlist.model";
+import {
+  AbstractBaseComponent
+} from "../../../../../../commons/components/components/abstract-base-component/abstract-base-component";
 
 @Component({
   selector: 'app-vgctgr-form',
   templateUrl: './vgctgr-form.component.html',
   styleUrls: ['./vgctgr-form.component.css']
 })
-export class VgctgrFormComponent implements OnInit {
+export class VgctgrFormComponent extends AbstractBaseComponent implements OnInit {
 
+  override translatePrefix='vgctgr-form.'
   // carlists: CimsmgsCarlist[] = [];
   isCont = true;
 
@@ -18,6 +22,7 @@ export class VgctgrFormComponent implements OnInit {
               private smgsService: Smgs2Service,
               private dialogRef: MatDialogRef<VgctgrFormComponent>,
               @Inject(MAT_DIALOG_DATA) public carlists: CimSmgsCarlist[]) {
+    super();
   }
 
   ngOnInit(): void {

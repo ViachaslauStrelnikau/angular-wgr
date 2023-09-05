@@ -1,13 +1,15 @@
 <div class="dialog-container">
   <!--  Заголовок-->
-  <mat-toolbar color="primary" class="header-general">!Вагон/Контейнер/Груз</mat-toolbar>
+  <mat-toolbar color="primary" class="header-general">{{translateName('titleVgCtGr')|translate}}</mat-toolbar>
   <mat-sidenav-container class="sidenav-container">
     <mat-sidenav class="sidenav"
                  mode='side'
                  opened>
       <!--      Дерево-->
       <mat-nav-list class="tree">
-        <app-vgctgr-tree></app-vgctgr-tree>
+        <app-vgctgr-tree
+          [translatePrefix]="translatePrefix"
+        ></app-vgctgr-tree>
       </mat-nav-list>
 
       <!--      Форма данных-->
@@ -17,60 +19,77 @@
         <button mat-raised-button
                 *ngIf="isCont"
                 (click)="vgctgrService.onImportContsXls()">
-          <mat-icon [svgIcon]="'excel'"></mat-icon>
-          !Импорт конетйнеров
+          <mat-icon [svgIcon]="'excel'" style="height: 32px"></mat-icon>
+          {{translateName('importCtBtn')|translate}}
         </button>
       </mat-toolbar>
       <div class="content">
-        <app-vgctgr-vg-details *ngIf="vgctgrService.getSelection().length>0&&vgctgrService.getSelection()[0].type==='CimSmgsCarlist'"></app-vgctgr-vg-details>
-        <app-vgctgr-ct-details *ngIf="vgctgrService.getSelection().length>0&&vgctgrService.getSelection()[0].type==='CimSmgsKonlist'"></app-vgctgr-ct-details>
-        <app-vgctgr-gr-details *ngIf="vgctgrService.getSelection().length>0&&vgctgrService.getSelection()[0].type==='CimSmgsGruz'"></app-vgctgr-gr-details>
-        <app-vgctgr-dangr-details *ngIf="vgctgrService.getSelection().length>0&&vgctgrService.getSelection()[0].type==='CimSmgsDanGruz'"></app-vgctgr-dangr-details>
+        <app-vgctgr-vg-details
+          *ngIf="vgctgrService.getSelection().length>0&&vgctgrService.getSelection()[0].type==='CimSmgsCarlist'"
+          [translatePrefix]="translatePrefix"
+        ></app-vgctgr-vg-details>
+        <app-vgctgr-ct-details
+          *ngIf="vgctgrService.getSelection().length>0&&vgctgrService.getSelection()[0].type==='CimSmgsKonlist'"
+          [translatePrefix]="translatePrefix"
+        ></app-vgctgr-ct-details>
+        <app-vgctgr-gr-details
+          *ngIf="vgctgrService.getSelection().length>0&&vgctgrService.getSelection()[0].type==='CimSmgsGruz'"
+          [translatePrefix]="translatePrefix"
+        ></app-vgctgr-gr-details>
+        <app-vgctgr-dangr-details
+          *ngIf="vgctgrService.getSelection().length>0&&vgctgrService.getSelection()[0].type==='CimSmgsDanGruz'"
+          [translatePrefix]="translatePrefix"
+        ></app-vgctgr-dangr-details>
       </div>
     </mat-sidenav-content>
   </mat-sidenav-container>
 
   <!--      Панель управления элементами-->
   <div style="float: left;width: 100%">
+<!--    +Вагон-->
     <button mat-raised-button (click)="addVag()">
       <mat-icon [svgIcon]="'CimSmgsCarlist'"></mat-icon>
-      +!Вагон
+      {{translateName('addVgBtn')|translate}}
     </button>
-    <button mat-raised-button *ngIf="vgctgrService.getSelection().length>0&&vgctgrService.isCont&&vgctgrService.getSelection().length>0"
+<!--    +Контейнер-->
+    <button mat-raised-button
+            *ngIf="vgctgrService.getSelection().length>0&&vgctgrService.isCont&&vgctgrService.getSelection().length>0"
             (click)="addKont()">
       <mat-icon [svgIcon]="'CimSmgsKonlist'"></mat-icon>
-      +!Контейнер
+      {{translateName('addCtBtn')|translate}}
     </button>
+<!--    +Груз-->
     <button mat-raised-button
             *ngIf="vgctgrService.getSelection().length>0&&
                   (vgctgrService.isCont?['CimSmgsKonlist','CimSmgsGruz','CimSmgsDanGruz']:['CimSmgsCarlist','CimSmgsGruz','CimSmgsDanGruz']).includes(vgctgrService.getSelection()[0].type)"
             (click)="addGruz()">
       <mat-icon [svgIcon]="'CimSmgsGruz'"></mat-icon>
-      +!Груз
+      {{translateName('addGrBtn')|translate}}
     </button>
+<!--    +!Опасный груз-->
     <button mat-raised-button
             *ngIf="vgctgrService.getSelection().length>0&&['CimSmgsGruz','CimSmgsDanGruz'].includes(vgctgrService.getSelection()[0].type)"
             (click)="addDanGruz()">
       <mat-icon [svgIcon]="'CimSmgsDanGruz'"></mat-icon>
-      +!Опасный груз
+      {{translateName('addDanGrBtn')|translate}}
     </button>
+<!--    Удалить-->
     <button mat-raised-button
             *ngIf="vgctgrService.getSelection().length>0"
             (click)="delete()">
       <mat-icon [svgIcon]="'delete'"></mat-icon>
-      !Удалить
+      {{translateName('deleteBtn')|translate}}
     </button>
   </div>
   <!--  Кнопки управления диалогом-->
   <mat-dialog-actions style="float: right;">
     <button mat-raised-button (click)="save()">
       <mat-icon [svgIcon]="'save'"></mat-icon>
-      Ok
+      {{translateName('saveBtn')|translate}}
     </button>
     <button mat-raised-button [mat-dialog-close]>
       <mat-icon [svgIcon]="'exit'"></mat-icon>
-      Отмена
+      {{translateName('closeBtn')|translate}}
     </button>
   </mat-dialog-actions>
 </div>
-

@@ -1,4 +1,4 @@
-import {Component, Inject, OnInit} from '@angular/core';
+import {Component, Inject, Input, OnInit} from '@angular/core';
 import {PlombFormService} from "./plomb-form.service";
 import {Smgs2Service} from "../../smgs2-form/smgs2.service";
 import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog";
@@ -15,6 +15,9 @@ import {CimSmgsPlomb} from "../../../../../../model/docs/cimsmgs-plomb.model";
 })
 export class PlombsFormComponent implements OnInit {
   isCont = true;
+  // Префикс перевод. Принимает значение <Имя Объекта>.
+  @Input()
+  translatePrefix:string='plombs-form.'
 
   constructor(
     public plombService: PlombFormService,

@@ -64,8 +64,6 @@ export class Smgs2List implements OnInit {
 
   }
 
-  createCont(){
-
-  }
+  createCont(){}
 
 }

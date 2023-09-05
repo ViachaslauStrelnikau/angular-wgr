@@ -23,6 +23,10 @@ export class G6formItemComponent {
   @Input()
   fieldMaxLength!: FormControlMaxValuesModel
 
+  // Префикс перевод. Принимает значение <Имя Объекта>.
+  @Input()
+  translatePrefix:string='smgs2-g6form.'
+
   constructor(     private dialog: MatDialog) {
   }
 

@@ -1,4 +1,4 @@
-import {Component, Inject, OnInit} from '@angular/core';
+import {Component, Inject, Input, OnInit} from '@angular/core';
 import {FormArray, FormControl, FormGroup, Validators} from "@angular/forms";
 import {MatTabChangeEvent} from "@angular/material/tabs";
 import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog";
@@ -17,12 +17,14 @@ export class G6formComponent implements OnInit {
   fieldMaxLength = new FormControlMaxValuesModel(
     {'text': 500, 'text2': 240, 'text3': 240, 'text4': 3}
   );
+  // Префикс перевод. Принимает значение <Имя Объекта>.
+  @Input()
+  translatePrefix:string='smgs2-g6form.'
 
   selectedTab = 0;
 
   constructor(@Inject(MAT_DIALOG_DATA) public data: CimSmgsDocs[],
-              private dialogRef: MatDialogRef<G6formComponent>,
-              private dialog: MatDialog
+              private dialogRef: MatDialogRef<G6formComponent>
   ) {
   }
 

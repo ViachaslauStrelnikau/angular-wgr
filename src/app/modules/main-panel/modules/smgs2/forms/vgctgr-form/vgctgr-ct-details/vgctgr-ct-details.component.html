@@ -1,7 +1,7 @@
 <div class="details">
   <!--  № Контейнера-->
   <mat-form-field class="field">
-    <mat-label>!№ Контейнера</mat-label>
+    <mat-label>{{translateName('nkonLbl')|translate}}</mat-label>
     <input matInput type="text"
            [(ngModel)]="value.utiN"
            (focusout)="focusOutEvent($event)"
@@ -13,7 +13,7 @@
 
   <!--  Футовость-->
   <mat-form-field class="field">
-    <mat-label>!Футовость</mat-label>
+    <mat-label>{{translateName('footSizeLbl')|translate}}</mat-label>
     <input matInput type="number" min="0" max="99999"
            [(ngModel)]="value.sizeFoot" #sizeFoot>
     <mat-hint align="end" *ngIf="sizeFoot.value">0-99999</mat-hint>
@@ -21,7 +21,7 @@
 
   <!--  Тара, кг-->
   <mat-form-field class="field">
-    <mat-label>!Тара, кг, тн</mat-label>
+    <mat-label>{{translateName('taraContLbl')|translate}}</mat-label>
     <input matInput type="number" min="0" max="99999"
            [(ngModel)]="value.taraKont" #taraKont>
     <mat-hint align="end" *ngIf="taraKont.value">0-99999</mat-hint>
@@ -29,7 +29,7 @@
 
   <!--  Типоразмер-->
   <mat-form-field class="field">
-    <mat-label>!Типоразмер</mat-label>
+    <mat-label>{{translateName('contSizeLbl')|translate}}</mat-label>
     <input matInput type="text"
            [(ngModel)]="value.utiType"
            maxlength="16"
@@ -40,7 +40,7 @@
 
   <!--  Макс. Грузоподъемность-->
   <mat-form-field class="field">
-    <mat-label>!Макс. Грузоподъемность</mat-label>
+    <mat-label>{{translateName('grPodCont')|translate}}</mat-label>
     <input matInput type="number" min="0" max="99999"
            [(ngModel)]="value.grpod" #grpod
     >

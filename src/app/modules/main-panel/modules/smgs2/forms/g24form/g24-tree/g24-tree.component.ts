@@ -1,4 +1,4 @@
-import {Component, OnDestroy} from '@angular/core';
+import {Component, Input, OnDestroy} from '@angular/core';
 import {G24FormService} from "../g24-form.service";
 import {FlatTreeControl} from "@angular/cdk/tree";
 import {MatTreeFlatDataSource, MatTreeFlattener} from "@angular/material/tree";
@@ -30,6 +30,9 @@ export interface DocsFlatTreeNode {
   styleUrls: ['./g24-tree.component.css']
 })
 export class G24TreeComponent implements OnDestroy {
+  // Префикс перевод. Принимает значение <Имя Объекта>.
+  @Input()
+  translatePrefix:string='smgs2-g24form.'
 
   /** Map from nested node to flattened node. This helps us to keep the same object for selection */
   nestedNodeMap = new Map<CimSmgsCarlist | CimSmgsKonlist | CimSmgsDocs, DocsFlatTreeNode>();

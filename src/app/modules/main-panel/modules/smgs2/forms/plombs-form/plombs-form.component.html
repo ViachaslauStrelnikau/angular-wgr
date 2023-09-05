@@ -1,20 +1,25 @@
 <div class="dialog-container">
-  <mat-toolbar color="primary" class="header-general">!Пломбы</mat-toolbar>
+  <mat-toolbar color="primary" class="header-general">{{translatePrefix+'titlePlomb'|translate}}</mat-toolbar>
   <mat-sidenav-container class="sidenav-container">
     <mat-sidenav class="sidenav"
                  mode='side'
                  opened=true>
       <!--      <mat-toolbar>!Пломбы</mat-toolbar>-->
       <mat-nav-list class="plomb-tree">
-        <app-plombs-tree></app-plombs-tree>
+        <app-plombs-tree
+          [translatePrefix]="translatePrefix"
+        ></app-plombs-tree>
       </mat-nav-list>
 
     </mat-sidenav>
     <mat-sidenav-content>
-<!--      <mat-toolbar color="primary">-->
-<!--      </mat-toolbar>-->
+      <!--      <mat-toolbar color="primary">-->
+      <!--      </mat-toolbar>-->
       <div class="content">
-        <app-plomb-details *ngIf="plombService.getSelection().length>0&&plombService.getSelection()[0].type==='CimSmgsPlomb'">
+        <app-plomb-details
+          *ngIf="plombService.getSelection().length>0&&plombService.getSelection()[0].type==='CimSmgsPlomb'"
+          [translatePrefix]="translatePrefix"
+        >
         </app-plomb-details>
       </div>
 
@@ -23,22 +28,24 @@
   <!--      Панель управления элементами-->
   <div style="float: left;">
     <button mat-raised-button (click)="addPlomb()" *ngIf="plombService.getSelection().length>0">
-      +!Пломба
+      {{translatePrefix+'addPlombBtn'|translate}}
     </button>
 
     <button mat-raised-button
             *ngIf="plombService.getSelection().length>0&&plombService.getSelection()[0].type==='CimSmgsPlomb'"
             (click)="deletePlomb()">
-      !Удалить
+      {{translatePrefix+'delPlombBtn'|translate}}
     </button>
   </div>
   <!--  Кнопки управления диалогом-->
   <div mat-dialog-actions style="float: right;">
     <button mat-raised-button (click)="save()">
       <mat-icon [svgIcon]="'save'"></mat-icon>
-      Ok</button>
+      {{translatePrefix+'saveBtn'|translate}}
+    </button>
     <button mat-raised-button [mat-dialog-close]>
       <mat-icon [svgIcon]="'exit'"></mat-icon>
-      Отмена</button>
+      {{translatePrefix+'closeBtn'|translate}}
+    </button>
   </div>
 </div>

@@ -31,11 +31,13 @@ import { ColumnSorterComponent } from './components/table/column-sorter/column-s
 import {DragDropModule} from "@angular/cdk/drag-drop";
 import {DirectivesModule} from "../../directives/directives.module";
 import { CustomPagginatorDirective } from './components/table/custom-pagginator-directive/custom-pagginator.directive';
+import {AbstractBaseComponent} from "./components/abstract-base-component/abstract-base-component";
 
 
 @NgModule({
   declarations: [
     LangComboComponent,
+    AbstractBaseComponent,
     TableComponent,
     ToolbarComponent,
     SearchFieldComponent,

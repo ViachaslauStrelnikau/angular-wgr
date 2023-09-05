@@ -1,4 +1,4 @@
-import {Component, Inject, OnInit} from '@angular/core';
+import {Component, Inject, Input, OnInit} from '@angular/core';
 import {G24FormService} from "./g24-form.service";
 import {Smgs2Service} from "../../smgs2-form/smgs2.service";
 import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog";
@@ -23,6 +23,9 @@ import {YesNoDialogComponent} from "../../../../../../commons/components/compone
 export class G24formComponent implements OnInit {
 
   isCont = true;
+  // Префикс перевод. Принимает значение <Имя Объекта>.
+  @Input()
+  translatePrefix:string='smgs2-g24form.'
 
   constructor(public g24Service: G24FormService,
               private smgsService: Smgs2Service,

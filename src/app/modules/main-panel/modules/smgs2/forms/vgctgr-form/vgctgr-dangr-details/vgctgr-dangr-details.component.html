@@ -2,7 +2,7 @@
   <!--  Название (рус)-->
   <div class="button-field">
     <mat-form-field class="field">
-      <mat-label>!Название (рус)</mat-label>
+      <mat-label>{{translateName('nameRuLbl')|translate}}</mat-label>
       <input matInput type="text"
              [(ngModel)]="value.carDName"
              maxlength="256"
@@ -18,7 +18,7 @@
 
   <!--  Название-->
   <mat-form-field class="field">
-    <mat-label>!Название</mat-label>
+    <mat-label>{{translateName('nameLbl')|translate}}</mat-label>
     <input matInput type="text"
            [(ngModel)]="value.carDNameDe"
            maxlength="256"
@@ -29,7 +29,7 @@
 
   <!--  Код-->
   <mat-form-field class="field">
-    <mat-label>!Код</mat-label>
+    <mat-label>{{translateName('codeLbl')|translate}}</mat-label>
     <input matInput type="text"
            [(ngModel)]="value.codDanger"
            maxlength="32"
@@ -40,7 +40,7 @@
 
   <!--  ООН-->
   <mat-form-field class="field">
-    <mat-label>!ООН</mat-label>
+    <mat-label>{{translateName('numOonLbl')|translate}}</mat-label>
     <input matInput type="text"
            [(ngModel)]="value.numOon"
            maxlength="32"
@@ -52,7 +52,7 @@
 
   <!--  Класс-->
   <mat-form-field class="field">
-    <mat-label>!Класс</mat-label>
+    <mat-label>{{translateName('clazzLbl')|translate}}</mat-label>
     <input matInput type="text"
            [(ngModel)]="value.clazz"
            maxlength="32"
@@ -63,7 +63,7 @@
 
   <!--  Знаки-->
   <mat-form-field class="field">
-    <mat-label>!Знаки</mat-label>
+    <mat-label>{{translateName('dangSignLbl')|translate}}</mat-label>
     <input matInput type="text"
            [(ngModel)]="value.dangSign"
            maxlength="32"
@@ -74,7 +74,7 @@
 
   <!--  Группа упаковки-->
   <mat-form-field class="field">
-    <mat-label>!Группа упаковки</mat-label>
+    <mat-label>{{translateName('groupPackLbl')|translate}}</mat-label>
     <input matInput type="text"
            [(ngModel)]="value.groupPack"
            maxlength="32"
@@ -85,7 +85,7 @@
 
   <!--  № Аварийной карты-->
   <mat-form-field class="field">
-    <mat-label>!№ Аварийной карты</mat-label>
+    <mat-label>{{translateName('emergCardLbl')|translate}}</mat-label>
     <input matInput type="text"
            [(ngModel)]="value.emergenC"
            maxlength="32"
@@ -96,7 +96,7 @@
 
   <!--  Штамп-->
   <mat-form-field class="field">
-    <mat-label>!Штамп</mat-label>
+    <mat-label>{{translateName('stampLbl')|translate}}</mat-label>
     <input matInput type="text"
            [(ngModel)]="value.stampDName"
            maxlength="128"
@@ -107,7 +107,7 @@
 
   <!--  Доп. инфо-->
   <mat-form-field class="field">
-    <mat-label>!Доп. инфо</mat-label>
+    <mat-label>{{translateName('addInfoLbl')|translate}}</mat-label>
     <textarea matInput role="textbox" name="text1" rows="4" autocomplete="off"
               [(ngModel)]="value.dopInfo"
               maxlength="512"

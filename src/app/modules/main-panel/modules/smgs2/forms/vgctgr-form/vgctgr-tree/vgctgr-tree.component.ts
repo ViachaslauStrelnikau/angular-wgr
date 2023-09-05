@@ -9,6 +9,9 @@ import {CimSmgsKonlist} from "../../../../../../../model/docs/cimsgs-konlist.mod
 import {CimSmgsGruz} from "../../../../../../../model/docs/cimsmgs-gruz.model";
 import {CimSmgsDanGruz} from "../../../../../../../model/docs/cimsmgs-dangruz.model";
 import {CimSmgsDocs} from "../../../../../../../model/docs/cimsmgs-docs";
+import {
+  AbstractBaseComponent
+} from "../../../../../../../commons/components/components/abstract-base-component/abstract-base-component";
 
 /**
  * Flattened tree node that has been created from a FileNode through the flattener. Flattened
@@ -31,7 +34,7 @@ export interface VgCtGrFlatTreeNode {
   templateUrl: './vgctgr-tree.component.html',
   styleUrls: ['./vgctgr-tree.component.css']
 })
-export class VgctgrTreeComponent implements OnDestroy, OnInit {
+export class VgctgrTreeComponent extends AbstractBaseComponent implements OnDestroy, OnInit {
 
   /** Map from nested node to flattened node. This helps us to keep the same object for selection */
   nestedNodeMap = new Map<VgCtGrModels, VgCtGrFlatTreeNode>();
@@ -53,6 +56,7 @@ export class VgctgrTreeComponent implements OnDestroy, OnInit {
 
   constructor(public treeService: VgctgrService) {
 
+    super();
     this.treeFlattener = new MatTreeFlattener(this.transformer, this.getLevel, this.isExpandable, this.getChildren);
     this.treeControl = new FlatTreeControl<VgCtGrFlatTreeNode>(this.getLevel, this.isExpandable);
     this.dataSource = new MatTreeFlatDataSource(this.treeControl, this.treeFlattener);
