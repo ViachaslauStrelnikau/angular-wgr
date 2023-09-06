@@ -80,6 +80,14 @@
     "dbcebrest": "Статус вагонов в Бресте",
     "waitkont": "Прибытие контейнеров"
   },
+  "docsList": {
+    "search": "Поиск",
+    "preview": "Предпросмотр",
+    "pdf": "Печать PDF",
+    "create": "Создать",
+    "create_vagon": "Повагонная",
+    "create_cont": "Контейнерная"
+  },
   "smgs2-list": {
     "hid": "Hid",
     "un": "Пользователь",
@@ -133,7 +141,7 @@
     "clearBtn": "Очистить"
   },
   "smgs2-g6form": {
-    "titleG6": "Уплата провозных пошлин",
+    "titleG6": "Пограничные станции переходов",
     "addBtn": "Добавить",
     "delBtn": "Удалить",
     "saveBtn": "Сохранить",
@@ -177,7 +185,7 @@
 
   "smgs2-g24form": {
     "titleG24": "Документы приложенные отправителем",
-    "addDocBtn": "+!Документ",
+    "addDocBtn": "+Документ",
     "delBtn": "Удалить",
     "saveBtn": "Сохранить",
     "closeBtn": "Закрыть",
@@ -190,7 +198,7 @@
   },
   "plombs-form": {
     "titlePlomb": "Пломбы",
-    "addPlombBtn": "+!Пломба",
+    "addPlombBtn": "+Пломба",
     "delPlombBtn": "Удалить",
     "saveBtn": "Сохранить",
     "closeBtn": "Закрыть",
@@ -212,7 +220,7 @@
     "byCarrierLbl": "Перевозчиком",
     "bySenderLbl": "Отправителем",
     "grPodVagLbl": "Грузоподъемность, т",
-    "taraVagLbl": "Тара, тн",
+    "taraVagLbl": "Тара, т",
     "kolOsLbl": "Количество осей",
     "vagOwnLbl": "Владелец вагона",
     "vagOwnAfter": "Владелец вагона после перегрузки",
@@ -239,14 +247,6 @@
     "grPodCont": "Грузоподъемность к-ра,т"
   },
 
-  "docsList": {
-    "search": "Поиск",
-    "preview": "Предпросмотр",
-    "pdf": "Печать PDF",
-    "create": "Создать",
-    "create_vagon": "Повагонная",
-    "create_cont": "Контейнерная"
-  },
   "menu": "Меню",
   "search": "Поиск",
   "success": "Успешно"
