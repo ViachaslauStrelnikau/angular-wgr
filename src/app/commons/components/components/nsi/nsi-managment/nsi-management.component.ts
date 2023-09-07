@@ -3,13 +3,14 @@ import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog
 import {NsiManagement} from "../model/nsi-management.model";
 import {Column} from "../../table/model/column.model";
 import {SelectionModel} from "@angular/cdk/collections";
+import {NsiAbstractComponentComponent} from "../nsi-abstract-component.component";
 
 @Component({
   selector: 'app-nsi-managment',
   templateUrl: './nsi-managment.component.html',
   styleUrls: ['./nsi-managment.component.css']
 })
-export class NsiManagementComponent {
+export class NsiManagementComponent extends NsiAbstractComponentComponent{
   url = '/Nsi_management_view.do'
   params = {"page": 1, "start": 0, "limit": 50, query: ""}
   columns: Column[] = [
@@ -17,12 +18,13 @@ export class NsiManagementComponent {
     {name: 'headerZhD', dataIndex: 'mnamerus', width: 20, flex:1},
     {name: 'headerZhD', dataIndex: 'mnamelat', width: 20, flex:1},
     {name: 'headerCountry', dataIndex: 'countryname', width: 20, flex:1},
-    {name: 'managName', dataIndex: 'managName', width: 20, flex:1}
+    {name: 'headerManagName', dataIndex: 'managName', width: 20, flex:1}
   ];
   selModel = new SelectionModel<NsiManagement>(false, [], true)
 
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: string, private dialogRef: MatDialogRef<NsiManagementComponent>) {
+    super();
     this.params = {...this.params, query: data}
   }
 

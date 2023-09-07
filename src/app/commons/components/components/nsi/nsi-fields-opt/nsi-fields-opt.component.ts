@@ -4,13 +4,14 @@ import {NsiFieldOpts} from "../model/nsi-field-opts.model";
 import {Column} from "../../table/model/column.model";
 import {Icons} from "../../../../icons";
 import {SelectionModel} from "@angular/cdk/collections";
+import {NsiAbstractComponentComponent} from "../nsi-abstract-component.component";
 
 @Component({
   selector: 'app-nsi-fields-opt',
   templateUrl: './nsi-fields-opt.component.html',
   styleUrls: ['./nsi-fields-opt.component.css']
 })
-export class NsiFieldsOptComponent {
+export class NsiFieldsOptComponent extends NsiAbstractComponentComponent{
   url = '/Nsi_fieldsOpt_view.do'
   params = {"page": 1, "start": 0, "limit": 50, query: "", type: 9}
   readonly icons = Icons;
@@ -26,6 +27,7 @@ export class NsiFieldsOptComponent {
 
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: string, private dialogRef: MatDialogRef<NsiFieldsOptComponent>) {
+    super();
     this.params = {...this.params, query: data}
   }
 

@@ -3,24 +3,26 @@ import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog
 import {NsiUpak} from "../model/nsi-upak.model";
 import {Column} from "../../table/model/column.model";
 import {SelectionModel} from "@angular/cdk/collections";
+import {NsiAbstractComponentComponent} from "../nsi-abstract-component.component";
 
 @Component({
   selector: 'app-nsi-upak',
   templateUrl: './nsi-upak.component.html',
   styleUrls: ['./nsi-upak.component.css']
 })
-export class NsiUpakComponent {
+export class NsiUpakComponent extends NsiAbstractComponentComponent{
   url = '/Nsi_upak_view.do'
   params = {"page": 1, "start": 0, "limit": 50, query: ""}
   columns: Column[] = [
-    {name: 'kodOon', dataIndex: 'kodOon', width: 20,flex:1},
-    {name: 'nzypRu', dataIndex: 'nzypRu', width: 20,flex:1},
-    {name: 'nzypDe', dataIndex: 'nzypDe', width: 20,flex:1}
+    {name: 'headerUnNumber', dataIndex: 'kodOon', width: 20,flex:1},
+    {name: 'headerName', dataIndex: 'nzypRu', width: 20,flex:1},
+    {name: 'headerNameDe', dataIndex: 'nzypDe', width: 20,flex:1}
   ];
   selModel= new SelectionModel<NsiUpak>(false,[],true)
 
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: string,  private dialogRef: MatDialogRef<NsiUpakComponent>) {
+    super();
     this.params={...this.params,query:data}
   }
 

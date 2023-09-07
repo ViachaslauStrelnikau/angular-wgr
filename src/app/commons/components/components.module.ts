@@ -32,12 +32,14 @@ import {DragDropModule} from "@angular/cdk/drag-drop";
 import {DirectivesModule} from "../../directives/directives.module";
 import { CustomPagginatorDirective } from './components/table/custom-pagginator-directive/custom-pagginator.directive';
 import {AbstractBaseComponent} from "./components/abstract-base-component/abstract-base-component";
+import {NsiAbstractComponentComponent} from "./components/nsi/nsi-abstract-component.component";
 
 
 @NgModule({
   declarations: [
     LangComboComponent,
     AbstractBaseComponent,
+    NsiAbstractComponentComponent,
     TableComponent,
     ToolbarComponent,
     SearchFieldComponent,

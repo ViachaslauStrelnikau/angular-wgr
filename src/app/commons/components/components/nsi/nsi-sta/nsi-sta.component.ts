@@ -4,13 +4,14 @@ import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog
 import {NsiSta} from "../model/nsi-sta.model";
 import {Column} from "../../table/model/column.model";
 import {SelectionModel} from "@angular/cdk/collections";
+import {NsiAbstractComponentComponent} from "../nsi-abstract-component.component";
 
 @Component({
   selector: 'app-nsi-sta',
   templateUrl: './nsi-sta.component.html',
   styleUrls: ['./nsi-sta.component.css']
 })
-export class NsiStaComponent {
+export class NsiStaComponent extends NsiAbstractComponentComponent{
   url = '/Sta_list.do'
   params = {"page": 1, "start": 0, "limit": 50, query: ""}
   columns: Column[] = [
@@ -26,6 +27,7 @@ export class NsiStaComponent {
 
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: string, private dialogRef: MatDialogRef<NsiStaComponent>) {
+    super();
     console.log(data);
     this.params = {...this.params, query: data ? data : ''}
   }

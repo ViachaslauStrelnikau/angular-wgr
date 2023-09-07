@@ -4,13 +4,14 @@ import {NsiGng} from "../model/nsi-gng.model";
 import {MatRadioChange} from "@angular/material/radio";
 import {Column} from "../../table/model/column.model";
 import {SelectionModel} from "@angular/cdk/collections";
+import {NsiAbstractComponentComponent} from "../nsi-abstract-component.component";
 
 @Component({
   selector: 'app-nsi-gng',
   templateUrl: './nsi-gng.component.html',
   styleUrls: ['./nsi-gng.component.css']
 })
-export class NsiGngComponent {
+export class NsiGngComponent extends NsiAbstractComponentComponent{
   url = '/Nsi_gng_view.do'
   params = {"page": 1, "start": 0, "limit": 50, query: ""}
   selectedLang = 'pl'
@@ -20,7 +21,7 @@ export class NsiGngComponent {
 
   private columnsSetUp() {
     this.columns = [
-      {name: 'headerCode', dataIndex: 'code', width: 20, flex:1},
+      {name: 'headerCodeNHM', dataIndex: 'code', width: 20, flex:1},
       {name: 'headerName', dataIndex: 'name', width: 20, flex:1},
     ]
     switch (this.selectedLang) {
@@ -44,6 +45,7 @@ export class NsiGngComponent {
 
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: string, private dialogRef: MatDialogRef<NsiGngComponent>) {
+    super();
     this.columnsSetUp();
     this.params = {...this.params, query: data}
   }

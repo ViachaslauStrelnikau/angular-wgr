@@ -4,16 +4,14 @@ import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog
 import {NsiMass} from "../model/nsi-mass.model";
 import {Column} from "../../table/model/column.model";
 import {SelectionModel} from "@angular/cdk/collections";
-import {
-  PlombsFormComponent
-} from "../../../../../modules/main-panel/modules/smgs2/forms/plombs-form/plombs-form.component";
+import {NsiAbstractComponentComponent} from "../nsi-abstract-component.component";
 
 @Component({
   selector: 'app-nsi-masses',
   templateUrl: './nsi-masses.component.html',
   styleUrls: ['./nsi-masses.component.css']
 })
-export class NsiMassesComponent {
+export class NsiMassesComponent extends  NsiAbstractComponentComponent{
   url = '/Nsi_mass_view.do'
   params = {"page": 1, "start": 0, "limit": 50, query: ""}
   columns: Column[] = [
@@ -24,6 +22,7 @@ export class NsiMassesComponent {
 
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: string, private dialogRef: MatDialogRef<NsiMassesComponent>) {
+    super();
     this.params = {...this.params, query: data}
   }
 
@@ -42,7 +41,7 @@ export class NsiMassesComponent {
 }
 
 export function openNsiMassesSelectDialog(dialog: MatDialog, data: string | undefined) {
-  let dialogRef = dialog.open(PlombsFormComponent, {
+  let dialogRef = dialog.open(NsiMassesComponent, {
     width: '800px',
     height: '80%',
     panelClass: 'modal-panel',

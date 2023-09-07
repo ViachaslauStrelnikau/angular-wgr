@@ -1,5 +1,6 @@
 <div class="dialog-container">
-  <mat-toolbar color="primary" class="header-general">!Справочник кодов ЕТСНГ</mat-toolbar>
+<!--  Справочник кодов ЕТСНГ-->
+  <mat-toolbar color="primary" class="header-general">{{translateName('titleETSNG')|translate}}</mat-toolbar>
   <mat-toolbar class="toolbar">
     <app-search-field style="justify-content: flex-start"
                       [searchString]="params.query"
@@ -14,6 +15,7 @@
     <app-table
       [columns]="columns"
       [url]="url"
+      [translatePrefix]="translatePrefix"
       totalProperty="total"
       fetchMethod="post"
       [params]="params"
@@ -22,15 +24,15 @@
     ></app-table>
   </mat-dialog-content>
   <!--  Кнопки управления диалогом-->
-  <mat-dialog-actions style="float: right;">
+  <mat-dialog-actions>
     <button mat-raised-button (click)="select()"
             [disabled]="selModel.selected.length===0">
       <mat-icon [svgIcon]="'select'"></mat-icon>
-      !Выбрать
+      {{translateName('chooseBtn')|translate}}
     </button>
     <button mat-raised-button [mat-dialog-close]>
       <mat-icon [svgIcon]="'exit'"></mat-icon>
-      !Отмена
+      {{translateName('closeBtn')|translate}}
     </button>
   </mat-dialog-actions>
 </div>

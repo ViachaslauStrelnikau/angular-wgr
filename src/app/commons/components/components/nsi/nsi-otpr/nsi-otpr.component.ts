@@ -3,13 +3,14 @@ import {NsiOtpr} from "../model/nsi-otpr.model";
 import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog";
 import {Column} from "../../table/model/column.model";
 import {SelectionModel} from "@angular/cdk/collections";
+import {NsiAbstractComponentComponent} from "../nsi-abstract-component.component";
 
 @Component({
   selector: 'app-nsi-otpr',
   templateUrl: './nsi-otpr.component.html',
   styleUrls: ['./nsi-otpr.component.css']
 })
-export class NsiOtprComponent {
+export class NsiOtprComponent extends NsiAbstractComponentComponent{
   url = '/NsiSmgsG1_list.do'
   params = {"page": 1, "start": 0, "limit": 50, query: ""}
   columns: Column[] = [
@@ -37,6 +38,7 @@ export class NsiOtprComponent {
 
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: string, private dialogRef: MatDialogRef<NsiOtprComponent>) {
+    super();
     this.params = {...this.params, query: data}
   }
 

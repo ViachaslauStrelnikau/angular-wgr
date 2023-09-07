@@ -4,23 +4,25 @@ import {NsiEtsng} from "../model/nsi-etsng.model";
 import {MatRadioChange} from "@angular/material/radio";
 import {Column} from "../../table/model/column.model";
 import {SelectionModel} from "@angular/cdk/collections";
+import {NsiAbstractComponentComponent} from "../nsi-abstract-component.component";
 
 @Component({
   selector: 'app-nsi-etsng',
   templateUrl: './nsi-etsng.component.html',
   styleUrls: ['./nsi-etsng.component.css']
 })
-export class NsiEtsngComponent {
+export class NsiEtsngComponent extends NsiAbstractComponentComponent{
   url = '/Nsi_etsng_view.do'
   params = {"page": 1, "start": 0, "limit": 50, query: "", flag: true}
   columns: Column[] = [
-    {name: 'headerCode', dataIndex: 'code', width: 20, flex: 1},
+    {name: 'headerCodeEtsng', dataIndex: 'code', width: 20, flex: 1},
     {name: 'headerName', dataIndex: 'name', width: 20, flex: 2}
   ];
   selModel = new SelectionModel<NsiEtsng>(false, [], true);
 
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: string, private dialogRef: MatDialogRef<NsiEtsngComponent>) {
+    super();
     this.params = {...this.params, query: data}
   }
 

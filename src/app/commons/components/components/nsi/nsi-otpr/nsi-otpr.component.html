@@ -1,5 +1,6 @@
 <div class="dialog-container">
-  <mat-toolbar color="primary" class="header-general">!Справочник отправиетелей/получателей</mat-toolbar>
+<!--  Справочник отправиетелей/получателей-->
+  <mat-toolbar color="primary" class="header-general">{{translateName('titleSendersReceivers')|translate}}</mat-toolbar>
   <mat-toolbar>
     <app-search-field
       [searchString]="params.query"
@@ -10,6 +11,7 @@
     <app-table
       [columns]="columns"
       [url]="url"
+      [translatePrefix]="translatePrefix"
       totalProperty="total"
       fetchMethod="post"
       [params]="params"
@@ -22,11 +24,11 @@
     <button mat-raised-button (click)="select()"
             [disabled]="selModel.selected.length===0">
       <mat-icon [svgIcon]="'select'"></mat-icon>
-      !Выбрать
+      {{translateName('chooseBtn')|translate}}
     </button>
     <button mat-raised-button [mat-dialog-close]>
       <mat-icon [svgIcon]="'exit'"></mat-icon>
-      !Отмена
+      {{translateName('closeBtn')|translate}}
     </button>
   </div>
 </div>
