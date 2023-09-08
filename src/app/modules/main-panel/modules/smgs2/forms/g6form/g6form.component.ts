@@ -49,14 +49,22 @@ export class G6formComponent implements OnInit {
       "text3": new FormControl(this.data[idx].text3, [Validators.maxLength(this.fieldMaxLength['text3'])]),
       "text4": new FormControl(this.data[idx].text4, [Validators.maxLength(this.fieldMaxLength['text4'])]),
       "code": new FormControl(this.data[idx].code, []),
-      "fieldNum": new FormControl(this.data[idx].fieldNum, [])
+      "fieldNum": new FormControl(this.data[idx].fieldNum, []),
+
+      "hid": new FormControl(this.data[idx].hid),
+      "sort": new FormControl(this.data[idx].sort, [])
     });
     formGroup.patchValue({code: '1', fieldNum: '13'})
     return formGroup;
   }
 
   add() {
-    this.data.push(new CimSmgsDocs());
+    const doc=new CimSmgsDocs();
+
+    doc.sort=this.data.length;
+    doc.fieldNum='13';
+    console.log('doc6 add',doc);
+    this.data.push(doc);
     (<FormArray>this.form.controls['cimSmgsDocses13']).push(this.addFormControlToModel(this.data.length - 1));
     this.selectedTab = this.data.length - 1;
 

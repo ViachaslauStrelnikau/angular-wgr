@@ -50,11 +50,15 @@ export class G24FormService {
       let selectedNode = selection[0],
         newDoc = new CimSmgsDocs(),
         parent=selectedNode.dataDocs?this.tree?.getParent(selectedNode):selectedNode;
+      newDoc.fieldNum = '9';
+
       if (parent) {
         if (parent.dataKont) {
+          newDoc.sort= parent.dataKont.cimSmgsDocses9.length;
           parent.dataKont.cimSmgsDocses9.splice(0, 0, newDoc)
         }
         if (parent.dataCar) {
+          newDoc.sort= parent.dataCar.cimSmgsDocses9.length;
           parent.dataCar.cimSmgsDocses9.splice(0, 0, newDoc)
         }
         this.refreshTree();

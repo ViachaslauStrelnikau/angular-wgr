@@ -61,9 +61,11 @@ export class Smgs2List implements OnInit {
   }
 
   createVag(){
-
+    this.router.navigate(['doc','newVag'], {relativeTo: this.route})
   }
 
-  createCont(){}
+  createCont(){
+    this.router.navigate(['doc','newCont',], {relativeTo: this.route})
+  }
 
 }

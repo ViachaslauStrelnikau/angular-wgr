@@ -67,4 +67,20 @@ export class CimSmgs {
   cimSmgsDocses13:CimSmgsDocs[]=[]
   cimSmgsPlatels:CimSmgsPlatel[]=[]
   cimSmgsCarLists:CimSmgsCarlist[]=[]
+
+  /**
+   * Инициализирует СМНС2 накладную
+   * @param route HID маршрута
+   * @param isCont явлляется линакладная контейнерной
+   */
+  initSmgs2(route:number, isCont:boolean){
+    this.type = 12;
+    this.docType1 = 7;
+    this.g25 === 2;
+    this.route= new Route();
+    this.route.hid=route;
+    if(isCont){
+      this.g25 === 2;
+    }
+  }
 }

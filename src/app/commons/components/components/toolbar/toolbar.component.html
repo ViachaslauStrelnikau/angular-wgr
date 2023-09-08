@@ -19,7 +19,7 @@
     </mat-button-toggle-group>
 
     <mat-menu #dropdownMenuTwo="matMenu">
-      <button mat-menu-item *ngFor="let menuItem of button.menu" (click)="button?.handler($event)">
+      <button mat-menu-item *ngFor="let menuItem of button.menu" (click)="menuItem?.handler($event)">
         <mat-icon [svgIcon]="menuItem.iconCls?menuItem.iconCls:''"></mat-icon>
         {{translatePrefix+menuItem.text|translate}}</button>
     </mat-menu>

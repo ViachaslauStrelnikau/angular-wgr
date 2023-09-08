@@ -18,6 +18,7 @@ import {CimSmgsDanGruz} from "../../../../../model/docs/cimsmgs-dangruz.model";
 import {CimSmgsPlomb} from "../../../../../model/docs/cimsmgs-plomb.model";
 import {Router} from "@angular/router";
 import {MenuTreeService} from "../../../menu-tree/menu-tree.service";
+import {Route} from "../../../../../model/docs/route.model";
 
 
 @Injectable({
@@ -33,6 +34,17 @@ export class Smgs2Service {
 
   // params = {"task": "edit", "smgs.hid": 42153, "smgs.packDoc.hid": "104607"}
   constructor(private http: HttpClient, private messageService: MessageService, private spinner: SpinnerService,private router:Router,private menuService:MenuTreeService) {
+  }
+
+  /**
+   * Создает новую СМГС2 накладную
+   * @param route HID маршрута
+   * @param isCont является ли перевозка контейнерной
+   */
+  createContVag(route:number, isCont:boolean){
+    const smgs= new CimSmgs();
+    smgs.initSmgs2(route, isCont);
+    return smgs;
   }
 
   /**
@@ -126,7 +138,8 @@ export class Smgs2Service {
         },
         error: err => {
           this.spinner.hideSpinner();
-          this.messageService.showOkMessage('!Ошибка', err.message);
+          console.log('err',err)
+          this.messageService.showOkMessage('!Ошибка', [err.message]);
         }
       }
     )
@@ -148,7 +161,8 @@ export class Smgs2Service {
         },
         error: err => {
           this.spinner.hideSpinner();
-          this.messageService.showOkMessage('!Ошибка', err.message);
+          console.log('err',err)
+          this.messageService.showOkMessage('!Ошибка', [err.message]);
         }
       }
     )
@@ -172,7 +186,8 @@ export class Smgs2Service {
         },
         error: err => {
           this.spinner.hideSpinner();
-          this.messageService.showOkMessage('!Ошибка', err.message);
+          console.log('err',err)
+          this.messageService.showOkMessage('!Ошибка',[err.message]);
         }
       }
     )

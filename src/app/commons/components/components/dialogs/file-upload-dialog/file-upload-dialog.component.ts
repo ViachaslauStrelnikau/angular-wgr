@@ -1,4 +1,4 @@
-import {Component, Inject, OnInit} from '@angular/core';
+import {Component, Inject, Input, OnInit} from '@angular/core';
 import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog";
 import {FileUploadData} from "./file-upload-data.model";
 import {environment} from "../../../../../../environments/environment";
@@ -11,7 +11,8 @@ import {Icons} from "../../../../icons";
 })
 export class FileUploadDialogComponent implements OnInit {
 
-  title = '!Загрузка файлов'
+  @Input()
+  title = 'fileUpload'
   // acceptedTypes = ['application/pdf']
   // multifile = true
   templateUrl=''

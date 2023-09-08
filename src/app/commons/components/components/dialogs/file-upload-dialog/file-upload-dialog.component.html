@@ -1,5 +1,5 @@
 <div class="container">
-  <h1 mat-dialog-title>{{title}}</h1>
+  <h1 mat-dialog-title>{{title|translate}}</h1>
   <mat-dialog-content>
       <div style="width: 100%">
         <ng-content></ng-content>
@@ -42,11 +42,11 @@
               [disabled]="data.selectedFiles.length===0"
               (click)="upload()">
         <mat-icon svgIcon="{{icons.UPLOAD}}"></mat-icon>
-        !Загрузить
+        {{'ok'|translate}}
       </button>
       <button mat-raised-button [mat-dialog-close]>
         <mat-icon svgIcon="{{icons.EXIT}}"></mat-icon>
-        !Отмена
+        {{'closeBtn'|translate}}
       </button>
     </div>
   </div>

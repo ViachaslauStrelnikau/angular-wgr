@@ -43,6 +43,7 @@ import {CanComponentDeactivate} from "../../../../../service/can-deactivate/can-
 import {Observable} from "rxjs";
 import {MAT_FORM_FIELD_DEFAULT_OPTIONS} from "@angular/material/form-field";
 import {TranslatePipe} from "@ngx-translate/core";
+import {Route} from "../../../../../model/docs/route.model";
 
 
 @Component({
@@ -102,6 +103,16 @@ export class Smgs2FormComponent implements OnInit, CanComponentDeactivate {
   ngOnInit(): void {
     this.route.params.subscribe(
       (params: Params) => {
+        if(this.route.snapshot.url.join('').indexOf('newVag')!==-1){
+          this.dataObj=this.smgs2Service.createContVag(params['route'],false);
+          return;
+        }
+
+        if(this.route.snapshot.url.join('').indexOf('newCont')!==-1){
+          this.dataObj= this.smgs2Service.createContVag(params['route'],true);
+          return;
+        }
+
         this.smgs2Service.params["smgs.hid"] = params['smgsHid'];
         this.smgs2Service.params["smgs.packDoc.hid"] = params['packHid'];
         this.smgs2Service.getSmgs().subscribe(
@@ -230,6 +241,7 @@ export class Smgs2FormComponent implements OnInit, CanComponentDeactivate {
     openG6formDialog(this.dialog, [...this.dataObj.cimSmgsDocses13]).subscribe(
       value => {
         if (value) {
+          console.log(value)
           this.dataObj.cimSmgsDocses13 = [...value];
           this.setDisplayedFieldG6();
         }

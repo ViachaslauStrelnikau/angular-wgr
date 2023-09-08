@@ -31,21 +31,6 @@ export class VgctgrFormComponent extends AbstractBaseComponent implements OnInit
     this.vgctgrService.data = this.carlists;
     this.vgctgrService.refreshTree();
     this.vgctgrService.isCont = this.isCont;
-
-    // this.vgctgrService.initData();
-
-    // this.smgsService.getSmgs()
-    //   .subscribe(
-    //     (smgs) => {
-    //       this.carlists = this.smgsService.transformCtVgGr(smgs.doc.cimSmgsCarLists);
-    //       this.vgctgrService.carlists = this.carlists;
-    //       this.vgctgrService.isCont = this.smgsService.currentDocIsCont();
-    //
-    //       this.vgctgrService.initData();
-    //
-    //
-    //     }
-    //   )
   }
 
   addVag() {

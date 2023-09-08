@@ -63,6 +63,7 @@ export class VgctgrService {
 
   addVag() {
     let newVag = new CimSmgsCarlist();
+    newVag.sort=this.data.length;
     this.data = [...this.data, newVag];
     this.refreshTree();
     if (this.tree) {
@@ -85,6 +86,7 @@ export class VgctgrService {
       // }
       // добавляем конетейнер
       if (parent && parent.dataCar && this.tree) {
+        newKont.sort=parent.dataCar.cimSmgsKonLists.length;
         this.tree.treeControl.expand(parent);
         parent.dataCar.cimSmgsKonLists.push(newKont);
         this.refreshTree();
@@ -110,10 +112,14 @@ export class VgctgrService {
       if (parent && (parent.dataCar || parent.dataKont) && this.tree) {
         this.tree.treeControl.expand(parent);
 
-        if (parent.dataCar)
+        if (parent.dataCar) {
+          newGruz.sort=parent.dataCar.cimSmgsGruzs.length;
           parent.dataCar.cimSmgsGruzs = [...parent.dataCar.cimSmgsGruzs, newGruz];
-        else if (parent.dataKont)
+        }
+        else if (parent.dataKont) {
+          newGruz.sort=parent.dataKont.cimSmgsGruzs.length;
           parent.dataKont.cimSmgsGruzs = [...parent.dataKont.cimSmgsGruzs, newGruz];
+        }
 
         this.refreshTree();
         let nodes = this.tree.treeControl.dataNodes.find(value => value.dataGruz === newGruz);
@@ -137,6 +143,7 @@ export class VgctgrService {
       // добавляем опасный груз
       if (parent && parent.dataGruz && this.tree) {
         this.tree.treeControl.expand(parent);
+        newDanGruz.sort=parent.dataGruz.cimSmgsDanGruzs.length;
         parent.dataGruz.cimSmgsDanGruzs = [...parent.dataGruz.cimSmgsDanGruzs, newDanGruz];
         this.refreshTree();
         let nodes = this.tree.treeControl.dataNodes.find(value => value.dataDanGruz === newDanGruz);
