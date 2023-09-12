@@ -3,7 +3,6 @@ import {
   AfterViewInit,
   Component,
   ElementRef, EventEmitter,
-  HostListener,
   Input, OnChanges,
   OnInit, Output,
   Renderer2,
@@ -129,8 +128,11 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   resizableMouseup!: (() => void);
   private columnWidthInited = false;
 
-  constructor(private renderer: Renderer2, public http: HttpClient, public dialog: MatDialog,private mainEl: ElementRef) {
-    this.dataSource = new TableDataSource(this);
+  constructor(private renderer: Renderer2,
+              public http: HttpClient,
+              public dialog: MatDialog,
+              private mainEl: ElementRef) {
+    this.dataSource = new TableDataSource(this,dialog);
   }
   ngOnInit(): void {
     // инициализируем набор столбцов для отобраджения

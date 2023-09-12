@@ -6,7 +6,7 @@ import {TranslateModule} from "@ngx-translate/core";
 import {TableComponent} from "./components/table/table.component";
 import {ToolbarComponent} from "./components/toolbar/toolbar.component";
 import {SearchFieldComponent} from "./components/search-field/search-field.component";
-import {FormsModule} from "@angular/forms";
+import {FormsModule, ReactiveFormsModule} from "@angular/forms";
 import {NsiCargoDanComponent} from "./components/nsi/nsi-cargo-dan/nsi-cargo-dan.component";
 import {NsiCarrierComponent} from "./components/nsi/nsi-carrier/nsi-carrier.component";
 import {NsiEtsngComponent} from "./components/nsi/nsi-etsng/nsi-etsng.component";
@@ -33,6 +33,7 @@ import {DirectivesModule} from "../../directives/directives.module";
 import { CustomPagginatorDirective } from './components/table/custom-pagginator-directive/custom-pagginator.directive';
 import {AbstractBaseComponent} from "./components/abstract-base-component/abstract-base-component";
 import {NsiAbstractComponentComponent} from "./components/nsi/nsi-abstract-component.component";
+import { AuthDialogComponent } from './components/dialogs/auth-dialog/auth-dialog.component';
 
 
 @NgModule({
@@ -65,6 +66,7 @@ import {NsiAbstractComponentComponent} from "./components/nsi/nsi-abstract-compo
     NsiComponentContainerComponent,
     ColumnSorterComponent,
     CustomPagginatorDirective,
+    AuthDialogComponent,
   ],
   imports: [
     CommonModule,
@@ -72,7 +74,8 @@ import {NsiAbstractComponentComponent} from "./components/nsi/nsi-abstract-compo
     TranslateModule,
     FormsModule,
     DragDropModule,
-    DirectivesModule
+    DirectivesModule,
+    ReactiveFormsModule
   ],
   exports: [
     LangComboComponent,

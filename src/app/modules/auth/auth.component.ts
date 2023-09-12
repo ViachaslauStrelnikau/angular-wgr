@@ -7,6 +7,8 @@ import {MatSnackBar} from "@angular/material/snack-bar";
 import {Icons} from "../../commons/icons"
 import {MessageService} from "../../service/message/message.service";
 import {ActivatedRoute, Params} from "@angular/router";
+import {MatDialog} from "@angular/material/dialog";
+
 @Component({
   selector: 'app-auth',
   templateUrl: './auth.component.html',
@@ -18,12 +20,18 @@ export class AuthComponent implements OnInit, OnDestroy {
   error: string | undefined;
   form!: FormGroup;
   hide = true;
-  userName='damned_dementor'
-  pass='admin_unlock'
-  iconsList:string[]=Object.values(Icons)
-  navigateTo?:string
+  userName = 'damned_dementor'
+  pass = 'admin_unlock'
+  iconsList: string[] = Object.values(Icons)
+  navigateTo?: string
 
-  constructor(private authService: AuthService, private spinnerService: SpinnerService,private _snackBar: MatSnackBar,private snakMessage:MessageService,private route: ActivatedRoute) {
+  constructor(private authService: AuthService,
+              private spinnerService: SpinnerService,
+              private _snackBar: MatSnackBar,
+              private snakMessage: MessageService,
+              private route: ActivatedRoute,
+              private dialog: MatDialog
+  ) {
   }
 
   ngOnInit(): void {
@@ -33,9 +41,8 @@ export class AuthComponent implements OnInit, OnDestroy {
         console.log(value)
         this.snakMessage.showSnackMessage(value);
       }
-
     )
-    this.route.queryParams.subscribe((params: Params) => this.navigateTo=params['path']);
+    this.route.queryParams.subscribe((params: Params) => this.navigateTo = params['path']);
     this.form = new FormGroup({
       username: new FormControl(this.userName, [Validators.required]),
       password: new FormControl(this.pass, [Validators.required])
@@ -46,11 +53,10 @@ export class AuthComponent implements OnInit, OnDestroy {
 
   login() {
     this.spinnerService.showSpinner();
-    this.authService.login(this.form.value.username, this.form.value.password,this.navigateTo);
+    this.authService.login(this.form.value.username, this.form.value.password, this.navigateTo);
   }
 
   ngOnDestroy(): void {
-    if(this.authErrorSubscription)
-      this.authErrorSubscription.unsubscribe();
+    this.authErrorSubscription?.unsubscribe();
   }
 }

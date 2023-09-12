@@ -7,6 +7,8 @@ import {HttpParams, HttpResponse} from "@angular/common/http";
 import {TableComponent} from "./table.component";
 import {environment} from "../../../../../environments/environment";
 import {showMessageBox} from "../dialogs/message-box/message-box.component";
+import {openAuthDialog} from "../dialogs/auth-dialog/auth-dialog.component";
+import {MatDialog} from "@angular/material/dialog";
 
 export interface TableItem {
   name: string;
@@ -35,7 +37,8 @@ export class TableDataSource extends DataSource<any> {
   // таблица владелец источника данных
   ownerTable: TableComponent
 
-  constructor(table: TableComponent) {
+  constructor(table: TableComponent,
+              private dialog: MatDialog) {
     super();
     this.ownerTable = table;
   }
@@ -175,8 +178,12 @@ export class TableDataSource extends DataSource<any> {
           error: errorResponse => {
             this.loading = false;
             console.log('errorResponse', errorResponse)
-            if (errorResponse.url.indexOf('Locale.do') !== -1)
+            // если ошибка авторизации выводим окно авторизации
+            if (errorResponse.url.indexOf('Locale.do') !== -1) {
               console.log('Unauthorized');
+              this.processUnauthorizedIssue();
+              return;
+            }
             const error = errorResponse.message ? errorResponse.message : errorResponse.error.message;
             if (error.indexOf('NoSuchMethodException') !== -1)
               console.log('Wrong URL');
@@ -190,7 +197,16 @@ export class TableDataSource extends DataSource<any> {
     }
 
   }
+  processUnauthorizedIssue(){
+      openAuthDialog(this.dialog,'').subscribe(
+        value => {
+          if(value===true)
+            this.load();
+        }
+      )
+  }
 }
+
 
 /** Simple sort comparator for example ID/Name columns (for client-side sorting). */
 function compare(a: string | number, b: string | number, isAsc: boolean, isDate: boolean = false): number {

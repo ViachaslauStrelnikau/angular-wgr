@@ -1,0 +1,50 @@
+<div class="dialog-container">
+  <img class="logo" src="assets/images/png/logo.png">
+  <form [formGroup]="form" (ngSubmit)="login()" action="" method="post" autocomplete="on" style="width: 80%;">
+    <p>
+      <mat-form-field appearance="outline" style="width: 100%">
+        <mat-label>"{{'Auth.username'|translate}}"</mat-label>
+        <input
+          matInput
+          autofocus
+          type="text"
+          placeholder="{{'Auth.username'|translate}}"
+          formControlName="username"
+          id="user-text-field"
+          name="username"
+          autocomplete="username"
+        >
+      </mat-form-field>
+    </p>
+
+    <p>
+      <mat-form-field appearance="outline" style="width: 100%">
+        <mat-label>"{{'Auth.password'|translate}}"</mat-label>
+        <input
+          matInput
+          type="password"
+          placeholder="{{'Auth.password'|translate}}"
+          formControlName="password"
+          id="password-text-field"
+          name="password"
+          autocomplete="password"
+          [type]="hide ? 'password' : 'text'"
+        >
+        <button type="button" mat-icon-button matSuffix (click)="hide = !hide" [attr.aria-pressed]="hide">
+          <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+        </button>
+      </mat-form-field>
+    </p>
+
+    <mat-label *ngIf="error">
+      {{ error }}
+    </mat-label>
+    <app-lang-combo></app-lang-combo>
+    <div class="button">
+      <button mat-raised-button type="submit" name="submit"
+              [disabled]="!form.valid">{{'Auth.login'|translate}}</button>
+    </div>
+
+  </form>
+
+</div>

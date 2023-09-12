@@ -63,4 +63,11 @@ export class MainPanelComponent implements OnInit, OnDestroy {
   }
 
 
+  getUserName() {
+    console.log('getUserName',this.auth.user.getValue())
+    if(!this.auth.user.getValue())
+      return '';
+
+    return (this.auth.user.getValue()?.fio ? this.auth.user.getValue()?.fio : this.auth.user.getValue()?.un) + ' (' + this.auth.user.getValue()?.group + ')'
+  }
 }

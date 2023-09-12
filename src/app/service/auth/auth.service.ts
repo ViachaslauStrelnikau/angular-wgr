@@ -21,6 +21,9 @@ export class AuthService {
   constructor(private http: HttpClient, private spinnerService: SpinnerService, private router: Router) {
   }
 
+  /**
+   * Производит выход из системы
+   */
   logout() {
     this.http.get(environment.baseUrl+this.logoutUrl,{withCredentials:true})
       .pipe(
@@ -53,17 +56,19 @@ export class AuthService {
       })
   }
 
-  login(username: string, password: string,path?:string) {
+  /**
+   * ПРоивзодит вход в систему и переходит по введенному пути
+   * @param username логин
+   * @param password пароль
+   * @param path путь переходи
+   * @param noRediracrion флаг, при установик которого переход не происходит
+   */
+  login(username: string, password: string,path?:string,noRediracrion?:boolean) {
     const headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded')
 
     let body = new URLSearchParams();
     body.set('j_username', username);
     body.set('j_password', password);
-
-    // const body = {
-    //   'j_username': username,
-    //   'j_password': password
-    // };
 
     this.http.post(environment.baseUrl + this.loginUrl, body.toString(), {headers, responseType: 'text',withCredentials:true})
       .subscribe(
@@ -75,7 +80,7 @@ export class AuthService {
               this.authErrorSubject.next('Auth.wrongCredentials');
               this.spinnerService.hideSpinner();
             } else {
-              this.getUserProfileAndNavigate(path);
+              this.getUserProfileAndNavigate(path,noRediracrion);
             }
 
           },
@@ -88,7 +93,13 @@ export class AuthService {
       )
   }
 
-  getUserProfileAndNavigate(path?:string){
+  /**
+   * Получает профиль пользователя и переходим по ввеженному пути
+   * @param path путь
+   * @param noRediracrion флаг, при установик которого переход не происходит
+   */
+  getUserProfileAndNavigate(path?:string,noRediracrion?:boolean){
+    console.log('getUserProfileAndNavigate',noRediracrion)
     this.http.get<UserProfile>(environment.baseUrl + '/User_userProvfile.do', {withCredentials: true})
       .subscribe(
         {
@@ -98,13 +109,14 @@ export class AuthService {
             this.isAuthenticated = true;
             this.isAuthSubject.next(true);
             localStorage.setItem('isAuth', String(this.isAuthenticated));
-
-            this.router.navigate(path?path.split('/'):['/main']);
+            if(!noRediracrion)
+              this.router.navigate(path?path.split('/'):['/main']);
           },
           error: error => {
             console.log('Error!!!!', error,path);
             // this.logout();
-            this.router.navigate(['/auth'],{queryParams:{path}});
+            if(!noRediracrion)
+              this.router.navigate(['/auth'],{queryParams:{path}});
           }
         }
       )

@@ -26,7 +26,8 @@ export class G1formComponent implements OnInit {
   // Префикс перевод. Принимает значение <Имя Объекта>.
   translatePrefix:string='smgs2-g14form.'
 
-  constructor(@Inject(MAT_DIALOG_DATA) public data: Smgs2G1Model,
+  constructor(
+    @Inject(MAT_DIALOG_DATA) public data: Smgs2G1Model,
               private dialogRef: MatDialogRef<G1formComponent>,
               private http: HttpClient,
               private spinnerService: SpinnerService,
