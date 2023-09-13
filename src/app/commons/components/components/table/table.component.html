@@ -48,7 +48,7 @@
           *matRowDef="let row;columns: displayedColumns;"
           [ngClass]="{
           selected:selModel.isSelected(row),
-          zebra:dataSource.data.indexOf(row)%2==1&&selModel.selected.indexOf(row)===-1}"
+          zebra:tableService.data.indexOf(row)%2==1&&selModel.selected.indexOf(row)===-1}"
           (click)="onRowClick(row,$event)"
           (dblclick)="onRowDblClick(row)"
       ></tr>
@@ -85,6 +85,6 @@
 </div>
 
 <!--Колесо загрузки-->
-<div class="spinner-div" *ngIf="dataSource.loading">
+<div class="spinner-div" *ngIf="loading">
   <mat-progress-spinner class="spinner" mode="indeterminate"></mat-progress-spinner>
 </div>

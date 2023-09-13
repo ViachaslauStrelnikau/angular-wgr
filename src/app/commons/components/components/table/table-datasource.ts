@@ -1,14 +1,12 @@
 import {DataSource} from '@angular/cdk/collections';
 import {MatPaginator} from '@angular/material/paginator';
 import {MatSort} from '@angular/material/sort';
-import {map, tap} from 'rxjs/operators';
-import {Observable, BehaviorSubject} from 'rxjs';
+import {Observable} from 'rxjs';
 import {HttpErrorResponse, HttpParams, HttpResponse} from "@angular/common/http";
 import {TableComponent} from "./table.component";
-import {environment} from "../../../../../environments/environment";
-import {showMessageBox} from "../dialogs/message-box/message-box.component";
 import {openAuthDialog} from "../dialogs/auth-dialog/auth-dialog.component";
 import {MatDialog} from "@angular/material/dialog";
+import {TableService} from "./table-service/table.service";
 
 export interface TableItem {
   name: string;
@@ -22,23 +20,20 @@ export interface TableItem {
  * (including sorting, pagination, and filtering).
  */
 export class TableDataSource extends DataSource<any> {
-  //Текущие данные для отображения на экране
-  data: any[] = [];
   // объект для навигации постраницам таблицы
   paginator: MatPaginator | undefined;
   //объект для сортировки колонок
   sort: MatSort | undefined;
-  //объект данных
-  private dataSubject = new BehaviorSubject<any[]>([]);
-  // show loading spinner by default we load data
-  loading = true;
+
   // флаг того что компонент не отправляет запросы, а оперирует только имеющимися данными
   offline = false;
   // таблица владелец источника данных
   ownerTable: TableComponent
 
   constructor(table: TableComponent,
-              private dialog: MatDialog) {
+              private dialog: MatDialog,
+              private tableService: TableService
+  ) {
     super();
     this.ownerTable = table;
   }
@@ -51,7 +46,7 @@ export class TableDataSource extends DataSource<any> {
   connect(): Observable<any[]> {
     if (this.sort)
       this.sort.sortChange.subscribe(
-        () => this.getSortedData([...this.data]
+        () => this.getSortedData([...this.tableService.data]
         ));
 
     if (this.paginator) {
@@ -62,7 +57,7 @@ export class TableDataSource extends DataSource<any> {
       this.load()
     }
 
-    return this.dataSubject.asObservable();
+    return this.tableService.dataSubject.asObservable();
   }
 
   /**
@@ -70,7 +65,7 @@ export class TableDataSource extends DataSource<any> {
    * any open connections or free any held resources that were set up during connect.
    */
   disconnect(): void {
-    this.dataSubject.complete();
+    this.tableService.dataSubject.complete();
   }
 
   /**
@@ -82,24 +77,23 @@ export class TableDataSource extends DataSource<any> {
       const sortDataIndex = this.sort.active;
       const sortedData = data.sort((a, b) => {
         const isAsc = this.sort?.direction === 'asc';
-        if (!this.sort || !this.sort.active || this.data.length === 0) {
+        if (!this.sort || !this.sort.active || this.tableService.data.length === 0) {
           return 0;
         }
 
-        let colummnType: string = typeof this.data[0][this.sort.active];
+        let colummnType: string = typeof this.tableService.data[0][this.sort.active];
 
-        if (this.ownerTable.columns)
-          for (let column of this.ownerTable.columns) {
-            if (column.dataIndex === sortDataIndex) {
-              if (column.dateFormat) {
-                colummnType = 'date'
-                break;
-              }
-              if (column.dataType)
-                colummnType = column.dataType;
+        for (let column of this.ownerTable.columns) {
+          if (column.dataIndex === sortDataIndex) {
+            if (column.dateFormat) {
+              colummnType = 'date'
               break;
             }
+            if (column.dataType)
+              colummnType = column.dataType;
+            break;
           }
+        }
         // console.log(sortDataIndex, colummnType);
         switch (colummnType) {
           case 'string':
@@ -113,7 +107,7 @@ export class TableDataSource extends DataSource<any> {
         }
       });
       // console.log(sortedData.map(data => data[sortDataIndex]));
-      this.dataSubject.next(sortedData);
+      this.tableService.dataSubject.next(sortedData);
     }
   }
 
@@ -122,23 +116,7 @@ export class TableDataSource extends DataSource<any> {
    */
   load() {
     // console.log('datasource load',this.offline)
-    if (!this.offline) {
-      // если онлайн режим загружаем данные из сервера
-      this.loadDataFromServer();
-    } else {
-      // если офлайн режим освежаем имеющиеся данные
-      this.dataSubject.next(this.data);
-    }
-  }
-
-  /**
-   * Отправляем запрос на получение данных с удаленного сервера
-   */
-  loadDataFromServer() {
-    let request: Observable<any>,
-      paramsObject: {};
-
-    this.loading = true;
+    let paramsObject: {};
     if (this.paginator) {
       const start = this.paginator.pageIndex * this.paginator.pageSize;
       paramsObject = {
@@ -150,57 +128,13 @@ export class TableDataSource extends DataSource<any> {
     } else
       paramsObject = {...this.ownerTable.params};
 
-    // console.log('load paginator', this.paginator.pageIndex.toString(), this.paginator.pageSize.toString());
-    if (this.ownerTable.fetchMethod === 'get') {
-      request = this.ownerTable.http.get<any[]>(environment.baseUrl + this.ownerTable.url, {
-        observe: 'response',
-        withCredentials: true,
-        params: paramsObject
-      })
+    if (!this.offline) {
+      // если онлайн режим загружаем данные из сервера
+      this.tableService.loadDataFromServer(paramsObject);
     } else {
-      let httpParams = new HttpParams();
-      for (const paramsObjectKey in paramsObject) {
-        // @ts-ignore
-        httpParams = httpParams.append(paramsObjectKey, paramsObject[paramsObjectKey])
-      }
-
-      request = this.ownerTable.http.post<any[]>(environment.baseUrl + this.ownerTable.url, httpParams, {
-        observe: 'response',
-        withCredentials: true
-      })
+      // если офлайн режим освежаем имеющиеся данные
+      this.tableService.dataSubject.next(this.tableService.data);
     }
-    request.pipe(
-      tap((response: HttpResponse<any>) => {
-        // console.log(response.headers);
-        // console.log(response.headers.get('Location'));
-      }),
-      map((response: HttpResponse<any>) => response.body)
-    ).subscribe(
-      {
-        next: value => {
-          console.log(value)
-          this.loading = false;
-          if (this.paginator && this.data) {
-            this.paginator.length = value[this.ownerTable.totalProperty];
-            // console.log('SUCCESS',value,this.paginator.length);
-          }
-          this.data = value[this.ownerTable.dataProperty];
-          this.dataSubject.next(this.data);
-        },
-        error: (errorResponse: HttpErrorResponse) => {
-          this.loading = false;
-          console.log('errorResponse', errorResponse)
-          // если ошибка авторизации выводим окно авторизации
-          const unauthorizedError = this.processUnauthorizedIssue(errorResponse, () => this.load());
-          if (!unauthorizedError) {
-            const error = errorResponse.message ? errorResponse.message : errorResponse.error.message;
-            if (error.indexOf('NoSuchMethodException') !== -1)
-              console.log('Wrong URL');
-            showMessageBox(this.ownerTable.dialog, {title: 'Error!', text: [error]});
-          }
-        }
-      }
-    )
   }
 
   /**

@@ -1,9 +1,9 @@
 import {
   AfterViewChecked,
-  AfterViewInit,
+  AfterViewInit, ChangeDetectorRef,
   Component,
   ElementRef, EventEmitter,
-  Input, OnChanges,
+  Input, OnChanges, OnDestroy,
   OnInit, Output,
   Renderer2,
   SimpleChanges,
@@ -22,11 +22,14 @@ import {CdkDragDrop, moveItemInArray} from "@angular/cdk/drag-drop";
 import {MatMenuTrigger} from "@angular/material/menu";
 import {ColumnSorterComponent} from "./column-sorter/column-sorter.component";
 import {DatePipe} from "@angular/common";
+import {TableService} from "./table-service/table.service";
+import {Subscription} from "rxjs";
 
 @Component({
   selector: 'app-table',
   templateUrl: './table.component.html',
   styleUrls: ['./table.component.css'],
+  providers: [TableService],
   animations: [
     trigger('drawRow', [
       transition(':enter', [
@@ -36,7 +39,7 @@ import {DatePipe} from "@angular/common";
     ])
   ]
 })
-export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterViewChecked {
+export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterViewChecked, OnDestroy {
   @ViewChild(MatPaginator)
   paginator!: MatPaginator;
   @ViewChild(MatSort)
@@ -54,7 +57,7 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
 
   // Префикс перевод. Принимает значение <Имя Объекта>.
   @Input()
-  translatePrefix:string=''
+  translatePrefix: string = ''
 
   // выбранные записи
   @Input()
@@ -87,9 +90,6 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   //Параметры запроса для получения данных
   @Input()
   params = {}
-  // //Заголовок таблицы
-  // @Input()
-  // title = ''
 
   // Показывать заголовок колонок таблицы
   @Input()
@@ -109,10 +109,9 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   showNoDataMsg: boolean | undefined
   @Input()
   noDataMsg = 'No data';
+  // show loading spinner by default we load data
+  loading = true;
 
-  // // Строка выбрана
-  // @Output()
-  // selectedRowsEmmiter: EventEmitter<any[]> = new EventEmitter<any[]>();
   //Двойной счелчек по строке
   @Output()
   dblclickTable: EventEmitter<any> = new EventEmitter<any>();
@@ -128,22 +127,49 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   resizableMouseup!: (() => void);
   private columnWidthInited = false;
 
+  loadingSubscription: Subscription | undefined;
+
   constructor(private renderer: Renderer2,
               public http: HttpClient,
               public dialog: MatDialog,
-              private mainEl: ElementRef) {
-    this.dataSource = new TableDataSource(this,dialog);
+              private mainEl: ElementRef,
+              public tableService: TableService,
+              private cdr: ChangeDetectorRef,
+  ) {
+    this.dataSource = new TableDataSource(this, dialog, tableService);
   }
+
+  ngOnDestroy(): void {
+    if (this.loadingSubscription)
+      this.loadingSubscription.unsubscribe();
+  }
+
   ngOnInit(): void {
+    this.tableService.fetchMethod = this.fetchMethod;
+    this.tableService.url = this.url;
+    this.tableService.dataProperty = this.dataProperty;
+    this.tableService.totalProperty = this.totalProperty;
     // инициализируем набор столбцов для отобраджения
     this.initDisplayedColumns();
 
     // Если данные предоставляет пользователь, значит переходим в офлайн режим
     if (this.data) {
-      this.dataSource.data = this.data;
+      this.tableService.data = this.data;
       this.dataSource.offline = true;
-      this.dataSource.loading = false;
+      // this.loading = false;
     }
+
+    this.loadingSubscription = this.tableService.loadingSubject.subscribe(
+      value => {
+        this.loading = value;
+        this.cdr.detectChanges();
+        if (!this.loading) {
+          if (this.paginator) {
+            this.paginator.length = this.tableService.total;
+          }
+        }
+      }
+    )
   }
 
   /**
@@ -155,7 +181,7 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
     //если поменялись параметры запроса обновляем данные
     if (changes.hasOwnProperty('data') && changes['data'].previousValue !== undefined) {
       if (this.data)
-        this.dataSource.data = this.data;
+        this.tableService.data = this.data;
       this.dataSource.load();
       return;
     }
@@ -231,18 +257,18 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
       // this.selectedRows = [];
 
       // ишем начало и конец области выбделения
-      const idx1 = this.dataSource.data.indexOf(this.selModel.selected[0]);
-      const idx2 = this.dataSource.data.indexOf(row);
+      const idx1 = this.tableService.data.indexOf(this.selModel.selected[0]);
+      const idx2 = this.tableService.data.indexOf(row);
       const start = Math.min(idx1, idx2);
       const end = Math.max(idx1, idx2);
 
       if (idx2 > idx1) {
         for (let i = start; i <= end; i++) {
-          this.selModel.select(this.dataSource.data[i]);
+          this.selModel.select(this.tableService.data[i]);
         }
       } else {
         for (let i = end; i >= start; i--) {
-          this.selModel.select(this.dataSource.data[i]);
+          this.selModel.select(this.tableService.data[i]);
         }
       }
     } else {
@@ -266,10 +292,10 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
     //     result = false;
     // }
     // return result;
-    return  true;
+    return true;
   }
 
-  setTableSize(){
+  setTableSize() {
     //
     // let totalWidth = 50;
     // this.columns.forEach((column) => {
@@ -289,7 +315,7 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
     this.columns.forEach((column) => {
       totWidth += column.width;
     });
-    console.log('tableWidth:',tableWidth,'totWidth:',totWidth)
+    console.log('tableWidth:', tableWidth, 'totWidth:', totWidth)
     const scale = (tableWidth - 5) / totWidth;
     this.columns.forEach((column) => {
       column.width *= scale;
@@ -345,7 +371,7 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   }
 
   setColumnWidthChanges(index: number, width: number) {
-    console.log('setColumnWidthChanges')
+    // console.log('setColumnWidthChanges')
     const orgWidth = this.columns[index].width;
     const dx = width - orgWidth;
     if (dx !== 0) {
@@ -353,29 +379,30 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
       const newWidth = this.columns[j].width - dx;
       if (newWidth > 50) {
         this.columns[index].width = width;
-        this.setColumnWidth(this.columns[index]);
+        // this.setColumnWidth(this.columns[index]);
         this.columns[j].width = newWidth;
-        this.setColumnWidth(this.columns[j]);
+        // this.setColumnWidth(this.columns[j]);
       }
     }
   }
 
-  setColumnWidth(column: Column): boolean {
-    console.log('setColumnWidth')
-    // const className = 'mat-column-' + column.dataIndex;
-    // const columnEls = Array.from(document.getElementsByClassName(className));
-    // // console.log('setColumnWidth',columnEls.length,'mat-column-' + column.dataIndex)
-    // if (columnEls.length === 0)
-    //   return false;
-    //
-    // columnEls.forEach((el: Element) => {
-    //   // console.log('width',column.width)
-    //   // @ts-ignore
-    //   el.style.width = column.width + 'px';
-    // });
-
-    return true;
-  }
+  //
+  // setColumnWidth(column: Column): boolean {
+  //   console.log('setColumnWidth')
+  //   // const className = 'mat-column-' + column.dataIndex;
+  //   // const columnEls = Array.from(document.getElementsByClassName(className));
+  //   // // console.log('setColumnWidth',columnEls.length,'mat-column-' + column.dataIndex)
+  //   // if (columnEls.length === 0)
+  //   //   return false;
+  //   //
+  //   // columnEls.forEach((el: Element) => {
+  //   //   // console.log('width',column.width)
+  //   //   // @ts-ignore
+  //   //   el.style.width = column.width + 'px';
+  //   // });
+  //
+  //   return true;
+  // }
 
   // @HostListener('window:resize', ['$event'])
   onResize(event: MouseEvent) {
@@ -390,7 +417,7 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
 
   }
 
-  onSettings(event:Event) {
+  onSettings(event: Event) {
     event.preventDefault();
     event.stopPropagation();
     // this.settingMenu.openMenu();
@@ -410,41 +437,40 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
     this.initDisplayedColumns();
   }
 
-
   /**
    * Определяет значение ячейки таблицы
    * @param column колонка
    * @param row ряд
    */
-  calculateCellValue(column: Column, row:MatRow) {
+  calculateCellValue(column: Column, row: MatRow) {
     // @ts-ignore
-    let value=row[column.dataIndex];
+    let value = row[column.dataIndex];
 
-    if(!value||value.length===0||value=='null')
+    if (!value || value.length === 0 || value == 'null')
       return '';
 
-    if(column.dateFormat&&column.dateFormat.length>0)
+    if (column.dateFormat && column.dateFormat.length > 0)
       return new DatePipe(column.dateFormat).transform(value);
 
-    if(column.pipe)
-      return  column.pipe.transform(value,row)
+    if (column.pipe)
+      return column.pipe.transform(value, row)
 
     return value;
   }
 
   getColumnWidth4template(column: Column) {
     // console.log('getColumnWidth4template')
-    if(!column.flex)
-      return column.width+"px !important";
+    if (!column.flex)
+      return column.width + "px !important";
     else
-      return this.calculateFlexWidth(column.flex)+"px !important";
+      return this.calculateFlexWidth(column.flex) + "px !important";
   }
 
   /**
    * Высчитывает ширину динамического элемента таблицы
    * @param flex относительный размер
    */
-  calculateFlexWidth(flex:number){
+  calculateFlexWidth(flex: number) {
     // console.log('calculateFlexWidth')
     // общая ширина таблицы
     let
@@ -453,18 +479,18 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
       // scrollWidth=tableTotalWidth-tableWidth,
       //
       // totalWidth=tableTotalWidth-scrollWidth,
-      totalWidth=this.mainEl.nativeElement.querySelector('.user-table-container').clientWidth,
-      totalFlex=0;
+      totalWidth = this.mainEl.nativeElement.querySelector('.user-table-container').clientWidth,
+      totalFlex = 0;
 
     for (const column of this.columns) {
-        // вычитаем известные значения ширин
-        if(!column.flex)
-          totalWidth=-column.width;
-        else
-          totalFlex+=column.flex;
+      // вычитаем известные значения ширин
+      if (!column.flex)
+        totalWidth = -column.width;
+      else
+        totalFlex += column.flex;
     }
 
-    return (totalWidth/totalFlex)*flex;
+    return (totalWidth / totalFlex) * flex;
 
   }
 }
