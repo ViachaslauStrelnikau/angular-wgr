@@ -3,7 +3,7 @@ import {MatPaginator} from '@angular/material/paginator';
 import {MatSort} from '@angular/material/sort';
 import {map, tap} from 'rxjs/operators';
 import {Observable, BehaviorSubject} from 'rxjs';
-import {HttpParams, HttpResponse} from "@angular/common/http";
+import {HttpErrorResponse, HttpParams, HttpResponse} from "@angular/common/http";
 import {TableComponent} from "./table.component";
 import {environment} from "../../../../../environments/environment";
 import {showMessageBox} from "../dialogs/message-box/message-box.component";
@@ -33,7 +33,7 @@ export class TableDataSource extends DataSource<any> {
   // show loading spinner by default we load data
   loading = true;
   // флаг того что компонент не отправляет запросы, а оперирует только имеющимися данными
-  offline=false;
+  offline = false;
   // таблица владелец источника данных
   ownerTable: TableComponent
 
@@ -88,18 +88,18 @@ export class TableDataSource extends DataSource<any> {
 
         let colummnType: string = typeof this.data[0][this.sort.active];
 
-        if(this.ownerTable.columns)
-        for (let column of this.ownerTable.columns) {
-          if (column.dataIndex === sortDataIndex) {
-            if (column.dateFormat) {
-              colummnType = 'date'
+        if (this.ownerTable.columns)
+          for (let column of this.ownerTable.columns) {
+            if (column.dataIndex === sortDataIndex) {
+              if (column.dateFormat) {
+                colummnType = 'date'
+                break;
+              }
+              if (column.dataType)
+                colummnType = column.dataType;
               break;
             }
-            if (column.dataType)
-              colummnType = column.dataType;
-            break;
           }
-        }
         // console.log(sortDataIndex, colummnType);
         switch (colummnType) {
           case 'string':
@@ -122,88 +122,104 @@ export class TableDataSource extends DataSource<any> {
    */
   load() {
     // console.log('datasource load',this.offline)
-    if(!this.offline) {
-      let request: Observable<any>,
-        paramsObject: {};
+    if (!this.offline) {
+      // если онлайн режим загружаем данные из сервера
+      this.loadDataFromServer();
+    } else {
+      // если офлайн режим освежаем имеющиеся данные
+      this.dataSubject.next(this.data);
+    }
+  }
 
-      this.loading = true;
-      if (this.paginator) {
-        const start = this.paginator.pageIndex * this.paginator.pageSize;
-        paramsObject = {
-          ...this.ownerTable.params,
-          'page': this.paginator.pageIndex + 1,
-          'limit': this.paginator.pageSize,
-          start
-        };
-      } else
-        paramsObject = {...this.ownerTable.params};
+  /**
+   * Отправляем запрос на получение данных с удаленного сервера
+   */
+  loadDataFromServer() {
+    let request: Observable<any>,
+      paramsObject: {};
 
-      // console.log('load paginator', this.paginator.pageIndex.toString(), this.paginator.pageSize.toString());
-      if (this.ownerTable.fetchMethod === 'get') {
-        request = this.ownerTable.http.get<any[]>(environment.baseUrl + this.ownerTable.url, {
-          observe: 'response',
-          withCredentials: true,
-          params: paramsObject
-        })
-      } else {
-        let httpParams = new HttpParams();
-        for (const paramsObjectKey in paramsObject) {
-          // @ts-ignore
-          httpParams = httpParams.append(paramsObjectKey, paramsObject[paramsObjectKey])
-        }
+    this.loading = true;
+    if (this.paginator) {
+      const start = this.paginator.pageIndex * this.paginator.pageSize;
+      paramsObject = {
+        ...this.ownerTable.params,
+        'page': this.paginator.pageIndex + 1,
+        'limit': this.paginator.pageSize,
+        start
+      };
+    } else
+      paramsObject = {...this.ownerTable.params};
 
-        request = this.ownerTable.http.post<any[]>(environment.baseUrl + this.ownerTable.url, httpParams, {
-          observe: 'response',
-          withCredentials: true
-        })
+    // console.log('load paginator', this.paginator.pageIndex.toString(), this.paginator.pageSize.toString());
+    if (this.ownerTable.fetchMethod === 'get') {
+      request = this.ownerTable.http.get<any[]>(environment.baseUrl + this.ownerTable.url, {
+        observe: 'response',
+        withCredentials: true,
+        params: paramsObject
+      })
+    } else {
+      let httpParams = new HttpParams();
+      for (const paramsObjectKey in paramsObject) {
+        // @ts-ignore
+        httpParams = httpParams.append(paramsObjectKey, paramsObject[paramsObjectKey])
       }
-      request.pipe(
-        tap((response: HttpResponse<any>) => {
-          // console.log(response.headers);
-          // console.log(response.headers.get('Location'));
-        }),
-        map((response: HttpResponse<any>) => response.body)
-      ).subscribe(
-        {
-          next: value => {
-            console.log(value)
-            this.loading = false;
-            if (this.paginator && this.data) {
-              this.paginator.length = value[this.ownerTable.totalProperty];
-              // console.log('SUCCESS',value,this.paginator.length);
-            }
-            this.data = value[this.ownerTable.dataProperty];
-            this.dataSubject.next(this.data);
-          },
-          error: errorResponse => {
-            this.loading = false;
-            console.log('errorResponse', errorResponse)
-            // если ошибка авторизации выводим окно авторизации
-            if (errorResponse.url.indexOf('Locale.do') !== -1) {
-              console.log('Unauthorized');
-              this.processUnauthorizedIssue();
-              return;
-            }
+
+      request = this.ownerTable.http.post<any[]>(environment.baseUrl + this.ownerTable.url, httpParams, {
+        observe: 'response',
+        withCredentials: true
+      })
+    }
+    request.pipe(
+      tap((response: HttpResponse<any>) => {
+        // console.log(response.headers);
+        // console.log(response.headers.get('Location'));
+      }),
+      map((response: HttpResponse<any>) => response.body)
+    ).subscribe(
+      {
+        next: value => {
+          console.log(value)
+          this.loading = false;
+          if (this.paginator && this.data) {
+            this.paginator.length = value[this.ownerTable.totalProperty];
+            // console.log('SUCCESS',value,this.paginator.length);
+          }
+          this.data = value[this.ownerTable.dataProperty];
+          this.dataSubject.next(this.data);
+        },
+        error: (errorResponse: HttpErrorResponse) => {
+          this.loading = false;
+          console.log('errorResponse', errorResponse)
+          // если ошибка авторизации выводим окно авторизации
+          const unauthorizedError = this.processUnauthorizedIssue(errorResponse, () => this.load());
+          if (!unauthorizedError) {
             const error = errorResponse.message ? errorResponse.message : errorResponse.error.message;
             if (error.indexOf('NoSuchMethodException') !== -1)
               console.log('Wrong URL');
-
-            showMessageBox(this.ownerTable.dialog,{title: 'Error!', text: [error]});
+            showMessageBox(this.ownerTable.dialog, {title: 'Error!', text: [error]});
           }
         }
-      )
-    }else {
-      this.dataSubject.next(this.data);
-    }
-
+      }
+    )
   }
-  processUnauthorizedIssue(){
-      openAuthDialog(this.dialog,'').subscribe(
+
+  /**
+   * Проверяет и обрабатывает ошибку авторизации запроса
+   * @param errorResponse ответ с сервера с ошибкой
+   * @param unauthFn выпорлняемые действия при ошибки авторизации
+   */
+  processUnauthorizedIssue(errorResponse: HttpErrorResponse, unauthFn: () => void) {
+    if (errorResponse?.url?.indexOf('Locale.do') !== -1) {
+      console.log('Unauthorized');
+      openAuthDialog(this.dialog, '').subscribe(
         value => {
-          if(value===true)
-            this.load();
+          if (value === true)
+            unauthFn();
         }
       )
+      return true;
+    }
+    return false;
   }
 }
 
