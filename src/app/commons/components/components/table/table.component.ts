@@ -24,6 +24,7 @@ import {ColumnSorterComponent} from "./column-sorter/column-sorter.component";
 import {DatePipe} from "@angular/common";
 import {TableService} from "./table-service/table.service";
 import {Subscription} from "rxjs";
+import {drawRowTrigger} from "./animations";
 
 @Component({
   selector: 'app-table',
@@ -31,12 +32,7 @@ import {Subscription} from "rxjs";
   styleUrls: ['./table.component.css'],
   providers: [TableService],
   animations: [
-    trigger('drawRow', [
-      transition(':enter', [
-        style({opacity: 0, transform: 'translateX(-100%)'}),
-        animate('250ms ease-out', style({opacity: 1, transform: 'translateX(0)'}))
-      ])
-    ])
+    drawRowTrigger
   ]
 })
 export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterViewChecked, OnDestroy {

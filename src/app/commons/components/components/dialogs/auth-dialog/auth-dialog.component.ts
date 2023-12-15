@@ -19,6 +19,7 @@ export class AuthDialogComponent implements OnInit, OnDestroy{
   userName='damned_dementor'
   pass='admin_unlock'
   hide = true;
+  // подписки
   authErrorSubscription: Subscription | undefined;
   authChangeSubscription:Subscription|undefined;
 
@@ -54,13 +55,16 @@ export class AuthDialogComponent implements OnInit, OnDestroy{
       password: new FormControl(this.pass, [Validators.required])
     });
   }
-  login() {
+  login(event:Event) {
+    event.stopPropagation();
+    event.preventDefault();
     this.spinnerService.showSpinner();
     this.authService.login(this.form.value.username, this.form.value.password,'',true);
   }
 
   ngOnDestroy(): void {
     this.authErrorSubscription?.unsubscribe();
+    this.authChangeSubscription?.unsubscribe();
   }
 }
 

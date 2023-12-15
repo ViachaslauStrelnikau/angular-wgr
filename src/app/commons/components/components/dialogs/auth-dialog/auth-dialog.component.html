@@ -1,6 +1,6 @@
 <div class="dialog-container">
   <img class="logo" src="assets/images/png/logo.png">
-  <form [formGroup]="form" (ngSubmit)="login()" action="" method="post" autocomplete="on" style="width: 80%;">
+  <form [formGroup]="form" (ngSubmit)="login($event)" action="" method="post" autocomplete="on" style="width: 80%;">
     <p>
       <mat-form-field appearance="outline" style="width: 100%">
         <mat-label>"{{'Auth.username'|translate}}"</mat-label>

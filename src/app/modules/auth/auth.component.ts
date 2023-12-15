@@ -7,12 +7,13 @@ import {MatSnackBar} from "@angular/material/snack-bar";
 import {Icons} from "../../commons/icons"
 import {MessageService} from "../../service/message/message.service";
 import {ActivatedRoute, Params} from "@angular/router";
-import {MatDialog} from "@angular/material/dialog";
+import {authStateTrigger} from "./animations";
 
 @Component({
   selector: 'app-auth',
   templateUrl: './auth.component.html',
-  styleUrls: ['./auth.component.css']
+  styleUrls: ['./auth.component.css'],
+  animations:[authStateTrigger]
 })
 export class AuthComponent implements OnInit, OnDestroy {
 
@@ -29,8 +30,7 @@ export class AuthComponent implements OnInit, OnDestroy {
               private spinnerService: SpinnerService,
               private _snackBar: MatSnackBar,
               private snakMessage: MessageService,
-              private route: ActivatedRoute,
-              private dialog: MatDialog
+              private route: ActivatedRoute
   ) {
   }
 

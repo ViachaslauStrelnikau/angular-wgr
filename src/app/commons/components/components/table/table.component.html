@@ -4,8 +4,8 @@
 
     <table mat-table class="full-width-table" matSort matSortDisableClear>
       <ng-container *ngFor="let column of columns; let i = index"
-                    [matColumnDef]=column.dataIndex
-      >
+                    [matColumnDef]=column.dataIndex>
+
         <th mat-header-cell *matHeaderCellDef
             [style.width]=getColumnWidth4template(column)
             [style.min-width]=getColumnWidth4template(column)
