@@ -8,26 +8,24 @@
       <ng-container *ngFor="let column of columns; let i = index"
                     [matColumnDef]=column.dataIndex>
 
-        <th mat-header-cell *matHeaderCellDef
+        <th mat-header-cell *matHeaderCellDef class="mat-header-cell"
             [style.width]=getColumnWidth4template(column)
             [style.min-width]=getColumnWidth4template(column)
-            [style.padding-left]="'0!important'"
-            [style.padding-right]="'0 !important'"
         >
           <!--            заголовок столбца-->
-          <span class="header-cell">
+          <div class="header-cell">
             <!--            кнопка меню для показать/скрыть столбец-->
-                        <app-column-sorter
-                          class="header-menu-btn"
-                          [columns]="columns"
-                          [translatePrefix]="translatePrefix"
-                          (columnsHideShowSort)="onColumnHideShowSort($event)"
-                        ></app-column-sorter>
+            <app-column-sorter
+              class="header-menu-btn"
+              [columns]="columns"
+              [translatePrefix]="translatePrefix"
+              (columnsHideShowSort)="onColumnHideShowSort($event)"
+            ></app-column-sorter>
             <!--        Название столбца    -->
             <span mat-sort-header class="header-text">{{ translatePrefix + column.name|translate }}</span>
             <!--      граница столбца для изменения размера     -->
             <span class="resize-handle" (mousedown)="onResizeColumn($event, i)"></span>
-          </span>
+          </div>
         </th>
 
         <!-- Ячейка   -->
@@ -45,7 +43,7 @@
       </tr>
       <tr mat-row
           [style]="rowCls"
-          [@drawRow]="row.id"
+          [@drawRow]="columns.length"
           *matRowDef="let row;columns: displayedColumns;"
           [ngClass]="{selected:selModel.isSelected(row)}"
           (click)="onRowClick(row,$event)"

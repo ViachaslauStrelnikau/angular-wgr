@@ -39,11 +39,19 @@
 .header{
   background-color: lightgrey;
 }
+.mat-header-cell{
+  padding-left: 0!important;
+  padding-right: 0!important;
+  vertical-align: top;
+}
+
 /*расположение элементов в заголовке*/
 .header-cell{
+  margin-bottom: auto;
   display: flex;
   flex-direction: column;
 }
+
 /*расположение кнопкм меню*/
 .header-menu-btn{
   margin-left: auto;

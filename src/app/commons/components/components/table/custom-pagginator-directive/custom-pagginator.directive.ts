@@ -19,12 +19,8 @@ export class CustomPagginatorDirective {
 
     const icon = this.renderer.createElement('mat-icon');
     this.renderer.setAttribute(navButton,'matMenuTriggerFor','columnMenu')
-    // this.renderer.addClass(navButton, 'mat-icon-button');
     this.renderer.setStyle(navButton,'margin-left','40px');
-    // this.renderer.setStyle(navButton,'height','20px');
     this.renderer.setStyle(navButton,'backgroundColor','lightgrey');
-    // this.renderer.setStyle(navButton,'color','dimgrey');
-    // this.renderer.setStyle(navButton,'border','1px dimgrey solid');
     this.renderer.setStyle(navButton,'border-radius','3px');
     this.renderer.setAttribute(navButton, 'ref', 'tableSettings');
 
