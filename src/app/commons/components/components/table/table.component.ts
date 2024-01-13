@@ -445,6 +445,7 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
     if (!value || value.length === 0 || value == 'null')
       return '';
 
+    // Если есть формат даты, то формируем дату по формату
     if (column.dateFormat && column.dateFormat.length > 0)
       return new DatePipe(column.dateFormat).transform(value);
 
