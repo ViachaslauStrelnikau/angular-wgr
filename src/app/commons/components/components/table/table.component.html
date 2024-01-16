@@ -2,7 +2,7 @@
   <!--  если нет управления страницами, то не таблица занимает все место выделнное под нее-->
   <div class="user-table-container">
 
-    <table mat-table class="full-width-table" matSort matSortDisableClear>
+    <table mat-table class="full-width-table" [dataSource]="dataSource"  matSort matSortDisableClear>
 
 
       <ng-container *ngFor="let column of columns; let i = index"
@@ -41,6 +41,7 @@
           class="header"
           [ngStyle]="{'visibility':showHeader?'visible':'collapse'}">
       </tr>
+
       <tr mat-row
           [style]="rowCls"
           [@drawRow]="columns.length"

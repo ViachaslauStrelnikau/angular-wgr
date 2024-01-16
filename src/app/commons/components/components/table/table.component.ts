@@ -1,5 +1,4 @@
 import {
-  AfterViewChecked,
   AfterViewInit, ChangeDetectorRef,
   Component,
   ElementRef, EventEmitter,
@@ -12,12 +11,11 @@ import {
 import {MatPaginator} from '@angular/material/paginator';
 import {MatSort} from '@angular/material/sort';
 import {MatRow, MatRowDef, MatTable} from '@angular/material/table';
-import {TableDataSource, TableItem} from './table-datasource';
+import {TableDataSource} from './table-datasource';
 import {HttpClient} from "@angular/common/http";
 import {Column} from "./model/column.model";
 import {MatDialog} from "@angular/material/dialog";
 import {SelectionModel} from "@angular/cdk/collections";
-import {animate, style, transition, trigger} from "@angular/animations";
 import {CdkDragDrop, moveItemInArray} from "@angular/cdk/drag-drop";
 import {MatMenuTrigger} from "@angular/material/menu";
 import {ColumnSorterComponent} from "./column-sorter/column-sorter.component";
@@ -31,17 +29,15 @@ import {drawRowTrigger} from "./animations";
   templateUrl: './table.component.html',
   styleUrls: ['./table.component.css'],
   providers: [TableService],
-  animations: [
-    drawRowTrigger
-  ]
+  animations: [drawRowTrigger]
 })
-export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterViewChecked, OnDestroy {
+export class TableComponent implements AfterViewInit, OnInit, OnChanges, OnDestroy {
   @ViewChild(MatPaginator)
   paginator!: MatPaginator;
   @ViewChild(MatSort)
   sort!: MatSort;
   @ViewChild(MatTable)
-  table!: MatTable<TableItem>;
+  table!: MatTable<any>;
   @ViewChild(MatTable, {read: ElementRef})
   private matTableRef!: ElementRef;
   @ViewChild(MatMenuTrigger)
@@ -121,9 +117,11 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   isResizingRight: boolean = false;
   resizableMousemove!: (() => void);
   resizableMouseup!: (() => void);
-  private columnWidthInited = false;
 
-  loadingSubscription: Subscription | undefined;
+  // флаг того что компонент не отправляет запросы, а оперирует только имеющимися данными
+  offline = false;
+
+  loadingSubscription?: Subscription;
 
   constructor(private renderer: Renderer2,
               public http: HttpClient,
@@ -132,13 +130,9 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
               public tableService: TableService,
               private cdr: ChangeDetectorRef,
   ) {
-    this.dataSource = new TableDataSource(this, dialog, tableService);
+    this.dataSource = new TableDataSource(tableService);
   }
 
-  ngOnDestroy(): void {
-    if (this.loadingSubscription)
-      this.loadingSubscription.unsubscribe();
-  }
 
   ngOnInit(): void {
     this.tableService.fetchMethod = this.fetchMethod;
@@ -151,8 +145,7 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
     // Если данные предоставляет пользователь, значит переходим в офлайн режим
     if (this.data) {
       this.tableService.data = this.data;
-      this.dataSource.offline = true;
-      // this.loading = false;
+      this.offline = true;
     }
 
     this.loadingSubscription = this.tableService.loadingSubject.subscribe(
@@ -165,7 +158,70 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
           }
         }
       }
-    )
+    );
+
+    if (this.sort)
+      this.sort.sortChange.subscribe(
+        () => this.getSortedData([...this.tableService.data]
+        ));
+
+    if (this.paginator) {
+      this.paginator.page.subscribe(
+        () => this.load()
+      )
+    } else {
+      this.load()
+    }
+  }
+
+  /**
+   * Sort the data (client-side). If you're using server-side sorting,
+   * this would be replaced by requesting the appropriate data from the server.
+   */
+  private getSortedData(data: any[]) {
+    if (this.sort && this.sort.active && this.sort.direction !== '') {
+      const sortDataIndex = this.sort.active;
+      const sortedData = data.sort((a, b) => {
+        const isAsc = this.sort?.direction === 'asc';
+        if (!this.sort || !this.sort.active || this.tableService.data.length === 0) {
+          return 0;
+        }
+
+        let colummnType: string = typeof this.tableService.data[0][this.sort.active];
+
+        for (let column of this.columns) {
+          if (column.dataIndex === sortDataIndex) {
+            if (column.dateFormat) {
+              colummnType = 'date'
+              break;
+            }
+            if (column.dataType)
+              colummnType = column.dataType;
+            break;
+          }
+        }
+        // console.log(sortDataIndex, colummnType);
+        switch (colummnType) {
+          case 'string':
+            return this.compare(a[sortDataIndex], b[sortDataIndex], isAsc);
+          case 'number':
+            return this.compare(+a[sortDataIndex], +b[sortDataIndex], isAsc);
+          case 'date':
+            return this.compare(a[sortDataIndex], b[sortDataIndex], isAsc, true);
+          default:
+            return 0;
+        }
+      });
+      // console.log(sortedData.map(data => data[sortDataIndex]));
+      this.tableService.dataSubject.next(sortedData);
+    }
+  }
+
+  compare(a: string | number, b: string | number, isAsc: boolean, isDate: boolean = false): number {
+    // console.log(a, b)
+    if (!isDate)
+      return (a < b ? -1 : 1) * (isAsc ? 1 : -1);
+    return (new Date(a).getTime() < new Date(b).getTime() ? -1 : 1) * (isAsc ? 1 : -1);
   }
 
   /**
@@ -178,14 +234,14 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
     if (changes.hasOwnProperty('data') && changes['data'].previousValue !== undefined) {
       if (this.data)
         this.tableService.data = this.data;
-      this.dataSource.load();
+      this.load();
       return;
     }
 
     //если поменялись параметры запроса обновляем данные
     if (changes.hasOwnProperty('params') && changes['params'].previousValue !== undefined) {
       console.log('ngOnChanges', changes);
-      this.dataSource.load();
+      this.load();
       return;
     }
 
@@ -197,21 +253,33 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   }
 
   ngAfterViewInit(): void {
-    this.dataSource.sort = this.sort;
     if (this.paginator)
       this.paginator._intl.itemsPerPageLabel = '';
-    this.dataSource.paginator = this.paginator;
-    this.table.dataSource = this.dataSource;
-    this.setTableSize();
 
-    // this.table.renderRows();
-    this.dataSource.load();
+    this.load();
   }
 
+  load() {
+    // console.log('datasource load',this.offline)
+    let paramsObject: {};
+    if (this.paginator) {
+      const start = this.paginator.pageIndex * this.paginator.pageSize;
+      paramsObject = {
+        ...this.params,
+        'page': this.paginator.pageIndex + 1,
+        'limit': this.paginator.pageSize,
+        start
+      };
+    } else
+      paramsObject = {...this.params};
 
-  ngAfterViewChecked() {
-    if (!this.columnWidthInited && this.setColumnsWidth())
-      this.columnWidthInited = true;
+    if (!this.offline) {
+      // если онлайн режим загружаем данные из сервера
+      this.tableService.loadDataFromServer(paramsObject);
+    } else {
+      // если офлайн режим освежаем имеющиеся данные
+      this.tableService.dataSubject.next(this.tableService.data);
+    }
   }
 
   /**
@@ -223,10 +291,6 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
     // console.log('onRowDblClick',row)
     this.dblclickTable.next(row);
     this.selModel.setSelection(row)
-
-    // this.selectedRows = [row];
-
-    // this.selectedRowsEmmiter.next(this.selModel.selected);
   }
 
   /**
@@ -249,8 +313,6 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
     } else
       // если нажата SHIFT
     if (event.shiftKey) {
-
-      // this.selectedRows = [];
 
       // ишем начало и конец области выбделения
       const idx1 = this.tableService.data.indexOf(this.selModel.selected[0]);
@@ -280,42 +342,15 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
     });
   }
 
-  setColumnsWidth(): boolean {
-    // let result = true;
-    // for (const column of this.columns) {
-    //   let subRes = this.setColumnWidth(column);
-    //   if (!subRes)
-    //     result = false;
-    // }
-    // return result;
-    return true;
-  }
-
-  setTableSize() {
-    //
-    // let totalWidth = 50;
-    // this.columns.forEach((column) => {
-    //
-    //   totalWidth += column.width;
-    //
-    // });
-    // console.log('setTableSize',totalWidth)
-    // // @ts-ignore
-    // this.table.width=totalWidth;
-    // // @ts-ignore
-    // this.renderer.setStyle(this.tableContainer.nativeElement,'width',(totalWidth+'px'))
-  }
-
   setTableResize(tableWidth: number) {
     let totWidth = 0;
     this.columns.forEach((column) => {
       totWidth += column.width;
     });
-    console.log('tableWidth:', tableWidth, 'totWidth:', totWidth)
+    // console.log('tableWidth:', tableWidth, 'totWidth:', totWidth)
     const scale = (tableWidth - 5) / totWidth;
     this.columns.forEach((column) => {
       column.width *= scale;
-      // this.setColumnWidth(column);
     });
   }
 
@@ -375,37 +410,10 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
       const newWidth = this.columns[j].width - dx;
       if (newWidth > 50) {
         this.columns[index].width = width;
-        // this.setColumnWidth(this.columns[index]);
         this.columns[j].width = newWidth;
-        // this.setColumnWidth(this.columns[j]);
       }
     }
   }
-
-  //
-  // setColumnWidth(column: Column): boolean {
-  //   console.log('setColumnWidth')
-  //   // const className = 'mat-column-' + column.dataIndex;
-  //   // const columnEls = Array.from(document.getElementsByClassName(className));
-  //   // // console.log('setColumnWidth',columnEls.length,'mat-column-' + column.dataIndex)
-  //   // if (columnEls.length === 0)
-  //   //   return false;
-  //   //
-  //   // columnEls.forEach((el: Element) => {
-  //   //   // console.log('width',column.width)
-  //   //   // @ts-ignore
-  //   //   el.style.width = column.width + 'px';
-  //   // });
-  //
-  //   return true;
-  // }
-
-  // @HostListener('window:resize', ['$event'])
-  onResize(event: MouseEvent) {
-    console.log('onResize')
-    this.setTableResize(this.matTableRef.nativeElement.clientWidth);
-  }
-
 
   onColumnHideShowSort(columns: Column[]) {
     this.columns = columns;
@@ -416,19 +424,11 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   onSettings(event: Event) {
     event.preventDefault();
     event.stopPropagation();
-    // this.settingMenu.openMenu();
     this.paggingSorter.getMenu().openMenu();
   }
 
-  // onHideShowColumn(column: Column, event: Event) {
-  //   event.stopPropagation();
-  //   event.preventDefault()
-  //   column.hidden = !column.hidden;
-  //   this.initDisplayedColumns();
-  // }
-
   drop(event: CdkDragDrop<Column | any>) {
-    console.log('drop', event)
+    // console.log('drop', event)
     moveItemInArray(this.columns, event.previousIndex, event.currentIndex);
     this.initDisplayedColumns();
   }
@@ -470,13 +470,7 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
   calculateFlexWidth(flex: number) {
     // console.log('calculateFlexWidth')
     // общая ширина таблицы
-    let
-      // tableTotalWidth=this.mainEl.nativeElement.querySelector('.user-table-container').scrollWidth,
-      // tableWidth=this.mainEl.nativeElement.querySelector('.user-table-container').clientWidth,
-      // scrollWidth=tableTotalWidth-tableWidth,
-      //
-      // totalWidth=tableTotalWidth-scrollWidth,
-      totalWidth = this.mainEl.nativeElement.querySelector('.user-table-container').clientWidth,
+    let totalWidth = this.mainEl.nativeElement.querySelector('.user-table-container').clientWidth,
       totalFlex = 0;
 
     for (const column of this.columns) {
@@ -489,5 +483,10 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, AfterVi
 
     return (totalWidth / totalFlex) * flex;
 
+  }
+
+  ngOnDestroy(): void {
+    if (this.loadingSubscription)
+      this.loadingSubscription.unsubscribe();
   }
 }

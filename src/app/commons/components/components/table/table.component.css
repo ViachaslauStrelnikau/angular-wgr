@@ -85,7 +85,6 @@ table th:hover .resize-handle {
   transition: .3s ease-in-out;
 }
 
-
 /*шрифт таблицы*/
 .table-text{
   font:normal 14px tahoma, arial, verdana, sans-serif;
@@ -107,7 +106,6 @@ tr:nth-child(even) {
 .mat-mdc-cell {
   text-align: center;
   border-right: 1px solid lightgrey;
-  /*border-bottom: 1px solid lightgrey;*/
 }
 
 /*Настройка колеса загрузки данных*/
@@ -142,5 +140,5 @@ mat-paginator {
   display: flex;
   align-items: center!important; /* Vertically center the content */
   justify-content: center;
-  background-color: darkgray;
+  background-color: lightgrey;
 }
