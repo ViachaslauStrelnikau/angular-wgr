@@ -8,6 +8,7 @@
 
 .full-width-table {
   width:max-content;
+  border-bottom: 1px solid lightgrey;
 }
 
 /*цвет строки когда над ней проходит курсор*/
