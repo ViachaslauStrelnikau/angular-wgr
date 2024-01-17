@@ -50,10 +50,12 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, OnDestr
   // Префикс перевод. Принимает значение <Имя Объекта>.
   @Input()
   translatePrefix: string = ''
-
   // выбранные записи
   @Input()
   selModel = new SelectionModel<any>(true, [], true);
+  @Input()
+    // Сохранять выбранные строки таблицы при перезагрузки.
+  preserveSelection=false;
 
   /** Columns displayed in the table. Columns IDs can be added, removed, or reordered. */
   @Input()
@@ -260,6 +262,10 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, OnDestr
   }
 
   load() {
+    // если мы не сохраняем выбранное, то удалем выбранное из выбора
+    if(!this.preserveSelection)
+      this.selModel.deselect(...this.selModel.selected);
+
     // console.log('datasource load',this.offline)
     let paramsObject: {};
     if (this.paginator) {

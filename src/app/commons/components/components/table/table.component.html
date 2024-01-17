@@ -72,6 +72,7 @@
   <!--  Управление страницами-->
   <mat-paginator
     appCustomPagginator (settingsClick)="onSettings($event)"
+    [selection]="selModel"
     #paginator *ngIf="showPaginator"
     [pageIndex]="currentPage"
     [pageSize]="pageSize"
