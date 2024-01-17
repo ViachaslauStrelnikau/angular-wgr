@@ -60,9 +60,9 @@
 
 /*настройка ячеек заголовка*/
 .mat-mdc-header-cell {
-  border-right: 1px solid darkgray;
-  border-top: 1px solid darkgray;
-  border-bottom: 1px solid darkgray;
+  border-right: 1px solid rgba(169, 169, 169, 0.32);
+  border-top: 1px solid rgba(169, 169, 169, 0.32);
+  border-bottom: 1px solid rgba(169, 169, 169, 0.32);
 }
 
 /*Иземенение размера столбца*/

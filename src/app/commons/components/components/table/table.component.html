@@ -36,11 +36,11 @@
         </td>
       </ng-container>
 
+
       <tr mat-header-row *matHeaderRowDef="displayedColumns;sticky: true"
           class="header"
           [ngStyle]="{'visibility':showHeader?'visible':'collapse'}">
       </tr>
-
       <tr mat-row
           [style]="rowCls"
           [@drawRow]="columns.length"
