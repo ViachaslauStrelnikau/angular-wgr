@@ -1,5 +1,5 @@
 import {Injectable} from '@angular/core';
-import {HttpClient, HttpParams} from "@angular/common/http";
+import {HttpClient, HttpErrorResponse, HttpParams} from "@angular/common/http";
 import {BehaviorSubject, Observable} from "rxjs";
 import {map} from "rxjs/operators";
 import {CimSmgs} from "../../../../../model/docs/cimsmgs";
@@ -19,6 +19,8 @@ import {CimSmgsPlomb} from "../../../../../model/docs/cimsmgs-plomb.model";
 import {Router} from "@angular/router";
 import {MenuTreeService} from "../../../menu-tree/menu-tree.service";
 import {Route} from "../../../../../model/docs/route.model";
+import {openAuthDialog} from "../../../../../commons/components/components/dialogs/auth-dialog/auth-dialog.component";
+import {MatDialog} from "@angular/material/dialog";
 
 
 @Injectable({
@@ -33,7 +35,12 @@ export class Smgs2Service {
   params = {"task": "edit", "smgs.hid": 51637, "smgs.packDoc.hid": 114640}
 
   // params = {"task": "edit", "smgs.hid": 42153, "smgs.packDoc.hid": "104607"}
-  constructor(private http: HttpClient, private messageService: MessageService, private spinner: SpinnerService,private router:Router,private menuService:MenuTreeService) {
+  constructor(private http: HttpClient,
+              protected  dialog:MatDialog,
+              private messageService: MessageService,
+              private spinner: SpinnerService,
+              private router:Router,
+              private menuService:MenuTreeService) {
   }
 
   /**
@@ -130,7 +137,8 @@ export class Smgs2Service {
    */
   saveAndDoNothing(dataObj: any) {
     this.spinner.showSpinner();
-    this.saveSmgs(dataObj).subscribe(
+    this.saveSmgs(dataObj)
+      .subscribe(
       {
         next: () => {
           this.spinner.hideSpinner();
@@ -138,11 +146,31 @@ export class Smgs2Service {
         },
         error: err => {
           this.spinner.hideSpinner();
-          console.log('err',err)
-          this.messageService.showOkMessage('!Ошибка', [err.message]);
+          this.processUnauthorizedIssue(err,()=>this.saveAndDoNothing(dataObj));
+          // console.log('err',err)
+          // this.messageService.showOkMessage('!Ошибка', [err.message]);
         }
       }
     )
+  }
+
+  processUnauthorizedIssue(errorResponse: HttpErrorResponse, unauthFn: () => void) {
+    if (errorResponse?.url?.indexOf('Locale.do') !== -1) {
+      console.log('Unauthorized');
+      openAuthDialog(this.dialog, '').subscribe(
+        {
+          next:      value => {
+            if (value === true)
+              unauthFn();
+          },
+          error: errorResponse=>{
+            console.log(errorResponse);
+          }
+        }
+      )
+      return true;
+    }
+    return false;
   }
 
   saveAndPreview(dataObj: any) {

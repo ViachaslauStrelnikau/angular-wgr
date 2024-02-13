@@ -320,6 +320,10 @@
     "chooseBtn": "Choose",
     "closeBtn": "Close"
   },
+  "table": {
+    "of": "of",
+    "selected": "Selected:"
+  },
 
   "menu": "Menu",
   "ok": "Ok",

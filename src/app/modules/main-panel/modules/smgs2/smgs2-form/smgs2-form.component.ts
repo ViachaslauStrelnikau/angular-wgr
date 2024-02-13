@@ -43,7 +43,6 @@ import {CanComponentDeactivate} from "../../../../../service/can-deactivate/can-
 import {Observable} from "rxjs";
 import {MAT_FORM_FIELD_DEFAULT_OPTIONS} from "@angular/material/form-field";
 import {TranslatePipe} from "@ngx-translate/core";
-import {Route} from "../../../../../model/docs/route.model";
 
 
 @Component({
@@ -101,15 +100,19 @@ export class Smgs2FormComponent implements OnInit, CanComponentDeactivate {
   }
 
   ngOnInit(): void {
+
     this.route.params.subscribe(
       (params: Params) => {
+        console.log('smgs2 init',params);
         if(this.route.snapshot.url.join('').indexOf('newVag')!==-1){
-          this.dataObj=this.smgs2Service.createContVag(params['route'],false);
+          const smgs=this.smgs2Service.createContVag(params['route'],false);
+          this.smgs2Service.currentDoc.next(smgs);
           return;
         }
 
         if(this.route.snapshot.url.join('').indexOf('newCont')!==-1){
-          this.dataObj= this.smgs2Service.createContVag(params['route'],true);
+          const smgs= this.smgs2Service.createContVag(params['route'],true);
+          this.smgs2Service.currentDoc.next(smgs);
           return;
         }
 

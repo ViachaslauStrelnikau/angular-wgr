@@ -3,6 +3,7 @@ import {MatMenu} from "@angular/material/menu";
 import {MatPaginator} from "@angular/material/paginator";
 import {SelectionModel} from "@angular/cdk/collections";
 import {MatLabel} from "@angular/material/form-field";
+import {TranslatePipe} from "@ngx-translate/core";
 
 @Directive({
   selector: '[appCustomPagginator]'
@@ -21,7 +22,9 @@ export class CustomPagginatorDirective {
 
   constructor(private paginator: MatPaginator,
               private viewContainerRef: ViewContainerRef,
-              private renderer: Renderer2) {
+              private renderer: Renderer2,
+              private translate:TranslatePipe
+              ) {
   }
 
   ngAfterViewInit(): void {
@@ -30,6 +33,9 @@ export class CustomPagginatorDirective {
     this.renderer.setStyle(howManyDisplayedEl,'margin','0')
     howManyDisplayedEl = this.viewContainerRef.element.nativeElement.querySelector('.mat-mdc-paginator-page-size');
     this.renderer.setStyle(howManyDisplayedEl,'margin','0')
+    this.renderer.setStyle(this.viewContainerRef.element.nativeElement,'position','relative')
+    let paginatorContainer = this.viewContainerRef.element.nativeElement.querySelector('.mat-mdc-paginator-container');
+    this.renderer.setStyle(paginatorContainer,'padding','0')
 
     // создаем кнопку настроек
     this.createSettingsButton();
@@ -57,7 +63,6 @@ export class CustomPagginatorDirective {
     });
     // вставляем кнопку настроек в край паейджинатора
     this.renderer.appendChild(this.viewContainerRef.element.nativeElement.childNodes[0].childNodes[0], navButton);
-    // this.renderer.appendChild(this.viewContainerRef.element.nativeElement, navButton);
   }
 
   private createUpdateSelectionLabel() {
@@ -75,17 +80,19 @@ export class CustomPagginatorDirective {
           // если выбран хотя бы один элемент паказывает количество выбранных элементов
           if (value.source.selected.length !== 0) {
             this.label = this.renderer.createElement('mat-label');
-            this.renderer.setStyle(this.label, 'margin-right', '230px');
-            this.renderer.setStyle(this.label, 'margin-top', '33px');
+            this.renderer.setStyle(this.label, 'margin', '0');
+            // this.renderer.setStyle(this.label, 'margin-top', '33px');
             this.renderer.setStyle(this.label, 'position', 'absolute');
+            this.renderer.setStyle(this.label, 'left', '50%');
+            this.renderer.setStyle(this.label, 'bottom', '0');
+            this.renderer.setStyle(this.label, 'font-weight', '550');
             const text =
-              this.renderer.createText(' Selected: ' + String(value.source.selected.length) + ' of ' + this.paginator.pageSize);
+              this.renderer.createText(this.translate.transform('table.selected') + String(value.source.selected.length) +
+                ' '+this.translate.transform('table.of')+ ' '+
+                this.paginator.pageSize);
             this.renderer.appendChild(this.label, text);
             const place=this.viewContainerRef.element.nativeElement.childNodes[0].childNodes.length-1;
             this.renderer.appendChild(this.viewContainerRef.element.nativeElement.childNodes[0].childNodes[place], this.label);
-            // this.renderer.insertBefore(
-            //   this.viewContainerRef.element.nativeElement, this.label,
-            //   this.viewContainerRef.element.nativeElement.childNodes[0]);
           }
         }
       )

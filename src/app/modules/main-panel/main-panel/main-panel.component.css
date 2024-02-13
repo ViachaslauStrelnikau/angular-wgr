@@ -24,14 +24,9 @@
   overflow: auto;
 }
 
+
 .content{
-  display: flex;
-  height: calc(100% - 4em);
-  /*border: green 2px solid;*/
-  flex-direction: column;
-  align-items: start;
-  width: 100%;
-  overflow: auto;
+  height: calc(100% - 4.6em);
 }
 .lang-combo-container{
   margin-left: auto;

@@ -316,6 +316,11 @@
     "closeBtn": "Zamknij"
   },
 
+  "table": {
+    "of": "z",
+    "selected": "Wybrany:"
+  },
+
   "menu": "Menu",
   "ok": "Ok",
   "search": "Szukaj",

@@ -1,11 +1,7 @@
-import { Injectable } from '@angular/core';
 import {HttpErrorResponse} from "@angular/common/http";
 import {openAuthDialog} from "../commons/components/components/dialogs/auth-dialog/auth-dialog.component";
 import {MatDialog} from "@angular/material/dialog";
 
-@Injectable({
-  providedIn: 'root'
-})
 export class NetworkAbstractService {
 
   constructor(protected  dialog:MatDialog) { }

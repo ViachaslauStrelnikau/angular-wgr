@@ -6,7 +6,7 @@
     <mat-toolbar color="primary">{{'menu'|translate}}</mat-toolbar>
     <app-menu-tree class="tree-nav"></app-menu-tree>
   </mat-sidenav>
-  <mat-sidenav-content>
+  <mat-sidenav-content class="content-container">
     <mat-toolbar color="primary">
       <button
         type="button"
@@ -15,13 +15,15 @@
         (click)="drawer.toggle()">
         <mat-icon aria-label="Side nav toggle icon">menu</mat-icon>
       </button>
-      <span>{{getUserName()}}</span>
+      <div class="user-name">{{getUserName()}}</div>
 
       <app-lang-combo class="lang-combo-container"></app-lang-combo>
 
     </mat-toolbar>
     <!-- Add Content Here -->
+    <div class="content">
     <router-outlet></router-outlet>
+    </div>
     <!-- Add Content Here -->
   </mat-sidenav-content>
 </mat-sidenav-container>

@@ -22,6 +22,7 @@ export class AllRequestsInterceptorInterceptor implements HttpInterceptor {
       tap(
         {
           next: value => {
+            // console.log('AllRequestsInterceptorInterceptor',value);
           },
           // обработка ошибок запроса
           error: error => {

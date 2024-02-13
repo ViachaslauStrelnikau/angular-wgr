@@ -16,7 +16,7 @@ export class AuthService {
   user = new BehaviorSubject<UserProfile | null>(null);
   authErrorSubject: Subject<any> = new Subject();
   loginUrl = '/j_spring_security_check'
-  logoutUrl='/Locale.do?logout'
+  logoutUrl = '/Locale.do?logout'
 
   constructor(private http: HttpClient, private spinnerService: SpinnerService, private router: Router) {
   }
@@ -25,20 +25,19 @@ export class AuthService {
    * Производит выход из системы
    */
   logout() {
-    this.http.get(environment.baseUrl+this.logoutUrl,{withCredentials:true})
+    this.http.get(environment.baseUrl + this.logoutUrl, {withCredentials: true})
       .pipe(
         // если сервер возврашает строницу для входа, которая содержит j_username, значит выход произведен успешно
         // заменяем ее на ответ, который не вызывает ошибку при обработке
         catchError(error => {
-          if(error.error.text.indexOf('j_username"')!==-1)
+          if (error.error.text.indexOf('j_username"') !== -1)
             return of('logout');
           else
             return error;
         }),
-
       )
       .subscribe({
-        next:value => {
+        next: value => {
           console.log(value);
           this.spinnerService.hideSpinner();
           this.isAuthenticated = false;
@@ -48,12 +47,33 @@ export class AuthService {
           this.router.navigate(['/auth']);
 
         },
-        error:error => {
+        error: error => {
           this.spinnerService.hideSpinner();
           this.authErrorSubject.next('Auth.logoutError');
           console.log('!ERROR!', error);
         }
       })
+  }
+
+
+  /**
+   * Готовиит запрос на аутентификацию
+   * @param username логин
+   * @param password пароль
+   * @private
+   */
+   prepareLogin(username: string, password: string) {
+    const headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded')
+
+    let body = new URLSearchParams();
+    body.set('j_username', username);
+    body.set('j_password', password);
+
+    return this.http.post(environment.baseUrl + this.loginUrl, body.toString(), {
+      headers,
+      responseType: 'text',
+      withCredentials: true
+    })
   }
 
   /**
@@ -63,14 +83,8 @@ export class AuthService {
    * @param path путь переходи
    * @param noRediracrion флаг, при установик которого переход не происходит
    */
-  login(username: string, password: string,path?:string,noRediracrion?:boolean) {
-    const headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded')
-
-    let body = new URLSearchParams();
-    body.set('j_username', username);
-    body.set('j_password', password);
-
-    this.http.post(environment.baseUrl + this.loginUrl, body.toString(), {headers, responseType: 'text',withCredentials:true})
+  login(username: string, password: string, path?: string, noRediracrion?: boolean) {
+    this.prepareLogin(username, password)
       .subscribe(
         {
           next: response => {
@@ -80,7 +94,7 @@ export class AuthService {
               this.authErrorSubject.next('Auth.wrongCredentials');
               this.spinnerService.hideSpinner();
             } else {
-              this.getUserProfileAndNavigate(path,noRediracrion);
+              this.getUserProfileAndNavigate(path, noRediracrion);
             }
 
           },
@@ -98,8 +112,8 @@ export class AuthService {
    * @param path путь
    * @param noRediracrion флаг, при установик которого переход не происходит
    */
-  getUserProfileAndNavigate(path?:string,noRediracrion?:boolean){
-    console.log('getUserProfileAndNavigate',noRediracrion)
+  getUserProfileAndNavigate(path?: string, noRediracrion?: boolean) {
+    console.log('getUserProfileAndNavigate', noRediracrion)
     this.http.get<UserProfile>(environment.baseUrl + '/User_userProvfile.do', {withCredentials: true})
       .subscribe(
         {
@@ -109,14 +123,14 @@ export class AuthService {
             this.isAuthenticated = true;
             this.isAuthSubject.next(true);
             localStorage.setItem('isAuth', String(this.isAuthenticated));
-            if(!noRediracrion)
-              this.router.navigate(path?path.split('/'):['/main']);
+            if (!noRediracrion)
+              this.router.navigate(path ? path.split('/') : ['/main']);
           },
           error: error => {
-            console.log('Error!!!!', error,path);
+            console.log('Error!!!!', error, path);
             // this.logout();
-            if(!noRediracrion)
-              this.router.navigate(['/auth'],{queryParams:{path}});
+            if (!noRediracrion)
+              this.router.navigate(['/auth'], {queryParams: {path}});
           }
         }
       )

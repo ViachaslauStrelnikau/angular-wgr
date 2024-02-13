@@ -17,9 +17,7 @@ import {LangService} from "./commons/components/components/lang-combo/lang.servi
 })
 export class AppComponent implements OnInit, OnDestroy {
   title = 'wgr-angular';
-  authChangeSubscription: Subscription | undefined;
-  spinnerSubscription: Subscription | undefined;
-  langSubscription:Subscription|undefined;
+  subscriptions:Subscription[]=[];
   isAuthintificated = false;
   showSpinner = false;
 
@@ -38,32 +36,33 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this. langSubscription=this.langService.currentLangSubject.subscribe(
+    this.subscriptions.push(this.langService.currentLangSubject.subscribe(
       newLang => this.translate.use(newLang)
-    )
-    this.authChangeSubscription = this.authService.isAuth().subscribe(
+    ));
+    this.subscriptions.push(this.authService.isAuth().subscribe(
       value => this.isAuthintificated = value
-    )
-    this.spinnerSubscription = this.spinnerService.spinner.subscribe(
+    ));
+    this.subscriptions.push(this.spinnerService.spinner.subscribe(
       value => this.showSpinner = value
-    )
+    ));
 
     this.authService.checkSavedAuth();
     this.translate.setDefaultLang(environment.defaultLocale)
     this.initIcons();
-    this.initTranslation()
+    this.initTranslation();
+
+  //   for test autologin
+  //   this.authService.prepareLogin('damned_dementor','admin_unlock').subscribe(
+  //     value => {
+  //
+  //     }
+  //   )
   }
 
   ngOnDestroy(): void {
-    if (this.authChangeSubscription)
-      this.authChangeSubscription.unsubscribe();
-
-    if (this.spinnerSubscription)
-      this.spinnerSubscription.unsubscribe();
-
-    if(this. langSubscription)
-      this. langSubscription.unsubscribe();
+    this.subscriptions.forEach(value => value.unsubscribe());
   }
+
   initTranslation(){
     if(this.translate.getBrowserLang())
       this.translate.use(<string>this.translate.getBrowserLang())
@@ -109,7 +108,5 @@ export class AppComponent implements OnInit, OnDestroy {
       .addSvgIcon(Icons.SAVE_PDF, this.domSanitizer.bypassSecurityTrustResourceUrl('assets/images/svg/save&pdf.svg'))
       .addSvgIcon(Icons.SELECT, this.domSanitizer.bypassSecurityTrustResourceUrl('assets/images/svg/select.svg'))
       .addSvgIcon(Icons.ERASE, this.domSanitizer.bypassSecurityTrustResourceUrl('assets/images/svg/erase.svg'))
-
-
   }
 }

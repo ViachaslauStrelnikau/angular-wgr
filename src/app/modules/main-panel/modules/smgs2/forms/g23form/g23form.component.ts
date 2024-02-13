@@ -2,11 +2,9 @@ import {Component, Inject, Input, OnInit} from '@angular/core';
 import {FormArray, FormControl, FormGroup, Validators} from "@angular/forms";
 import {MatTabChangeEvent} from "@angular/material/tabs";
 import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog";
-import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from "@angular/material/core";
+import {DateAdapter, MAT_DATE_FORMATS} from "@angular/material/core";
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {CimSmgsPlatel} from "../../../../../../model/docs/cimsmgs-platel";
-import {SpinnerService} from "../../../../../../service/spinner.service";
-import {HttpClient, HttpParams} from "@angular/common/http";
 import {FormControlMaxValuesModel} from "../../../../../../model/form-control/form-control-max-values.model";
 import {CdkDragDrop, moveItemInArray} from "@angular/cdk/drag-drop";
 

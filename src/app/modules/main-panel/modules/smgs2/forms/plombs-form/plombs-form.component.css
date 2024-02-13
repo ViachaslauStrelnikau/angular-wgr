@@ -28,7 +28,7 @@
 
 .bottom-toolbar{
   height: 50px ;
-  position: absolute;
+  position: fixed;
   bottom: 0;
 }
 

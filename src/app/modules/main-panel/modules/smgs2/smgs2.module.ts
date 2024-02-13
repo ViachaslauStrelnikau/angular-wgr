@@ -71,6 +71,10 @@ import {TranslateModule, TranslatePipe} from "@ngx-translate/core";
     DragDropModule,
     TranslateModule
   ],
-  providers:[TranslatePipe]
+  exports: [
+    Smgs2FormComponent,
+    Smgs2List
+  ],
+  providers: [TranslatePipe]
 })
 export class Smgs2Module { }

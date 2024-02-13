@@ -62,4 +62,11 @@ body {
     width: 100% !important;
     height: 100% !important;
   }
+
+  .user-name{
+    font-size: 15px;
+    width: 50%;
+    white-space: normal;
+    word-wrap: break-word;
+  }
 }

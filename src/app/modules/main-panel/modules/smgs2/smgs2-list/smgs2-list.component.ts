@@ -5,7 +5,7 @@ import {Icons} from "../../../../../commons/icons";
 import {Column} from "../../../../../commons/components/components/table/model/column.model";
 
 @Component({
-  selector: 'app-smgs2',
+  selector: 'app-smgs2-list',
   templateUrl: './smgs2-list.component.html',
   styleUrls: ['./smgs2-list.component.css']
 })

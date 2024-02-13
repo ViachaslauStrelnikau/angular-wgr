@@ -13,6 +13,7 @@ import {TranslateHttpLoader} from "@ngx-translate/http-loader";
 import {MissingTranslationService} from "./service/MissingTranslation.service";
 import {AllRequestsInterceptorInterceptor} from "./interceptors/all-requests-interceptor.interceptor";
 import {HashLocationStrategy, LocationStrategy} from "@angular/common";
+import {Smgs2Module} from "./modules/main-panel/modules/smgs2/smgs2.module";
 
 @NgModule({
   declarations: [
@@ -35,7 +36,8 @@ import {HashLocationStrategy, LocationStrategy} from "@angular/common";
       },
       missingTranslationHandler: {provide: MissingTranslationHandler, useClass: MissingTranslationService},
       useDefaultLang: false,
-    })
+    }),
+    Smgs2Module
   ],
   providers: [
     {
