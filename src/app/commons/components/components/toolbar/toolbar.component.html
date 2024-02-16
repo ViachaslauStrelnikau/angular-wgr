@@ -2,14 +2,14 @@
   <span *ngIf="alignRight" class="fill-space"></span>
   <div *ngFor="let button of buttons; let idx =index" class="toolbar-button">
     <mat-button-toggle-group >
-      <mat-button-toggle
+      <mat-button-toggle uncheckToggleButtonDirective
         [class]="button.class"
         [style.width]="button.width?button.width+'px':null"
-        (click)="button?.handler($event)">
+        (click)="button.handler?button.handler($event):nopHandler()">
         <mat-icon [svgIcon]="button.iconCls?button.iconCls:''"></mat-icon>
         {{translatePrefix+button.text|translate}}
       </mat-button-toggle>
-      <mat-button-toggle
+      <mat-button-toggle uncheckToggleButtonDirective
         [class]="button.class"
         *ngIf="button.menu&&button.menu.length>0"
         class="drop-down-button"
