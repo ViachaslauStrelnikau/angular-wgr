@@ -24,7 +24,7 @@
 
 /*цвет выбранной строки*/
 .selected{
-  background-color: darkgray!important;
+  background-color: rgba(169, 169, 169, 0.6) !important;
 }
 /*Шрифт заголовка*/
 .header-text{

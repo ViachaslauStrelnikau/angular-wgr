@@ -55,7 +55,7 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, OnDestr
   selModel = new SelectionModel<any>(true, [], true);
   @Input()
     // Сохранять выбранные строки таблицы при перезагрузки.
-  preserveSelection=false;
+  preserveSelection = false;
 
   /** Columns displayed in the table. Columns IDs can be added, removed, or reordered. */
   @Input()
@@ -97,6 +97,10 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, OnDestr
   //пользовательский стиль строки ячейки таблицы
   @Input()
   cellCls: string | undefined
+  // разрешить пользователю выбирать текст в таблице
+  @Input()
+  userSelectText = false
+
   @Input()
   data: any[] | undefined
   @Input()
@@ -263,7 +267,7 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, OnDestr
 
   load() {
     // если мы не сохраняем выбранное, то удалем выбранное из выбора
-    if(!this.preserveSelection)
+    if (!this.preserveSelection)
       this.selModel.deselect(...this.selModel.selected);
 
     // console.log('datasource load',this.offline)
@@ -315,28 +319,32 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, OnDestr
 
     // нажата CTRL додавляем к выделению
     if (event.ctrlKey) {
-      this.selModel.select(row);
-    } else
+      if (this.selModel.isSelected(row))
+        this.selModel.deselect(row);
+      else
+        this.selModel.select(row);
+    } else {
       // если нажата SHIFT
-    if (event.shiftKey) {
+      if (event.shiftKey) {
 
-      // ишем начало и конец области выбделения
-      const idx1 = this.tableService.data.indexOf(this.selModel.selected[0]);
-      const idx2 = this.tableService.data.indexOf(row);
-      const start = Math.min(idx1, idx2);
-      const end = Math.max(idx1, idx2);
+        // ишем начало и конец области выбделения
+        const idx1 = this.tableService.data.indexOf(this.selModel.selected[0]);
+        const idx2 = this.tableService.data.indexOf(row);
+        const start = Math.min(idx1, idx2);
+        const end = Math.max(idx1, idx2);
 
-      if (idx2 > idx1) {
-        for (let i = start; i <= end; i++) {
-          this.selModel.select(this.tableService.data[i]);
+        if (idx2 > idx1) {
+          for (let i = start; i <= end; i++) {
+            this.selModel.select(this.tableService.data[i]);
+          }
+        } else {
+          for (let i = end; i >= start; i--) {
+            this.selModel.select(this.tableService.data[i]);
+          }
         }
       } else {
-        for (let i = end; i >= start; i--) {
-          this.selModel.select(this.tableService.data[i]);
-        }
+        this.selModel.setSelection(row);
       }
-    } else {
-      this.selModel.setSelection(row);
     }
   }
 

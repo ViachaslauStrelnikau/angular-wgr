@@ -34,6 +34,7 @@ import { CustomPagginatorDirective } from './components/table/custom-pagginator-
 import {AbstractBaseComponent} from "./components/abstract-base-component/abstract-base-component";
 import {NsiAbstractComponentComponent} from "./components/nsi/nsi-abstract-component.component";
 import { AuthDialogComponent } from './components/dialogs/auth-dialog/auth-dialog.component';
+import { UncheckToggleButtonDirectiveDirective } from './components/toolbar/uncheck-toggle-button-directive.directive';
 
 
 @NgModule({
@@ -67,6 +68,7 @@ import { AuthDialogComponent } from './components/dialogs/auth-dialog/auth-dialo
     ColumnSorterComponent,
     CustomPagginatorDirective,
     AuthDialogComponent,
+    UncheckToggleButtonDirectiveDirective,
   ],
   imports: [
     CommonModule,
