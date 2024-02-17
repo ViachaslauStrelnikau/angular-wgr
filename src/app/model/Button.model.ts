@@ -3,6 +3,7 @@ export class Button{
   id?:string
   handler? = (event: MouseEvent) => {
   }
+  handlerName?:string
   width?:number
   menu?:Button[]
   iconCls?:string

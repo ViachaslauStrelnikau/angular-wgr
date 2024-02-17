@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import {ActivatedRoute, Params, Router} from "@angular/router";
 import {Button} from "../../../../../model/Button.model";
-import {Icons} from "../../../../../commons/icons";
 import {Column} from "../../../../../commons/components/components/table/model/column.model";
+import {environment} from "../../../../../../environments/environment";
 
 @Component({
   selector: 'app-smgs2-list',
@@ -24,22 +24,25 @@ export class Smgs2List implements OnInit {
     {name: 'gng', dataIndex: 'gng', width: 200},
     {name: 'dattr', dataIndex: 'dattr', width: 200}
   ];
-  buttons:Button[]=[
-    {text:'search',iconCls:Icons.SEARCH},
-    {text:'preview',iconCls:Icons.PREVIEW},
-    {text:'pdf',iconCls:Icons.PDF},
-    {text:'create',iconCls:Icons.PLUS,menu:[
-        {text:'create_vagon',iconCls:Icons.WAGON,handler:this.createVag.bind(this)},
-        {text:'create_cont',iconCls:Icons.CONTAINER,handler:this.createCont.bind(this)}
-      ]
-    }
-  ];
+  buttons:Button[]=environment.smgsListTopPanel;
 
   constructor(private route:ActivatedRoute,private router:Router) {
     this.params={"search.routeId": -1,"search.type": 12,"task": "list","tableName": "CIM_SMGS","search.docViewType": "ProjectRoute"};
   }
 
   ngOnInit(): void {
+    this.initButtonsHandler(this.buttons);
+    // if(this.buttons){
+    //   for (const button of this.buttons) {
+    //     console.log(button.handlerName);
+    //       if(button.handlerName){
+    //
+    //         // @ts-ignore
+    //         button.handler=this[button.handlerName].bind(this);
+    //       }
+    //   }
+    // }
+
     this.route.queryParams.subscribe(
       (value:Params )=> {
         console.log('this.route.params.subscrib',value);
@@ -66,6 +69,21 @@ export class Smgs2List implements OnInit {
 
   createCont(){
     this.router.navigate(['doc','newCont',], {relativeTo: this.route})
+  }
+
+  initButtonsHandler(buttons:Button[]){
+      if(buttons){
+        for (const button of buttons) {
+
+          if(button.handlerName){
+            console.log(button.handlerName)
+            // @ts-ignore
+            button.handler=this[button.handlerName].bind(this);
+          }
+          if(button.menu)
+            this.initButtonsHandler(button.menu)
+        }
+      }
   }
 
 }

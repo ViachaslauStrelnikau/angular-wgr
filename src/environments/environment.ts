@@ -2,12 +2,26 @@
 // `ng build` replaces `environment.ts` with `environment.prod.ts`.
 // The list of file replacements can be found in `angular.json`.
 
+import {Icons} from "../app/commons/icons";
+
 export const environment = {
   production: false,
 
   baseUrl : 'http://localhost:8081/WGR',
   locales: ['ru','pl','de', 'en'],
-  defaultLocale: 'ru'
+  defaultLocale: 'ru',
+
+  // панель инструментов SMGS2List
+  smgsListTopPanel:[
+    {text:'search',iconCls:Icons.SEARCH},
+    {text:'preview',iconCls:Icons.PREVIEW},
+    {text:'pdf',iconCls:Icons.PDF},
+    {text:'create',iconCls:Icons.PLUS,menu:[
+        {text:'create_vagon',iconCls:Icons.WAGON,handlerName:'createVag'},
+        {text:'create_cont',iconCls:Icons.CONTAINER,handlerName:'createCont'}
+      ]
+    }
+  ]
 };
 
 /*
