@@ -121,10 +121,10 @@ tr:nth-child(even) {
 .spinner{
   margin:20% auto;
 }
-/*разрешение узких столбцов*/
-:host >>> .mdc-data-table__table{
-  min-width: 20px;
-}
+/*!*разрешение узких столбцов*!*/
+/*:host .mdc-data-table__table{*/
+/*  min-width: 50px;*/
+/*}*/
 
 .sorter{
   width: 100%;

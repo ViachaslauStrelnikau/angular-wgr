@@ -32,16 +32,16 @@ mat-form-field textarea {
 
 
 /*настройка маленьких кнопок*/
-:host >>>  .small-button-withwrap{
-  display: flex !important;
-  position: relative;
-  line-height: normal;
-  justify-content: center !important;
-  font-family: Roboto,Helvetica Neue,sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  padding: 2px;
-}
+/*:host >>>  .small-button-withwrap{*/
+/*  display: flex !important;*/
+/*  position: relative;*/
+/*  line-height: normal;*/
+/*  justify-content: center !important;*/
+/*  font-family: Roboto,Helvetica Neue,sans-serif;*/
+/*  font-size: 14px;*/
+/*  font-weight: 500;*/
+/*  padding: 2px;*/
+/*}*/
 
 :host >>> .small-button-20px {
   height: 20px !important;
