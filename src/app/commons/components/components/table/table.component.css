@@ -113,8 +113,10 @@ tr:nth-child(even) {
 .spinner-div{
   display: inline-block;
   position: fixed;
-  top: 0; left: 0; z-index: 9999;
-  width: 100vw; height: 100vh;
+  top: 0; left: 0;
+  z-index: 9999;
+  width: 100vw;
+  height: 100vh;
   background-color: rgba(240, 240, 240, 0.3);
 }
 /*Настройка колеса загрузки данных*/

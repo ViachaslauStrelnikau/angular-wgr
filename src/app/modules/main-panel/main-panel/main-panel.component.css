@@ -6,15 +6,6 @@
   width: 250px;
 }
 
-.sidenav .mat-toolbar {
-  /*background: inherit;*/
-}
-
-.mat-toolbar.mat-primary {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-}
 .tree-nav{
   display: flex;
   height: calc(100% - 4.6em);
@@ -23,10 +14,14 @@
   width: 100%;
   overflow: auto;
 }
-
+.content-container{
+  display: flex;
+  flex-direction: column;
+}
 
 .content{
-  height: calc(100% - 4.6em);
+  overflow-y: hidden;
+  flex: 1;
 }
 .lang-combo-container{
   margin-left: auto;
