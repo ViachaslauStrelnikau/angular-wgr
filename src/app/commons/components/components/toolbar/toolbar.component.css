@@ -1,27 +1,30 @@
 .toolbar{
   width: 100%;
   background-color: lightgrey;
-  position: sticky;
-  top: 0; /* Sets the sticky toolbar to be on top */
-  z-index: 1000;
   overflow-x: auto;
   overflow-y: hidden;
+  align-items: baseline;
 }
 .toolbar-button{
   margin: 8px 8px 0 0;
 }
 .drop-down-button{
   width: 35px;
+  margin: auto;
+}
+.button-menu-icon{
+  margin: -20px;
 }
 
-:host >>> .medium-button .mat-button-toggle-button {
+/*Обход размера кнопок*/
+:host ::ng-deep .medium-button .mat-button-toggle-button {
   height: 30px;
   font-size: 14px;
-  display: flex !important;
+  display: flex;
   position: relative;
   margin: 0;
   top: -10px;
-  justify-content: center !important;
+  justify-content: center;
 }
 
 .fill-space {

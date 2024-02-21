@@ -9,12 +9,13 @@
         <mat-icon [svgIcon]="button.iconCls?button.iconCls:''"></mat-icon>
         {{translatePrefix+button.text|translate}}
       </mat-button-toggle>
+
       <mat-button-toggle uncheckToggleButtonDirective
         [class]="button.class"
         *ngIf="button.menu&&button.menu.length>0"
         class="drop-down-button"
         [matMenuTriggerFor]="dropdownMenuTwo">
-        <mat-icon>arrow_drop_down</mat-icon>
+        <mat-icon class="button-menu-icon">arrow_drop_down</mat-icon>
       </mat-button-toggle>
     </mat-button-toggle-group>
 
