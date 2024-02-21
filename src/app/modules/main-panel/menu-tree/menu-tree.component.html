@@ -1,10 +1,10 @@
-<div class="tree-container">
+<div class="menu-tree-container">
 <!--  строка поиска-->
-  <mat-form-field class="sticky-search">
+  <mat-form-field class="menu-tree-search">
     <input matInput minlength="2" (keyup)="searchValueChanged($event)" placeholder="{{'search'|translate}}" #input>
   </mat-form-field>
 <!--  дерево-->
-  <mat-tree [dataSource]="dataSource" [treeControl]="treeControl" class="tree-body">
+  <mat-tree [dataSource]="dataSource" [treeControl]="treeControl" class="menu-tree-body">
     <!-- This is the tree node template for leaf nodes -->
     <mat-tree-node *matTreeNodeDef="let node"
                    matTreeNodePadding

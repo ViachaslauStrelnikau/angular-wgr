@@ -10,9 +10,9 @@
   display: flex;
   height: calc(100% - 4.6em);
   flex-direction: column;
-  align-items: flex-start;
+  /*align-items: flex-start;*/
   width: 100%;
-  overflow: auto;
+  /*overflow: auto;*/
 }
 .content-container{
   display: flex;

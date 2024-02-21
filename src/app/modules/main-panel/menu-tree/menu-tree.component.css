@@ -1,28 +1,29 @@
-.nodSelected{
+.nodSelected {
   background-color: lightgrey;
   width: 100%;
 }
-.sticky-search{
-  position: sticky;
-  top: 0; /* Sets the sticky toolbar to be on top */
-  z-index: 1000;
+
+.menu-tree-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  /*align-items: flex-start;*/
+}
+
+.menu-tree-search {
   height: 60px;
   margin-left: 5px;
   margin-bottom: 0;
   width: 98%;
 }
-.tree-container{
-  width: 100%;
-  height: 100%;
-}
-.tree-body{
-  display: flex;
-  height: calc(100% - 4.3em);
-  flex-direction: column;
-  align-items: flex-start;
+
+.menu-tree-body {
+  flex: 1;
   width: 100%;
   overflow: auto;
 }
+
 .highlight {
   background-color: rgba(255, 255, 0, 0.5);
   font: inherit;
