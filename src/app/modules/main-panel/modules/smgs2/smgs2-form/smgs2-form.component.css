@@ -22,27 +22,6 @@ mat-form-field textarea {
   resize: none;
 }
 
-/*textarea{*/
-/*  resize: none;*/
-/*  font-family: Roboto, "Helvetica Neue", sans-serif;*/
-/*}*/
-/*input{*/
-/*  font-family: Roboto, "Helvetica Neue", sans-serif;*/
-/*}*/
-
-
-/*настройка маленьких кнопок*/
-/*:host >>>  .small-button-withwrap{*/
-/*  display: flex !important;*/
-/*  position: relative;*/
-/*  line-height: normal;*/
-/*  justify-content: center !important;*/
-/*  font-family: Roboto,Helvetica Neue,sans-serif;*/
-/*  font-size: 14px;*/
-/*  font-weight: 500;*/
-/*  padding: 2px;*/
-/*}*/
-
 :host >>> .small-button-20px {
   height: 20px !important;
   display: flex !important;
@@ -59,42 +38,11 @@ mat-form-field textarea {
   font-size: 12px;
 }
 
-/*:host >>> .small-textarea-bottom-padding .mat-form-field-wrapper {*/
-/*  padding-bottom: 1em !important;*/
-/*  padding-top: 0;*/
-/*  font-size: 15px;*/
-/*}*/
-
-/*:host >>> mat-mdc-form-field-infix {*/
-/*  padding: 0;*/
-/*}*/
-
-/*:host >>> .small-textarea-bottom-padding.small-thin-field .mat-form-field-infix {*/
-/*  border-top: 0;*/
-/*}*/
-
-/*:host >>> .mat-form-field-appearance-legacy .mat-form-field-underline {*/
-/*  padding-bottom: 5px;*/
-/*  !*background-color: transparent;*!*/
-/*}*/
 .bottom-toolbar{
-  /*position: fixed;*/
-  /*bottom: 0;*/
     width: 100%;
-    /*height: 40px;*/
-    /*overflow: hidden;*/
+    height: 40px;
 }
-/*!*строка меню*!*/
-/*:host >>> .bottom-toolbar .mat-toolbar-single-row {*/
-/*  position: relative !important;*/
-/*  width: 100%;*/
-/*  height: 40px;*/
-/*  overflow: hidden;*/
-/*}*/
 
-/*button {*/
-/*  white-space: pre-wrap !important;*/
-/*}*/
 
 /*шрифт в инпутах*/
 .outlined-input {
