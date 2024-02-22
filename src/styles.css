@@ -63,10 +63,16 @@ body {
     height: 100% !important;
   }
 
+  /*Ужимаем имя пользователя на основной панели при просмотре с телефона*/
   .user-name{
     font-size: 15px;
     width: 50%;
     white-space: normal;
     word-wrap: break-word;
+  }
+  /*Ужимаем лого при входе при просмотре с телефона*/
+  .logo {
+    height: 150px;
+    width: 150px !important;
   }
 }
