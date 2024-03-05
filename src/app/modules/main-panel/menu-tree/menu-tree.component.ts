@@ -112,11 +112,20 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
     return null;
   }
 
-  getIcon(node: MenuNode): string {
-    return node.iconCls ? node.iconCls : this.icons.DOCUMENT;
+  getIcon(node: FlatNode): string {
+    // @ts-ignore
+    if (node.iconCls &&Icons[node.iconCls.toUpperCase()])
+      return node.iconCls
+
+    if (node.childrenCount > 0) {
+      return this.treeControl.isExpanded(node) ? this.icons.FOLDER_OPENED : this.icons.FOLDER
+    }
+
+    return this.icons.DOCUMENT;
   }
 
-  dataSource = new MatTreeFlatDataSource(this.treeControl, this.treeFlattener);
+  dataSource =
+    new MatTreeFlatDataSource(this.treeControl, this.treeFlattener);
 
   constructor(public menuTreeService: MenuTreeService,
               private authService: AuthService,
@@ -253,5 +262,12 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
       this.treeControl.collapseAll();
     }
     this.searchValue = filterText;
+  }
+
+  getNodeName(node: FlatNode): string {
+    if (node.childrenCount > 0)
+      return node.name;
+
+    return 'MenuTree.' + node.name;
   }
 }

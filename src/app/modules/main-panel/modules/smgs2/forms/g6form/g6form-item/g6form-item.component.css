@@ -1,0 +1,9 @@
+.code{
+  display: flex;
+  flex-direction: row;
+  margin-top: 15px
+}
+
+.full-width{
+  width: 100%;
+}

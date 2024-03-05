@@ -31,6 +31,14 @@ mat-form-field textarea {
   justify-content: center !important;
 }
 
+/*настройка маленьких кнопок*/
+:host >>>  .small-button-withwrap{
+  font-family: Roboto,Helvetica Neue,sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 2px;
+}
+
 :host >>> .small-input-bottom-padding .mat-mdc-text-field-wrapper {
   padding-bottom: 1px !important;
   padding-top: 1px!important;

@@ -12,6 +12,7 @@ import {CimSmgsDocs} from "../../../../../../../model/docs/cimsmgs-docs";
 import {
   AbstractBaseComponent
 } from "../../../../../../../commons/components/components/abstract-base-component/abstract-base-component";
+import {FlatNode} from "../../../../../../../model/menu/flat-node";
 
 /**
  * Flattened tree node that has been created from a FileNode through the flattener. Flattened
@@ -204,6 +205,13 @@ export class VgctgrTreeComponent extends AbstractBaseComponent implements OnDest
     // if (this.treeControl.isExpanded(node))
     //   this.treeControl.collapse(node);
     // else this.treeControl.expand(node);
+  }
+
+  getNodeIcon(node: VgCtGrFlatTreeNode) {
+    if (!node.expandable)
+      return ''
+
+    return this.treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'
   }
 
   getParent(node: VgCtGrFlatTreeNode) {

@@ -4,10 +4,14 @@
 /*  flex-direction: column;*/
 /*}*/
 .sidenav-container {
-  height: calc(100% - 100px);
-  position: relative;
+  height: 100%;
+  /*position: relative;*/
 }
-
+.control-buttons{
+  float: left;
+  margin-left: 7px;
+  margin-top: 5px;
+}
 .sidenav {
   min-width: 200px;
   max-width: 400px;
@@ -18,14 +22,14 @@
   background: inherit;
 }
 
-.mat-toolbar.mat-primary {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-}
+/*.mat-toolbar.mat-primary {*/
+/*  position: sticky;*/
+/*  top: 0;*/
+/*  z-index: 1;*/
+/*}*/
 
 .content{
-  margin: 5px;
+  margin-top: 5px;
 }
 
 /*.bottom-toolbar{*/
@@ -35,6 +39,6 @@
 /*}*/
 
 .tree{
-  width: 100%;
+  /*width: 100%;*/
   /*overflow: hidden;*/
 }

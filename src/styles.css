@@ -40,10 +40,12 @@ body {
 }
 .nodeTxt{
   font-family: Roboto,Helvetica Neue,sans-serif;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0;
+  font-weight: 550;
   word-wrap: break-word;
   text-align: start;
+  display: block;
 }
 
 /*разрешаем диалогам занимать весь экран*/

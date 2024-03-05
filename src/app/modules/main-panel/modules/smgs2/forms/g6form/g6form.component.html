@@ -46,7 +46,7 @@
     </div>
   </mat-dialog-content>
   <!--  Кнопки управления диалогом-->
-  <mat-dialog-actions style="float: right;">
+  <mat-dialog-actions>
     <button mat-raised-button (click)="save()" [disabled]="form.invalid">
       <mat-icon [svgIcon]="'save'"></mat-icon>
       {{translatePrefix+'saveBtn'|translate}}

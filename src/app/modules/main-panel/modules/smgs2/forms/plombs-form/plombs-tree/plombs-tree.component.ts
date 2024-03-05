@@ -183,6 +183,13 @@ export class PlombsTreeComponent implements OnDestroy, OnInit {
     return null;
   }
 
+  getNodeIcon(node: PlombFlatTreeNode) {
+    if (!node.expandable)
+      return ''
+
+    return this.treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'
+  }
+
   ngOnDestroy(): void {
     if (this.plombDataSubject)
       this.plombDataSubject.unsubscribe();

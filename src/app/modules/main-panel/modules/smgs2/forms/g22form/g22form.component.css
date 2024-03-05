@@ -21,3 +21,7 @@ mat-dialog-content{
 .nsi-button{
   margin-left: 5px;
 }
+
+mat-dialog-actions{
+  margin-left: auto;
+}

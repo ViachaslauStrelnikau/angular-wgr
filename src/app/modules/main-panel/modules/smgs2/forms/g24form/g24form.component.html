@@ -45,7 +45,7 @@
     </button>
   </div>
   <!--  Кнопки управления диалогом-->
-  <div mat-dialog-actions style="float: right;">
+  <mat-dialog-actions>
     <button mat-raised-button (click)="save()">
       <mat-icon [svgIcon]="'save'"></mat-icon>
       {{translatePrefix+'saveBtn'|translate}}
@@ -54,5 +54,5 @@
       <mat-icon [svgIcon]="'exit'"></mat-icon>
       {{translatePrefix+'closeBtn'|translate}}
     </button>
-  </div>
+  </mat-dialog-actions>
 </div>

@@ -6,6 +6,10 @@
 mat-dialog-content{
   flex-grow: 1;
 }
+mat-dialog-actions{
+  margin-left: auto;
+}
+
 .tabs{
   height: calc(100% - 50px);
 }

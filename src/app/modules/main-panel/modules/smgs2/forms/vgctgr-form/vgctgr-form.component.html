@@ -14,7 +14,7 @@
 
       <!--      Форма данных-->
     </mat-sidenav>
-    <mat-sidenav-content>
+    <mat-sidenav-content class="tree-menu">
       <mat-toolbar color="primary">
         <button mat-raised-button
                 *ngIf="isCont"
@@ -45,7 +45,7 @@
   </mat-sidenav-container>
 
   <!--      Панель управления элементами-->
-  <div style="float: left;width: 100%">
+  <div class="control-buttons">
 <!--    +Вагон-->
     <button mat-raised-button (click)="addVag()">
       <mat-icon [svgIcon]="'CimSmgsCarlist'"></mat-icon>
@@ -82,7 +82,7 @@
     </button>
   </div>
   <!--  Кнопки управления диалогом-->
-  <mat-dialog-actions style="float: right;">
+  <mat-dialog-actions style="margin-left: auto">
     <button mat-raised-button (click)="save()">
       <mat-icon [svgIcon]="'save'"></mat-icon>
       {{translateName('saveBtn')|translate}}

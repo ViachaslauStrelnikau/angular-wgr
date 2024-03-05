@@ -17,14 +17,21 @@
   margin-bottom: 0;
   width: 98%;
 }
+mat-icon-button{
+  border-radius: 0;
+}
 
 .menu-tree-body {
   flex: 1;
   width: 100%;
   overflow: auto;
 }
-
-.highlight {
-  background-color: rgba(255, 255, 0, 0.5);
-  font: inherit;
+.mat-tree-node{
+  padding-left: 0;
+  margin-left: 0;
 }
+
+/*.highlight {*/
+/*  background-color: rgba(255, 255, 0, 0.5);*/
+/*  font: inherit;*/
+/*}*/

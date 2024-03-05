@@ -1,29 +1,29 @@
 <div [formGroup]="form">
   <!--  Код станции-->
-  <mat-form-field style="width: 100%;margin-top: 15px">
+  <div class="code">
+  <mat-form-field style="flex: 1; margin-right: 3px">
     <mat-label>{{translatePrefix+'stCodeLbl'|translate}}</mat-label>
     <input type="text" name="text" role="textbox" matInput autocomplete="off"
            formControlName="text" #text>
     <mat-hint align="end" *ngIf="text.value.length>0">{{text.value.length}}/{{fieldMaxLength['text']}}</mat-hint>
   </mat-form-field>
+    <button mat-raised-button color="primary" class="nsi-button"
+            (click)="selectSta()">...</button>
+  </div>
 
   <!--  Наименование-->
   <div class="name">
-    <mat-form-field style="width: 100%">
+    <mat-form-field class="full-width">
       <mat-label>{{translatePrefix+'nameLbl'|translate}}</mat-label>
-      <textarea matInput role="textbox" name="text2" rows="5" autocomplete="off" style="width: 100%;"
+      <textarea matInput role="textbox" name="text2" rows="5" autocomplete="off" class="full-width"
                 formControlName="text2" #text2
       ></textarea>
       <mat-hint align="end" *ngIf="text2.value.length>0">{{text2.value.length}}/{{fieldMaxLength['text2']}}</mat-hint>
     </mat-form-field>
-    <button mat-raised-button color="primary" class="nsi-button"
-            (click)="selectSta()">
-      ...
-    </button>
   </div>
 
   <!--  Дорога-->
-  <mat-form-field style="width: 100%">
+  <mat-form-field class="full-width">
     <mat-label>{{translatePrefix+'roadLbl'|translate}}</mat-label>
     <input type="text" name="text3" role="textbox" matInput autocomplete="off"
            formControlName="text3" #text3>
@@ -31,7 +31,7 @@
   </mat-form-field>
 
   <!--  Код администрации-->
-  <mat-form-field style="width: 100%">
+  <mat-form-field class="full-width">
     <mat-label>{{translatePrefix+'admCode'|translate}}</mat-label>
     <input type="text" name="text4" role="textbox" matInput autocomplete="off"
            formControlName="text4" #text4>
