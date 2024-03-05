@@ -15,9 +15,8 @@
     <mat-sidenav-content>
       <mat-toolbar color="primary">
         <button mat-raised-button
-                (click)="importDocsFromXls()"
-        >
-          <mat-icon [svgIcon]="'excel'"></mat-icon>
+                (click)="importDocsFromXls()">
+          <mat-icon [svgIcon]="'excel'" style="height: 32px"></mat-icon>
           {{translatePrefix + 'importXlsBtn'|translate}}
         </button>
       </mat-toolbar>

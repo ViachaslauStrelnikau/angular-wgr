@@ -7,7 +7,6 @@ import {Subscription} from "rxjs";
 import {CimSmgsKonlist} from "../../../../../../../model/docs/cimsgs-konlist.model";
 import {CimSmgsCarlist} from "../../../../../../../model/docs/cimsmgs-carlist.model";
 import {CimSmgsDocs} from "../../../../../../../model/docs/cimsmgs-docs";
-import {CimSmgsPlomb} from "../../../../../../../model/docs/cimsmgs-plomb.model";
 import {Icons} from "../../../../../../../commons/icons";
 
 /**
@@ -170,4 +169,11 @@ export class G24TreeComponent implements OnDestroy {
   }
 
   protected readonly Icons = Icons;
+
+  getNodeIcon(node:DocsFlatTreeNode) {
+    if (!node.expandable)
+      return ''
+
+    return this.treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'
+  }
 }

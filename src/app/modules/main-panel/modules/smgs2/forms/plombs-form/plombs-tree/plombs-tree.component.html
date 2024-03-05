@@ -1,11 +1,6 @@
 <mat-tree [dataSource]="dataSource" [treeControl]="treeControl">
-  <mat-tree-node *matTreeNodeDef="let node" matTreeNodeToggle matTreeNodePadding
+  <mat-tree-node *matTreeNodeDef="let node"  matTreeNodePadding
                  [ngClass]="{'nodSelected':selectionModel.isSelected(node)}">
-<!--    <button mat-icon-button matTreeNodeToggle>-->
-<!--      <mat-icon class="mat-icon-rtl-mirror" *ngIf="treeControl.isExpandable(node)">-->
-<!--        {{treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'}}-->
-<!--      </mat-icon>-->
-<!--    </button>-->
     <button mat-button
             matTreeNodeToggle
             class="mat-tree-node"
@@ -15,7 +10,8 @@
 
       <mat-icon>{{getNodeIcon(node)}}</mat-icon>
       <mat-icon class="type-icon"
-                [svgIcon]="node.type === 'CimSmgsPlomb' ? Icons.DESCRIPTION : (this.treeService.isCont ? Icons.CimSmgsCarlist : Icons.CimSmgsCarlist)">
+                [svgIcon]="node.type === 'CimSmgsPlomb' ?
+                Icons.DESCRIPTION : (this.treeService.isCont ? Icons.CimSmgsCarlist : Icons.CimSmgsCarlist)">
       </mat-icon>
       <span class="nodeTxt">{{node.name}}</span>
     </button>
