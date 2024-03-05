@@ -17,9 +17,9 @@
   margin-bottom: 0;
   width: 98%;
 }
-mat-icon-button{
-  border-radius: 0;
-}
+/*mat-icon-button{*/
+/*  border-radius: 0;*/
+/*}*/
 
 .menu-tree-body {
   flex: 1;

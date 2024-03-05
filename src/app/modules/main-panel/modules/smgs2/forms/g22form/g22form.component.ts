@@ -124,7 +124,7 @@ export function openG22formDialog(dialog: MatDialog, data: CimSmgsPerevoz[]) {
   let dialogRef = dialog.open(G22formComponent, {
     width: '600px',
     minHeight: '500px',
-    height: '60%',
+    height: '70%',
     disableClose: true,
     panelClass:'modal-panel',
     data: data

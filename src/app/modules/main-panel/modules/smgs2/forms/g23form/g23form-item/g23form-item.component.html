@@ -60,9 +60,9 @@
     </button>
   </div>
   <!--  Способ оплаты (через что)-->
-  <mat-form-field style="width: 100%;">
+  <mat-form-field class="text-area">
     <mat-label>{{translatePrefix+'paymentWay'|translate}}</mat-label>
-    <textarea matInput role="textbox" name="primR" rows="5" autocomplete="off" style="width: 100%;"
+    <textarea matInput role="textbox" name="primR" rows="3" autocomplete="off"
               formControlName="primR" #primR
     ></textarea>
     <mat-hint align="end" *ngIf="primR.value.length>0">{{primR.value.length}}
@@ -97,9 +97,9 @@
   </mat-form-field>
 
   <!--  Примечание-->
-  <mat-form-field style="width: 100%;">
+  <mat-form-field class="text-area">
     <mat-label>{{translatePrefix+'notesLbl'|translate}}</mat-label>
-    <textarea matInput role="textbox" name="prim" rows="5" autocomplete="off" style="width: 100%;"
+    <textarea matInput role="textbox" name="prim" rows="3" autocomplete="off"
               formControlName="prim" #prim
     ></textarea>
     <mat-hint align="end" *ngIf="prim.value.length>0">{{prim.value.length}}/{{fieldMaxLength['prim']}}</mat-hint>

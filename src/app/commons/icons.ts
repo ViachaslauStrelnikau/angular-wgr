@@ -33,4 +33,11 @@ export class Icons {
   public static readonly CARGO = 'CimSmgsGruz'
   public static readonly CONTAINER = 'CimSmgsKonlist'
   public static readonly WAGON = 'CimSmgsCarlist'
+
+  public static hasIcon(name:string):boolean{
+    if(!name)
+      return false;
+
+    return name.toUpperCase() in Icons
+  }
 }

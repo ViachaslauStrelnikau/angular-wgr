@@ -161,7 +161,7 @@ export class G23formComponent implements OnInit {
 export function openg23formDialog(dialog: MatDialog, data: CimSmgsPlatel[]) {
   let dialogRef = dialog.open(G23formComponent, {
     width: '600px',
-    height: '93%',
+    height: '98%',
     disableClose: true,
     data: data
   });

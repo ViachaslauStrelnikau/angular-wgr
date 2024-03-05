@@ -1,5 +1,5 @@
 <div class="container">
-  <mat-toolbar color="primary" class="header-general">{{translatePrefix+'titleG24'|translate}}</mat-toolbar>
+  <mat-toolbar color="primary" class="header-general">{{translatePrefix + 'titleG24'|translate}}</mat-toolbar>
   <mat-sidenav-container class="sidenav-container">
     <mat-sidenav class="sidenav"
                  mode='side'
@@ -7,7 +7,7 @@
       <!--    <mat-toolbar>!Документы приложенные отправителем</mat-toolbar>-->
       <mat-nav-list class="tree">
         <app-g24-tree
-        [translatePrefix]="translatePrefix"
+          [translatePrefix]="translatePrefix"
         ></app-g24-tree>
       </mat-nav-list>
 
@@ -18,41 +18,45 @@
                 (click)="importDocsFromXls()"
         >
           <mat-icon [svgIcon]="'excel'"></mat-icon>
-          {{translatePrefix+'importXlsBtn'|translate}}
+          {{translatePrefix + 'importXlsBtn'|translate}}
         </button>
       </mat-toolbar>
       <div class="content">
         <app-g24-details *ngIf="g24Service.getSelection().length>0&&g24Service.getSelection()[0].type==='CimSmgsDocs'"
-        [translatePrefix]="translatePrefix"
+                         [translatePrefix]="translatePrefix"
         >
         </app-g24-details>
       </div>
     </mat-sidenav-content>
   </mat-sidenav-container>
 
-  <!--      Панель управления элементами-->
-  <div style="float: left;">
-    <button mat-raised-button
-            *ngIf="g24Service.getSelection().length>0"
-            (click)="addDoc()">
-      {{translatePrefix+'addDocBtn'|translate}}
-    </button>
-
-    <button mat-raised-button
-            *ngIf="g24Service.getSelection().length>0&&g24Service.getSelection()[0].type==='CimSmgsDocs'"
-            (click)="deleteDoc()">
-      {{translatePrefix+'delBtn'|translate}}
-    </button>
-  </div>
   <!--  Кнопки управления диалогом-->
   <mat-dialog-actions>
-    <button mat-raised-button (click)="save()">
-      <mat-icon [svgIcon]="'save'"></mat-icon>
-      {{translatePrefix+'saveBtn'|translate}}
-    </button>
-    <button mat-raised-button [mat-dialog-close]>
-      <mat-icon [svgIcon]="'exit'"></mat-icon>
-      {{translatePrefix+'closeBtn'|translate}}
-    </button>
+    <!--      Панель управления элементами-->
+    <div style="justify-content: flex-start;">
+      <button mat-raised-button
+              *ngIf="g24Service.getSelection().length>0"
+              (click)="addDoc()">
+        <mat-icon [svgIcon]="'add'"></mat-icon>
+        {{translatePrefix + 'addDocBtn'|translate}}
+      </button>
+      <button mat-raised-button
+              *ngIf="g24Service.getSelection().length>0&&g24Service.getSelection()[0].type==='CimSmgsDocs'"
+              (click)="deleteDoc()">
+
+        <mat-icon [svgIcon]="'delete'"></mat-icon>
+        {{translatePrefix + 'delBtn'|translate}}
+      </button>
+    </div>
+    <div style=" justify-content: flex-end;">
+      <button mat-raised-button (click)="save()">
+        <mat-icon [svgIcon]="'save'"></mat-icon>
+        {{translatePrefix + 'saveBtn'|translate}}
+      </button>
+      <button mat-raised-button [mat-dialog-close]>
+        <mat-icon [svgIcon]="'exit'"></mat-icon>
+        {{translatePrefix + 'closeBtn'|translate}}
+      </button>
+    </div>
   </mat-dialog-actions>
 </div>

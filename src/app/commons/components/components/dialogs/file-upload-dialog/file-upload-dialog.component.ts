@@ -58,6 +58,8 @@ export class FileUploadDialogComponent implements OnInit {
         '_self','');
     }
   }
+
+  protected readonly Icons = Icons;
 }
 export function openFileUploadDialog(dialog:MatDialog, data: FileUploadData){
   let uploadDialog = dialog.open(FileUploadDialogComponent, {

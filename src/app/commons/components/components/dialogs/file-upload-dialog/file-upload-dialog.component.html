@@ -8,7 +8,9 @@
                  [value]="data.multiFile?data.selectedFiles.length.toString() + ' выбрано':
                  (data.selectedFiles.length>0)?data.selectedFiles[0].name:''">
         </mat-form-field>
-        <button type="button" mat-raised-button style="margin-left: 20px;" (click)="fileInput.click()">Choose File</button>
+        <button type="button" mat-raised-button style="margin-left: 20px;" (click)="fileInput.click()">
+          <mat-icon [svgIcon]="Icons.FOLDER_OPENED"></mat-icon>
+          Choose File</button>
         <input hidden #fileInput type="file"
                [multiple]="data.multiFile"
                [accept]="data.acceptedTypes"

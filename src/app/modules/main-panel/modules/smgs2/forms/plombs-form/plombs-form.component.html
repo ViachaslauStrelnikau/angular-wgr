@@ -1,5 +1,5 @@
 <div class="dialog-container">
-  <mat-toolbar color="primary" class="header-general">{{translatePrefix+'titlePlomb'|translate}}</mat-toolbar>
+  <mat-toolbar color="primary" class="header-general">{{translatePrefix + 'titlePlomb'|translate}}</mat-toolbar>
   <mat-sidenav-container class="sidenav-container">
     <mat-sidenav class="sidenav"
                  mode='side'
@@ -31,25 +31,29 @@
 
     <!--      Панель управления элементами-->
     <div style=" justify-content: flex-start;">
-      <button mat-raised-button (click)="addPlomb()" *ngIf="plombService.getSelection().length>0">
-        {{translatePrefix+'addPlombBtn'|translate}}
+      <button mat-raised-button
+              (click)="addPlomb()"
+              *ngIf="plombService.getSelection().length>0">
+        <mat-icon [svgIcon]="'add'"></mat-icon>
+        {{translatePrefix + 'addPlombBtn'|translate}}
       </button>
 
       <button mat-raised-button
               *ngIf="plombService.getSelection().length>0&&plombService.getSelection()[0].type==='CimSmgsPlomb'"
               (click)="deletePlomb()">
-        {{translatePrefix+'delPlombBtn'|translate}}
+        <mat-icon [svgIcon]="'delete'"></mat-icon>
+        {{translatePrefix + 'delPlombBtn'|translate}}
       </button>
     </div>
 
     <div style=" justify-content: flex-end;">
       <button mat-raised-button (click)="save()">
         <mat-icon [svgIcon]="'save'"></mat-icon>
-        {{translatePrefix+'saveBtn'|translate}}
+        {{translatePrefix + 'saveBtn'|translate}}
       </button>
       <button mat-raised-button [mat-dialog-close]>
         <mat-icon [svgIcon]="'exit'"></mat-icon>
-        {{translatePrefix+'closeBtn'|translate}}
+        {{translatePrefix + 'closeBtn'|translate}}
       </button>
     </div>
   </mat-dialog-actions>

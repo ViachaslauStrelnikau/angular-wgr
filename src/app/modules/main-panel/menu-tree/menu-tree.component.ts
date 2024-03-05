@@ -87,7 +87,6 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
    * Expand parent nodes of node
    * @param node
    */
-
   expandParentNodes(node: FlatNode) {
     const parent = this.getParentNode(node);
     if (parent) {
@@ -113,8 +112,7 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
   }
 
   getIcon(node: FlatNode): string {
-    // @ts-ignore
-    if (node.iconCls &&Icons[node.iconCls.toUpperCase()])
+    if (Icons.hasIcon(node.iconCls))
       return node.iconCls
 
     if (node.childrenCount > 0) {
@@ -152,7 +150,6 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
       }
     )
 
-
     this.menuTreeService.getMenuTree()
       .subscribe((result: MenuNode[]) => {
         result.push(new MenuNode('treeExit', this.icons.EXIT, 'exit'));
@@ -174,7 +171,6 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
         )
       });
 
-
     // react on search field change after 400 ms
     this.searchFieldSubscription = this.searchFieldSubject.pipe(debounceTime(400)).subscribe(
       value => this.applyFilter(value)
@@ -188,7 +184,7 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
       this.menuTreeService.selectNode(node);
   }
 
-  hasChild = (_: number, node: FlatNode) => node.expandable;
+  // hasChild = (_: number, node: FlatNode) => node.expandable;
 
   ngOnDestroy(): void {
     if (this.searchFieldSubscription)
@@ -210,28 +206,19 @@ export class MenuTreeComponent implements OnInit, OnDestroy {
       filterText = filterText.toLowerCase();
       // copy obj so we don't mutate it and filter
       filteredData = array.map(copy).filter(function x(y) {
-        // console.log(y[property].toLowerCase());
-        if (y[property].toLowerCase().includes(filterText)) {
+        if (y[property].toLowerCase().includes(filterText))
           return true;
-        }
+
         // if children match
-        if (y.children) {
+        if (y.children)
           return (y.children = y.children.map(copy).filter(x)).length;
-        }
+
       });
       // no string, return whole array
-    } else {
+    } else
       filteredData = array;
-    }
 
     return filteredData;
-  }
-
-  getNodeIcon(node: FlatNode) {
-    if (node.childrenCount === 0)
-      return ''
-
-    return this.treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'
   }
 
   // pass mat input string to recursive function and return data
