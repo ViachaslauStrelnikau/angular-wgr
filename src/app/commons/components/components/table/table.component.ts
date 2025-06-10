@@ -44,13 +44,13 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, OnDestr
   settingMenu!: MatMenuTrigger
   @ViewChild('paggingSorter')
   paggingSorter!: ColumnSorterComponent;
-  @ViewChild('tableContainer')
-  private tableContainer!: ElementRef;
+  // @ViewChild('tableContainer')
+  // private tableContainer!: ElementRef;
 
   // Префикс перевод. Принимает значение <Имя Объекта>.
   @Input()
   translatePrefix: string = ''
-  
+
   // выбранные записи
   @Input()
   selModel = new SelectionModel<any>(true, [], true);
@@ -297,7 +297,6 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, OnDestr
   /**
    * выделяем двойное нажатие на строку таблицы
    * @param row
-   * @param event
    */
   onRowDblClick(row: MatRowDef<any>) {
     // console.log('onRowDblClick',row)
@@ -352,23 +351,23 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, OnDestr
 
   initDisplayedColumns() {
     this.displayedColumns = [];
-    this.columns.forEach((column, index) => {
+    this.columns.forEach((column) => {
       if (!column.hidden)
         this.displayedColumns.push(column['dataIndex']);
     });
   }
 
-  setTableResize(tableWidth: number) {
-    let totWidth = 0;
-    this.columns.forEach((column) => {
-      totWidth += column.width;
-    });
-    // console.log('tableWidth:', tableWidth, 'totWidth:', totWidth)
-    const scale = (tableWidth - 5) / totWidth;
-    this.columns.forEach((column) => {
-      column.width *= scale;
-    });
-  }
+  // setTableResize(tableWidth: number) {
+  //   let totWidth = 0;
+  //   this.columns.forEach((column) => {
+  //     totWidth += column.width;
+  //   });
+  //   // console.log('tableWidth:', tableWidth, 'totWidth:', totWidth)
+  //   const scale = (tableWidth - 5) / totWidth;
+  //   this.columns.forEach((column) => {
+  //     column.width *= scale;
+  //   });
+  // }
 
   onResizeColumn(event: any, index: number) {
     // console.log(event.target.parentElement);
@@ -443,11 +442,11 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, OnDestr
     this.paggingSorter.getMenu().openMenu();
   }
 
-  drop(event: CdkDragDrop<Column | any>) {
-    // console.log('drop', event)
-    moveItemInArray(this.columns, event.previousIndex, event.currentIndex);
-    this.initDisplayedColumns();
-  }
+  // drop(event: CdkDragDrop<Column | any>) {
+  //   // console.log('drop', event)
+  //   moveItemInArray(this.columns, event.previousIndex, event.currentIndex);
+  //   this.initDisplayedColumns();
+  // }
 
   /**
    * Определяет значение ячейки таблицы
