@@ -7,7 +7,7 @@ import {Icons} from "../app/commons/icons";
 export const environment = {
   production: false,
 
-  baseUrl : 'http://localhost:8081/WGR',
+  baseUrl : 'http://localhost:8082/wgr',
   locales: ['ru','pl','de', 'en'],
   defaultLocale: 'ru',
 

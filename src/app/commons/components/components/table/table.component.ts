@@ -50,11 +50,13 @@ export class TableComponent implements AfterViewInit, OnInit, OnChanges, OnDestr
   // Префикс перевод. Принимает значение <Имя Объекта>.
   @Input()
   translatePrefix: string = ''
+  
   // выбранные записи
   @Input()
   selModel = new SelectionModel<any>(true, [], true);
+
+  // Сохранять выбранные строки таблицы при перезагрузки.
   @Input()
-    // Сохранять выбранные строки таблицы при перезагрузки.
   preserveSelection = false;
 
   /** Columns displayed in the table. Columns IDs can be added, removed, or reordered. */
