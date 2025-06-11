@@ -3,7 +3,7 @@ import {FormControl, FormGroup, Validators} from "@angular/forms";
 
 import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog";
 import {Smgs2G1Model} from "../../../../../../model/docs/smgs2-g1.model";
-import {HttpClient, HttpParams} from "@angular/common/http";
+import { HttpClient, HttpParams } from "@angular/common/http";
 import {SpinnerService} from "../../../../../../service/spinner.service";
 import {translitString2ru} from "../../../../../../utils/translit";
 import {environment} from "../../../../../../../environments/environment";

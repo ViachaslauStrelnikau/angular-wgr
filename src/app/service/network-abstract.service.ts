@@ -1,4 +1,4 @@
-import {HttpErrorResponse} from "@angular/common/http";
+import { HttpErrorResponse } from "@angular/common/http";
 import {openAuthDialog} from "../commons/components/components/dialogs/auth-dialog/auth-dialog.component";
 import {MatDialog} from "@angular/material/dialog";
 

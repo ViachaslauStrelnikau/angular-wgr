@@ -3,7 +3,7 @@ import {G24FormService} from "./g24-form.service";
 import {Smgs2Service} from "../../smgs2-form/smgs2.service";
 import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog";
 import {G24FileUploadComponent} from "./g24-file-upload/g24-file-upload.component";
-import {HttpClient} from "@angular/common/http";
+import { HttpClient } from "@angular/common/http";
 import {CimSmgsCarlist} from "../../../../../../model/docs/cimsmgs-carlist.model";
 import {SpinnerService} from "../../../../../../service/spinner.service";
 import {MessageService} from "../../../../../../service/message/message.service";

@@ -3,7 +3,7 @@ import {NetworkAbstractService} from "../../../../../service/network-abstract.se
 import {MatDialog} from "@angular/material/dialog";
 import {BehaviorSubject, Observable} from "rxjs";
 import {environment} from "../../../../../../environments/environment";
-import {HttpClient, HttpErrorResponse, HttpParams, HttpResponse} from "@angular/common/http";
+import { HttpClient, HttpErrorResponse, HttpParams, HttpResponse } from "@angular/common/http";
 import {map, tap} from "rxjs/operators";
 import {showMessageBox} from "../../dialogs/message-box/message-box.component";
 

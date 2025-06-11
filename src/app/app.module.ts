@@ -3,7 +3,7 @@ import {BrowserModule} from '@angular/platform-browser';
 import {AppRoutingModule} from './app-routing.module';
 import {AppComponent} from './app.component';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
-import {HTTP_INTERCEPTORS, HttpClient, HttpClientModule} from "@angular/common/http";
+import {HTTP_INTERCEPTORS, HttpClient, provideHttpClient, withInterceptorsFromDi} from "@angular/common/http";
 import {LayoutModule} from '@angular/cdk/layout';
 import {AuthModule} from "./modules/auth/auth.module";
 import {MaterialModule} from "./modules/material/material.module";
@@ -19,41 +19,31 @@ import {Smgs2Module} from "./modules/main-panel/modules/smgs2/smgs2.module";
   declarations: [
     AppComponent
   ],
-  imports: [
+  exports: [],
+  bootstrap: [AppComponent], imports: [
     AuthModule,
     BrowserModule,
     AppRoutingModule,
     BrowserAnimationsModule,
-    HttpClientModule,
     LayoutModule,
     MaterialModule,
     RouterModule,
     TranslateModule.forRoot({
-      loader: {
-        provide: TranslateLoader,
-        useFactory: HttpLoaderFactory,
-        deps: [HttpClient],
-      },
+      loader: {provide: TranslateLoader, useFactory: HttpLoaderFactory, deps: [HttpClient]},
       missingTranslationHandler: {provide: MissingTranslationHandler, useClass: MissingTranslationService},
-      useDefaultLang: false,
+      useDefaultLang: false
     }),
     Smgs2Module
   ],
   providers: [
-    {
-      provide: HTTP_INTERCEPTORS,
-      useClass: AllRequestsInterceptorInterceptor,
-      multi: true
-    },
-    {provide : LocationStrategy , useClass: HashLocationStrategy}
-
-  ],
-  exports: [
-  ],
-  bootstrap: [AppComponent]
+    {provide: HTTP_INTERCEPTORS, useClass: AllRequestsInterceptorInterceptor, multi: true},
+    {provide: LocationStrategy, useClass: HashLocationStrategy},
+    provideHttpClient(withInterceptorsFromDi())
+  ]
 })
 export class AppModule {
 }
+
 export function HttpLoaderFactory(http: HttpClient): TranslateLoader {
   return new TranslateHttpLoader(http, './assets/locale/', '.json');
 }

@@ -3,7 +3,7 @@ import {VgCtGrFlatTreeNode, VgctgrTreeComponent} from "./vgctgr-tree/vgctgr-tree
 import {BehaviorSubject} from "rxjs";
 import {SelectionModel} from "@angular/cdk/collections";
 import {MatDialog} from "@angular/material/dialog";
-import {HttpClient} from "@angular/common/http";
+import { HttpClient } from "@angular/common/http";
 import {CimSmgsCarlist} from "../../../../../../model/docs/cimsmgs-carlist.model";
 import {SpinnerService} from "../../../../../../service/spinner.service";
 import {MessageService} from "../../../../../../service/message/message.service";

@@ -12,7 +12,7 @@ import {MatPaginator} from '@angular/material/paginator';
 import {MatSort} from '@angular/material/sort';
 import {MatRow, MatRowDef, MatTable} from '@angular/material/table';
 import {TableDataSource} from './table-datasource';
-import {HttpClient} from "@angular/common/http";
+import { HttpClient } from "@angular/common/http";
 import {Column} from "./model/column.model";
 import {MatDialog} from "@angular/material/dialog";
 import {SelectionModel} from "@angular/cdk/collections";

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import {HttpClient} from "@angular/common/http";
+import { HttpClient } from "@angular/common/http";
 import {MenuNode} from "../../../model/menu/menu-node";
 import {FlatNode} from "../../../model/menu/flat-node";
 import {BehaviorSubject} from "rxjs";

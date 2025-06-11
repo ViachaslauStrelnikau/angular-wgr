@@ -8,7 +8,7 @@ import {
 } from "../../../../../../../commons/components/components/nsi/nsi-managment/nsi-management.component";
 import {NsiManagement} from "../../../../../../../commons/components/components/nsi/model/nsi-management.model";
 import {environment} from "../../../../../../../../environments/environment";
-import {HttpClient, HttpParams} from "@angular/common/http";
+import { HttpClient, HttpParams } from "@angular/common/http";
 import {NsiCarrier} from "../../../../../../../commons/components/components/nsi/model/nsi-carrier.model";
 import {MatDialog} from "@angular/material/dialog";
 import {SpinnerService} from "../../../../../../../service/spinner.service";

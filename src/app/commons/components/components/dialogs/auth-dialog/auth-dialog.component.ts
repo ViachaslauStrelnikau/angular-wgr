@@ -1,7 +1,7 @@
 import {Component, Inject, OnDestroy, OnInit} from '@angular/core';
 import {MAT_DIALOG_DATA, MatDialog, MatDialogRef} from "@angular/material/dialog";
 import {G1formComponent} from "../../../../../modules/main-panel/modules/smgs2/forms/g1form/g1form.component";
-import {HttpClient} from "@angular/common/http";
+import { HttpClient } from "@angular/common/http";
 import {SpinnerService} from "../../../../../service/spinner.service";
 import {FormControl, FormGroup, Validators} from "@angular/forms";
 import {AuthService} from "../../../../../service/auth/auth.service";
